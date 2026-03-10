@@ -5,23 +5,69 @@
 ## 0 整体说明
 
 ### 0.1 程序入口
-界面可以选用WinForms、WPF、AvaloniaUI，分别对应不同的App程序。
+界面可以选用 WinForms、WPF、AvaloniaUI，分别对应不同的 App 程序。
 
-- WinForms简单应用：AnyCAD.WinForms.App
-- WPF简单应用： AnyCAD.WPF.App
-- Avalonia简单应用：AnyCAD.AvaloniaApp
+- WinForms 简单应用：AnyCAD.WinForms.App
+- WPF 简单应用：AnyCAD.WPF.App
+- Avalonia 简单应用：AnyCAD.AvaloniaApp
 
 ### 0.2 功能实现
-- 基础功能：位于AnyCAD.Basic工程中
-- 运动仿真：位于AnyCAD.Advanced工程中。
-- 高级建模：位于AnyCAD.QuickSolid工程中
+- 基础功能：位于 AnyCAD.Basic 工程中
+- 运动仿真：位于 AnyCAD.Advanced 工程中。
+- 高级建模：位于 AnyCAD.QuickSolid 工程中
 
 ### 0.3 分支说明:
- - R2022: 2022分支
- - R2023: 2023分支
- - R2024: 2024分支
- - R2025: 2025分支
- - master: 2026分支
+ - R2022: 2022 分支
+ - R2023: 2023 分支
+ - R2024: 2024 分支
+ - R2025: 2025 分支
+ - master: 2026 分支
+
+### 0.4 API4AI 子模块
+
+**API4AI** 是一个独立的子模块，专注于通过 Python 脚本和 AI 辅助生成参数化 3D 模型。
+
+#### 主要特性
+- 🤖 **AI 友好**: 为 AI 模型训练和优化设计的 API 接口
+- 📝 **Python 脚本**: 使用简洁的 Python 语法创建复杂 3D 模型
+- 🔧 **参数化设计**: 支持交互式参数调整
+- 🌐 **HTTP 服务**: 可通过网络与 AnyCAD 主程序通信
+- 📚 **完整文档**: 包含详细的 API 定义和使用示例
+
+#### 快速开始
+```bash
+# 进入 API4AI 目录
+cd API4AI
+
+# 运行示例脚本
+python tools/run_script.py sample.py
+
+# 或在 VS Code 中按 Ctrl+Shift+B 发送当前脚本到 AnyCAD
+```
+
+#### 项目结构
+```
+API4AI/
+├── doc/                    # API 文档（YAML 格式）
+│   ├── AnyCAD_Foundation/  # 基础几何 API
+│   ├── AnyCAD_Platform/    # 平台相关 API
+│   ├── AnyCAD_QuickSolid/  # 快速建模 API
+│   ├── AnyCAD_Simulate/    # 仿真 API
+│   └── AnyCAD_PointCloud/  # 点云处理 API
+├── tools/                  # 工具脚本
+│   └── run_script.py       # 脚本执行工具
+├── sample.py               # 基础示例模板
+├── chair.py                # 参数化椅子示例
+└── README.md               # 详细文档
+```
+
+#### 应用场景
+- 🎯 **AI 代码生成**: 训练 AI 模型自动生成参数化建模脚本
+- 📐 **参数化设计**: 快速创建可调整尺寸的 3D 模型
+- 🎨 **设计探索**: 通过修改参数快速迭代设计方案
+- 📖 **教学演示**: 学习 AnyCAD API 的交互式环境
+
+**详细文档**: [API4AI/README.md](API4AI/README.md)
 
 ## 1 环境准备
 

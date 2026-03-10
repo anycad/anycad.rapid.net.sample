@@ -323,9 +323,6 @@ Matrix4d.makeTranslation(vector)
 
 // 旋转
 Matrix4d.makeRotationAxis(axis, angle)            // 绕轴旋转
-Matrix4d.makeRotationX(angle)
-Matrix4d.makeRotationY(angle)
-Matrix4d.makeRotationZ(angle)
 
 // 缩放
 Matrix4d.makeScale(sx, sy, sz)

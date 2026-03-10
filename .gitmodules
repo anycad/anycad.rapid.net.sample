@@ -1,0 +1,3 @@
+[submodule "API4AI"]
+	path = API4AI
+	url = git@gitee.com:anycad/anycad.api4ai.git

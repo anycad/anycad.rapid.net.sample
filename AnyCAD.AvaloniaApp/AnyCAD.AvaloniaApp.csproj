@@ -12,11 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
-	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.3.1.951" />
-	  <PackageReference Include="Avalonia" Version="11.3.9" />
-	  <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
-	  <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.4.1.921" />
+	  <PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
+	  <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 
   <ItemGroup>

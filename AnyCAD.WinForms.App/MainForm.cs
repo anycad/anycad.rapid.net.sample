@@ -346,7 +346,7 @@ namespace AnyCAD.Demo
         private void openFastToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Models (*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc)|*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc" ;
+            dialog.Filter = "Models (*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc;*.sat)|*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc;*.sat" ;
             if (dialog.ShowDialog() != DialogResult.OK)
                 return;
 

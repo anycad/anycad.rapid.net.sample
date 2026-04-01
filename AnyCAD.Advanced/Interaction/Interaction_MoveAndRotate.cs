@@ -10,7 +10,7 @@ namespace AnyCAD.Demo.Graphics
             var node = PrimitiveSceneNode.Create(shape, null);
             render.ShowSceneNode(node);
 
-            var editor = new NodeFrameEidtor(node, TransformWidget.Create(20), "MyNodeEditor");
+            var editor = new NodeFrameEditor(node, TransformWidget.Create(20), "MyNodeEditor");
             render.SetEditor(editor);
         }
 

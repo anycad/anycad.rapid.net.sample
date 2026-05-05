@@ -1,13 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-	<TargetFrameworks>net6.0;net8.0;net10.0</TargetFrameworks>    
+	<TargetFrameworks>net8.0;</TargetFrameworks>    
     <BaseOutputPath>..\bin\</BaseOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
-	  <PackageReference Include="AnyCAD.Foundation.NET" Version="2026.4.1.921" />
-	  <PackageReference Include="AnyCAD.Simulate.NET" Version="2026.4.1.921" />
-	  <PackageReference Include="AnyCAD.QuickSolid.NET" Version="2026.4.1.921" />
+	  <PackageReference Include="AnyCAD.Foundation.NET" Version="2026.5.5.1321" />
+	  <PackageReference Include="AnyCAD.Simulate.NET" Version="2026.5.5.1321" />
+	  <PackageReference Include="AnyCAD.QuickSolid.NET" Version="2026.5.5.1321" />
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-	<TargetFrameworks>net6.0;net8.0;net10.0</TargetFrameworks>
+	<TargetFrameworks>net8.0;</TargetFrameworks>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
 	<BaseOutputPath>..\bin\</BaseOutputPath>
@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.4.1.921" />
+	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.5.5.1321" />
 	  <PackageReference Include="Avalonia.Desktop" Version="11.3.12" />
 	  <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.12" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

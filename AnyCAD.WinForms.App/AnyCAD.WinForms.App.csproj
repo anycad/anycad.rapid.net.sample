@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-	<TargetFrameworks>net6.0-windows;net8.0-windows;net10.0-windows</TargetFrameworks>
+	<TargetFrameworks>net8.0-windows;</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
 	<BaseOutputPath>..\bin\</BaseOutputPath>
@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AnyCAD.Rapid.NET" Version="2026.4.1.921" />
+    <PackageReference Include="AnyCAD.Rapid.NET" Version="2026.5.5.1321" />
   </ItemGroup>
 
   <ItemGroup>

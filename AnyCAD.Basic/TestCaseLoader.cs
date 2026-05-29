@@ -35,7 +35,9 @@ namespace AnyCAD.Demo
         {
            var geometry =  FontManager.Instance().CreateMesh("AnyCAD!");
             var node = new PrimitiveSceneNode(geometry,  null);
+            node.SetColor(ColorTable.Red);
             render.ShowSceneNode(node);
+            render.ShowCoordinateGrid(false);
         }
     }
 

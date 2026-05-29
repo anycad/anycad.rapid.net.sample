@@ -45,7 +45,7 @@ namespace AnyCAD.WPF
                 Demo.TestCase.RunAnimation(mRenderView, timer);
             }));
 
-            mRenderView.Viewer.SetBackground(ImageBackground.Create(EnumBackgroundTheme.LightGray));
+            //mRenderView.Viewer.SetBackground(ImageBackground.Create(EnumBackgroundTheme.LightGray));
 
         }
 

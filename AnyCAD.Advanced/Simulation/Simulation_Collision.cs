@@ -12,8 +12,6 @@ namespace AnyCAD.Demo.Graphics
         CollisionSceneWorld _CollisionWorld;
         public override void Run(IRenderView render)
         {
-            _CollisionWorld = CollisionSceneWorld.Create("Default");
-
             mMaterial = MeshPhongMaterial.Create("face");
             mMaterial.SetColor(ColorTable.查特酒绿);
             mMaterial.SetFaceSide(EnumFaceSide.DoubleSide);
@@ -38,8 +36,10 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
 
+            _CollisionWorld = CollisionSceneWorld.Create("Default");
             _CollisionWorld.AddObject(mObject1);
             _CollisionWorld.AddObject(mObject2);
+            _CollisionWorld.Build();
 
             render.EnableAnimation(true);
         }
@@ -53,7 +53,8 @@ namespace AnyCAD.Demo.Graphics
         float mStep = -1;
         public override void Animation(IRenderView render, float time)
         {
-            if(_CollisionWorld.Collide(mObject2, mObject1))
+            _CollisionWorld.Begin();
+            if (_CollisionWorld.Collide(mObject2, mObject1))
             {
                 mObject1.SetFaceMaterial(mMaterialWarning);
                 mObject2.SetFaceMaterial(mMaterialWarning2);
@@ -63,6 +64,7 @@ namespace AnyCAD.Demo.Graphics
                 mObject1.SetFaceMaterial(mMaterial);
                 mObject2.SetFaceMaterial(null);
             }
+            _CollisionWorld.End();
 
             if (mDistance < -100)
                 mStep = 1;
@@ -74,7 +76,6 @@ namespace AnyCAD.Demo.Graphics
             mDistance += mStep;
             mObject1.AddTransform(Matrix4d.makeTranslation(mStep, mStep, 0));
             mObject1.RequestUpdate();
-            _CollisionWorld.UpdateTransform(mObject1, mObject1.GetTransform());
             render.RequestDraw(EnumUpdateFlags.Scene);
         }
      }

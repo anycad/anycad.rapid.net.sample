@@ -126,12 +126,14 @@ namespace AnyCAD.QuickSolid.Geometry
             foreach (var f in sternFacesList) allFaces.Add(f);
 
             // ========== 8. 缝合成实体 ==========
-            TopoShape shell = ShapeBuilder.MakeShell(allFaces);
-            TopoShape solid = ShapeBuilder.MakeSolid(shell, 0.01);
+           TopoShape shell = ShapeBuilder.MakeShell(allFaces);
+           // TopoShape solid = ShapeBuilder.MakeSolid(shell);
+           TopoShape solid = AdvShapeBuilder.MakeSolid(allFaces, 0.05);
             if (solid != null)
             {
                 TopoShapeProperty prop = new TopoShapeProperty();
-                if(prop.SetShape(solid))
+                prop.Initialize(solid, false);
+                if (true)
                 {
                     double volume = prop.SolidVolume();
                     System.Diagnostics.Debug.WriteLine($"实体体积: {volume}");

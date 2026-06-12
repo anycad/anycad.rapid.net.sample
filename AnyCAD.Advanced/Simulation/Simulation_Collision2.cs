@@ -21,6 +21,7 @@ namespace AnyCAD.Demo.Graphics
 
             _CollisionWorld = CollisionSceneWorld.Create("Default");
 
+
             var fileName = GetResourcePath("JMS.step");
             var shape1 = ShapeIO.Open(fileName);
 
@@ -33,6 +34,7 @@ namespace AnyCAD.Demo.Graphics
                 var node = BrepSceneNode.Create(solid, mMaterial, null, 0.1, true);
                 node.SetTransform(rot);
                 mObject1.AddNode(node);
+                _CollisionWorld.AddObject(node);
             }
 
             var shape2 = ShapeBuilder.MakeCylinder(GP.XOY(), 20, 200, 0);
@@ -41,7 +43,10 @@ namespace AnyCAD.Demo.Graphics
 
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
+
             _CollisionWorld.AddObject(mObject2);
+            _CollisionWorld.Build();
+
             render.EnableAnimation(true);
         }
 
@@ -54,7 +59,7 @@ namespace AnyCAD.Demo.Graphics
         float mStep = -5;
         public override void Animation(IRenderView render, float time)
         {
-
+            _CollisionWorld.Begin();
             for (var itr = mObject1.CreateIterator(); itr.More(); itr.Next())
             {
                 var current = BrepSceneNode.Cast(itr.Current());
@@ -67,6 +72,7 @@ namespace AnyCAD.Demo.Graphics
                     current.SetFaceMaterial(mMaterial);
                 }
             }
+            _CollisionWorld.End();
 
             if (mDistance < -200)
             {
@@ -80,7 +86,7 @@ namespace AnyCAD.Demo.Graphics
             mDistance += mStep;
             mObject2.AddTransform(Matrix4d.makeTranslation(mStep, mStep, 0));
             mObject2.RequestUpdate();
-            _CollisionWorld.UpdateTransform(mObject2, mObject2.GetTransform());
+            
             render.RequestDraw(EnumUpdateFlags.Scene);
         }
     }

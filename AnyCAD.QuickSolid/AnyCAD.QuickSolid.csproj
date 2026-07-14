@@ -5,9 +5,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-	  <PackageReference Include="AnyCAD.Foundation.NET" Version="2026.6.12.1032" />
-	  <PackageReference Include="AnyCAD.Simulate.NET" Version="2026.6.12.1032" />
-	  <PackageReference Include="AnyCAD.QuickSolid.NET" Version="2026.6.12.1032" />
+	  <PackageReference Include="AnyCAD.Foundation.NET" Version="2026.7.14.1539" />
+	  <PackageReference Include="AnyCAD.Simulate.NET" Version="2026.7.14.1539" />
+	  <PackageReference Include="AnyCAD.QuickSolid.NET" Version="2026.7.14.1539" />
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 

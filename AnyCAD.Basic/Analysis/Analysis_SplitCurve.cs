@@ -30,7 +30,7 @@ namespace AnyCAD.Demo.Analysis
                 }
 
                 renderer.ShowSceneNode(node);
-                renderer.ShowShape(edge, ColorTable.Azure);
+                renderer.ShowSceneNode(BrepSceneNode.Create(edge, ColorTable.Azure, true));
 
 
                 node2.SetTransform(Matrix4d.makeScale(0.5f, 0.5f, 0.5f));

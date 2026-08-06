@@ -169,7 +169,7 @@ namespace AnyCAD.Demo.Graphics
 
             // 创建个球，用来在上面绘制曲线
             var sphere = ShapeBuilder.MakeSphere(new GPnt(), 10);
-            render.ShowShape(sphere, ColorTable.LightPink);
+            render.ShowSceneNode(BrepSceneNode.Create(sphere, ColorTable.LightPink, true));
         }
 
         public override void Exit(IRenderView render)

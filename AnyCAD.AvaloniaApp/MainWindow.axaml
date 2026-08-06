@@ -3,8 +3,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 		xmlns:anycad="clr-namespace:AnyCAD.AvaloniaUI;assembly=AnyCAD.Avalonia.NET"
+		xmlns:local="clr-namespace:AnyCAD.AvaloniaApp"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="AnyCAD.AvaloniaApp.MainWindow"
+        x:DataType="local:MainViewModel"
         Title="AnyCAD.AvaloniaApp">
 	<Grid ColumnDefinitions="250, 3, *" Margin="7">
 		<TabControl>
@@ -12,9 +14,9 @@
 				<ScrollViewer Grid.Column="0" >
 					<TreeView ItemsSource="{Binding BasicItems}" SelectionChanged ="TreeView_SelectedItemChanged">
 						<TreeView.ItemTemplate>
-							<TreeDataTemplate ItemsSource="{Binding Items}">
-								<TextBlock Text="{Binding Header}"/>
-							</TreeDataTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
 						</TreeView.ItemTemplate>
 					</TreeView>
 				</ScrollViewer>
@@ -23,9 +25,9 @@
 				<ScrollViewer Grid.Column="0" >
 					<TreeView ItemsSource="{Binding SimulateItems}" SelectionChanged ="TreeView_SelectedItemChanged">
 						<TreeView.ItemTemplate>
-							<TreeDataTemplate ItemsSource="{Binding Items}">
-								<TextBlock Text="{Binding Header}"/>
-							</TreeDataTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
 						</TreeView.ItemTemplate>
 					</TreeView>
 				</ScrollViewer>
@@ -34,9 +36,9 @@
 				<ScrollViewer Grid.Column="0" >
 					<TreeView ItemsSource="{Binding QuickSolidItems}" SelectionChanged ="TreeView_SelectedItemChanged">
 						<TreeView.ItemTemplate>
-							<TreeDataTemplate ItemsSource="{Binding Items}">
-								<TextBlock Text="{Binding Header}"/>
-							</TreeDataTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
 						</TreeView.ItemTemplate>
 					</TreeView>
 				</ScrollViewer>

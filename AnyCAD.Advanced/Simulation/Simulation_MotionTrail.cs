@@ -23,7 +23,8 @@ namespace AnyCAD.Demo.Graphics
 
             var coord = new GAx2(new GPnt(0, 0, 5), GP.DZ());
             var toolShape = ShapeBuilder.MakeCone(coord, 0, 2, 5, 0);
-            var toolNode = render.ShowShape(toolShape, ColorTable.Blue);
+            var toolNode = BrepSceneNode.Create(toolShape, ColorTable.Blue, true);
+            render.ShowSceneNode(toolNode);
 
 
             render.ShowSceneNode(mMotionTrail);

@@ -30,9 +30,9 @@ class Geometry_SweepBySections : TestCase
 
         var shape = FeatureTool.SweepByFrenet(sketch, path, mode, true);
 
-        var node = render.ShowShape(shape, color);
+        var node = BrepSceneNode.Create(shape, color, true);
         node.SetTransform(Matrix4d.makeTranslation(offset, 0, 0));
-        node.RequestUpdate();
+        render.ShowSceneNode(node);
     }
 
     private void createFont(IRenderView mRenderView, GPntList gPnts)

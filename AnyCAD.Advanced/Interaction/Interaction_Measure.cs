@@ -24,7 +24,7 @@ namespace AnyCAD.Demo.Graphics
             var shape = ShapeIO.Open(OpenModelFile());
             if (shape == null)
                 return;
-            render.ShowShape(shape, ColorTable.AliceBlue);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.AliceBlue, true));
 
             render.SetEditor(new MyDistanceMeasureEditor());
         }

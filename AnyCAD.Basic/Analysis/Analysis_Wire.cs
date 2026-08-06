@@ -35,7 +35,7 @@ namespace AnyCAD.Demo.Geometry
             points.UpdateBoundingBox();
             renderer.ShowSceneNode(points);
             renderer.ShowSceneNode(lines);
-            renderer.ShowShape(wire, ColorTable.Honeydew);
+            renderer.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.Honeydew, true));
         }
     }
 }

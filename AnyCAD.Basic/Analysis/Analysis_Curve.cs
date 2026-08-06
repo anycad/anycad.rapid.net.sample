@@ -8,7 +8,7 @@ namespace AnyCAD.Demo.Geometry
         public override void Run(IRenderView renderer)
         {
             var ellipse = SketchBuilder.MakeEllipse(GP.Origin(), 10, 5, GP.DX(), GP.DZ());
-            renderer.ShowShape(ellipse, ColorTable.Blue);
+            renderer.ShowSceneNode(BrepSceneNode.Create(ellipse, ColorTable.Blue, true));
 
             ParametricCurve pc = new ParametricCurve(ellipse);
 

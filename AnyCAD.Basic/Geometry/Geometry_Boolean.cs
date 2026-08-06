@@ -9,27 +9,31 @@ namespace AnyCAD.Demo.Geometry
             var box = ShapeBuilder.MakeBox(GP.XOY(), 10, 10, 10);
             var sphere = ShapeBuilder.MakeBox(new GAx2(new GPnt(5,5,0), new GDir(0,0,1)), 10, 10, 10);
 
-            render.ShowShape(box, ColorTable.Red);
-            render.ShowShape(sphere, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(box, ColorTable.Red, true));
+            render.ShowSceneNode(BrepSceneNode.Create(sphere, ColorTable.Blue, true));
 
             var common = BooleanTool.Common(box, sphere);
-            var node = render.ShowShape(common, ColorTable.Green);
+            var node = BrepSceneNode.Create(common, ColorTable.Green, true);
+            render.ShowSceneNode(node);
             node.SetTransform(Matrix4d.makeTranslation(-20, 0, 0));
             node.RequestUpdate();
 
             var cut = BooleanTool.Cut(box, sphere);
-            node = render.ShowShape(cut, ColorTable.Honeydew);
+            node = BrepSceneNode.Create(cut, ColorTable.Honeydew, true);
+            render.ShowSceneNode(node);
             node.SetTransform(Matrix4d.makeTranslation(0, 20, 0));
             node.RequestUpdate();
 
             var cut2 = BooleanTool.Cut(sphere, box);
-            node = render.ShowShape(cut2, ColorTable.Violet);
+            node = BrepSceneNode.Create(cut2, ColorTable.Violet, true);
+            render.ShowSceneNode(node);
             node.SetTransform(Matrix4d.makeTranslation(0, -20, 0));
             node.RequestUpdate();
 
             var fuse = BooleanTool.Fuse(box, sphere);
             fuse = BooleanTool.Unify(fuse, true, true, true);
-            node = render.ShowShape(fuse, ColorTable.LightYellow);
+            node = BrepSceneNode.Create(fuse, ColorTable.LightYellow, true);
+            render.ShowSceneNode(node);
             node.SetTransform(Matrix4d.makeTranslation(20, 0, 0));
             node.RequestUpdate();
         }

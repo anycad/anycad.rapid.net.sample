@@ -10,7 +10,7 @@ namespace AnyCAD.Demo.Geometry
             //创建实体
 
             TopoShape aa1 = CreateArcBoard2(render, 300, 500, 30, 10, 10, 45, 2000);
-            render.ShowShape(aa1, ColorTable.LightBlue);
+            render.ShowSceneNode(BrepSceneNode.Create(aa1, ColorTable.LightBlue, true));
         }
 
 

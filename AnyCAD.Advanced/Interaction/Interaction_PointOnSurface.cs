@@ -7,7 +7,7 @@ namespace AnyCAD.Test
         public override void Run(IRenderView render)
         {
             var cylinder = ShapeBuilder.MakeCylinder(GP.XOY(), 10, 10, 0);
-            render.ShowShape(cylinder, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(cylinder, ColorTable.Blue, true));
 
         }
 

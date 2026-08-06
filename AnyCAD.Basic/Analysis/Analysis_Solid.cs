@@ -9,8 +9,8 @@ namespace AnyCAD.Demo.Geometry
         {
             var cyl = ShapeBuilder.MakeCylinder(new GAx2(), 10, 20, 0);
 
-            var node = renderer.ShowShape(cyl, ColorTable.Gray);
-
+            var node = BrepSceneNode.Create(cyl, ColorTable.Gray, true);
+            renderer.ShowSceneNode(node);
             SolidExplor se = new SolidExplor();
             se.Initialize(cyl);
 

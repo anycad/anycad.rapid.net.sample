@@ -13,7 +13,7 @@ namespace AnyCAD.Demo.Geometry
            var shapes = ShapeIO.Open(fileName.GetString());
            foreach(var edge in shapes.GetChildren(EnumTopoShapeType.Topo_EDGE))
             {
-                render.ShowShape(edge, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(edge, ColorTable.Red, true));
 
             }
         }

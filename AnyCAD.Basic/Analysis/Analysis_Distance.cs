@@ -15,7 +15,7 @@ namespace AnyCAD.Demo.Geometry
             var bbox = shape.GetBBox();
 
             var shape2 = ShapeBuilder.MakeBox(new GAx2(bbox.CornerMax(), GP.DZ()), 100, 100, 10);
-            renderer.ShowShape(shape2, ColorTable.LightSlateGray);
+            renderer.ShowSceneNode(BrepSceneNode.Create(shape2, ColorTable.LightSlateGray, true));
 
             ExtremaShapeShape ess = new ExtremaShapeShape();
             if (!ess.Initialize(shape, shape2, 0.001))
@@ -27,7 +27,7 @@ namespace AnyCAD.Demo.Geometry
             var line = SketchBuilder.MakeLine(pt1, pt2);
 
             
-            renderer.ShowShape(line, ColorTable.Red);
+            renderer.ShowSceneNode(BrepSceneNode.Create(line, ColorTable.Red, true));
         }
     }
 }

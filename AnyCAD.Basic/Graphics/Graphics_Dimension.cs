@@ -12,7 +12,9 @@ namespace AnyCAD.Demo.Graphics
             points.Add(new GPnt(0, 100, 0));
 
             var shape = SketchBuilder.MakePolygon(points, true);
-            render.ShowShape(shape, ColorTable.Red);
+            var n1 = BrepSceneNode.Create(shape);
+            n1.SetColor(ColorTable.Red);
+            render.ShowSceneNode(n1);
 
             var dim1 = new AlignedDimensionNode(new Vector3(-100,0,0), new Vector3(0,100,0), 20, "长度");
             dim1.SetColor(ColorTable.Green);

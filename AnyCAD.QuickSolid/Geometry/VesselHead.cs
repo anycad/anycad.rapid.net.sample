@@ -229,7 +229,7 @@ namespace AnyCAD.Demo.Geometry
             double heightFlat = this.HeightFlat;       //封头直边长 10 = 35-25
             double heightInner = shortInside + heightFlat;
             TopoShape w0 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
-            GAx2 XOZ = new(new(0, 0, heightFlat), new(0, -1, 0), new(1, 0, 0));
+            GAx2 XOZ = new(new GPnt(0, 0, heightFlat), new GDir(0, -1, 0), new(1, 0, 0));
             GElips temp1 = new GElips(XOZ, longInside, shortInside);
             TopoShape w1 = SketchBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
             TopoShape w2 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
@@ -284,7 +284,7 @@ namespace AnyCAD.Demo.Geometry
             double heightFlat = this.HeightFlat;       //封头直边长 10 = 35-25
             double heightInner = shortInside + heightFlat;
             TopoShape w0 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
-            GAx2 XOZ = new(new(0, 0, heightFlat), new(0, -1, 0), new(1, 0, 0));
+            GAx2 XOZ = new(new GPnt(0, 0, heightFlat), new GDir(0, -1, 0), new(1, 0, 0));
             GElips temp1 = new GElips(XOZ, longInside, shortInside);
             TopoShape w1 = SketchBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
             TopoShape w2 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());

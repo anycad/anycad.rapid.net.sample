@@ -8,6 +8,7 @@ namespace AnyCAD.Demo
         public static void ForEachCase(AnyCAD.Demo.TestCase.TestCaseHandler handler)
         {
             ModelingEngine.EnableSnapShape();
+            AnyCAD.Simulate.SimulateInstance.Instance().Initialize();
             TestCase.ForEachCase(handler, Assembly.GetExecutingAssembly());
         }
     }

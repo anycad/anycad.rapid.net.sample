@@ -22,15 +22,15 @@ namespace AnyCAD.Demo.Graphics
             var tool = BrepSceneNode.Create(toolShape, toolMaterial, null);
             tool.SetChildrenPickable(false);
 
-            var tools = new MillToolList();
-            tools.Add(new MillTool
+            var tools = new MillToolDefinitionList();
+            tools.Add(new MillToolDefinition
             {
                 Id = 1,
-                Tool = tool,
+                ToolNode = tool,
                 CutColor = new Vector3(1.0f, 0.0f, 0.0f)
             });
 
-            var motions = new MillMotionList();
+            var motions = new ManufacturingMotionList();
 
             const double pathZ = 32.0;
             AddStroke(motions, 1, pathZ,
@@ -55,35 +55,37 @@ namespace AnyCAD.Demo.Graphics
                 new Vector3d(110.0, 50.0, pathZ),
                 new Vector3d(110.0, 20.0, pathZ));
 
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.ChangeTool,
+                Type = EnumManufacturingMotionType.ChangeTool,
                 ToolId = 1
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
-                Position = new Vector3d(170.0, 80.0, pathZ),
-                LinearSpeed = 20.0
+                Type = EnumManufacturingMotionType.SetPose,
+                Position = new Vector3d(170.0, 80.0, pathZ)
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
+                Type = EnumManufacturingMotionType.MoveLinear,
                 Position = new Vector3d(162.0, 80.0, pathZ),
-                LinearSpeed = 20.0
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.RotateCCW,
+                Type = EnumManufacturingMotionType.MoveArcCCW,
                 Position = new Vector3d(162.0, 20.0, pathZ),
-                ArcCenterOffset = new Vector2d(0.0, -30.0),
-                LinearSpeed = 20.0
+                ArcCenterOffset = new Vector3d(0.0, -30.0, 0.0),
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
+                Type = EnumManufacturingMotionType.MoveLinear,
                 Position = new Vector3d(170.0, 20.0, pathZ),
-                LinearSpeed = 20.0
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
 
             AddStroke(motions, 1, pathZ,
@@ -94,41 +96,44 @@ namespace AnyCAD.Demo.Graphics
                 new Vector3d(187.0, 50.0, pathZ),
                 new Vector3d(203.0, 50.0, pathZ));
 
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.ChangeTool,
+                Type = EnumManufacturingMotionType.ChangeTool,
                 ToolId = 1
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
-                Position = new Vector3d(220.0, 20.0, pathZ),
-                LinearSpeed = 20.0
+                Type = EnumManufacturingMotionType.SetPose,
+                Position = new Vector3d(220.0, 20.0, pathZ)
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
+                Type = EnumManufacturingMotionType.MoveLinear,
                 Position = new Vector3d(220.0, 80.0, pathZ),
-                LinearSpeed = 20.0
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
+                Type = EnumManufacturingMotionType.MoveLinear,
                 Position = new Vector3d(235.0, 80.0, pathZ),
-                LinearSpeed = 20.0
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.RotateCW,
+                Type = EnumManufacturingMotionType.MoveArcCW,
                 Position = new Vector3d(235.0, 20.0, pathZ),
-                ArcCenterOffset = new Vector2d(0.0, -30.0),
-                LinearSpeed = 20.0
+                ArcCenterOffset = new Vector3d(0.0, -30.0, 0.0),
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
-            motions.Add(new MillMotion
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.MoveLinear,
+                Type = EnumManufacturingMotionType.MoveLinear,
                 Position = new Vector3d(220.0, 20.0, pathZ),
-                LinearSpeed = 20.0
+                LinearSpeed = 20.0,
+                IsTravel = false
             });
 
             var program = new MillProgram
@@ -160,21 +165,31 @@ namespace AnyCAD.Demo.Graphics
                 mSimulation.OnTime(render.ViewContext, time);
         }
 
-        static void AddStroke(MillMotionList motions, int toolId, double z, params Vector3d[] points)
+        static void AddStroke(ManufacturingMotionList motions, int toolId, double z, params Vector3d[] points)
         {
-            motions.Add(new MillMotion
+            if (points.Length == 0)
+                return;
+
+            motions.Add(new ManufacturingMotion
             {
-                Type = EnumMillMotionType.ChangeTool,
+                Type = EnumManufacturingMotionType.ChangeTool,
                 ToolId = toolId
             });
-
-            foreach (var point in points)
+            motions.Add(new ManufacturingMotion
             {
-                motions.Add(new MillMotion
+                Type = EnumManufacturingMotionType.SetPose,
+                Position = new Vector3d(points[0].x, points[0].y, z)
+            });
+
+            for (var i = 1; i < points.Length; ++i)
+            {
+                var point = points[i];
+                motions.Add(new ManufacturingMotion
                 {
-                    Type = EnumMillMotionType.MoveLinear,
+                    Type = EnumManufacturingMotionType.MoveLinear,
                     Position = new Vector3d(point.x, point.y, z),
-                    LinearSpeed = 20.0
+                    LinearSpeed = 20.0,
+                    IsTravel = false
                 });
             }
         }

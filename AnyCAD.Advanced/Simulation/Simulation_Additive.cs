@@ -1,14 +1,45 @@
 using AnyCAD.Foundation;
 using AnyCAD.Simulate;
+using System;
 
 namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Additive : TestCase
     {
-        AdditiveSimulationEditMode mSimulation;
+        AdditiveSimulationSession mSimulation;
 
         public override void Run(IRenderView render)
         {
+            // AnimationPlayerSetting 是全局设置，控制动画播放速度和快捷键。
+            // 播放倍率用于调整速度快捷键的步进，播放速度范围为 0.25 到 8 倍。
+            var animationSetting = AnimationPlayerSetting.Instance();
+            animationSetting.SetPlaybackRateFactor(2.0);
+            animationSetting.SetMinPlaybackRate(0.25);
+            animationSetting.SetMaxPlaybackRate(8.0);
+            animationSetting.SetSeekStepMilliseconds(1000.0);
+
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.TogglePlayback,
+                EnumKeyCode.KEY_SPACE);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.Stop,
+                EnumKeyCode.KEY_ESCAPE);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.SeekBackward,
+                EnumKeyCode.KEY_a);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.SeekForward,
+                EnumKeyCode.KEY_d);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.SlowDown,
+                EnumKeyCode.KEY_s);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.SpeedUp,
+                EnumKeyCode.KEY_w);
+            animationSetting.SetKey(
+                EnumAnimationPlayerShortcutAction.ToggleLoop,
+                EnumKeyCode.KEY_l);
+
             var baseShape = ShapeBuilder.MakeBox(
                 new GAx2(new GPnt(0.0, 0.0, -2.0), GDir.D.Z),
                 120.0, 120.0, 2.0);
@@ -36,17 +67,25 @@ namespace AnyCAD.Demo.Graphics
 
             var program = new AdditiveProgram { Heads = heads };
             var fileName = GetResourcePath("gcode/cura_3D_printer.gcode");
-            if (!AdditiveSimulationEditMode.ReadGCodeFile(fileName, program))
+            if (!program.ReadGCodeFile(fileName))
             {
                 DialogUtil.ShowMessageBox("警告", "无法读取GCode文件: " + fileName);
                 return;
             }
 
-            mSimulation = new AdditiveSimulationEditMode();
-            mSimulation.SetBase(baseNode);
-            mSimulation.SetProgram(program);
-            mSimulation.Start(render.ViewContext);
+            mSimulation = new AdditiveSimulationSession();
+            mSimulation.SetViewer(render.Viewer);
+            mSimulation.Start(baseNode, program);
             render.EnableAnimation(true);
+
+            DialogUtil.ShowMessageBox(
+                "增材仿真动画控制",
+                "空格：播放/暂停\n" +
+                "Esc：停止\n" +
+                "a/d：后退/前进 1 秒\n" +
+                "s/w：降低/提高播放速度\n" +
+                "L：切换循环播放\n" +
+                "速度范围：0.25～8 倍，速度键步进倍率：2");
         }
 
         public override void Exit(IRenderView render)
@@ -54,15 +93,13 @@ namespace AnyCAD.Demo.Graphics
             render.EnableAnimation(false);
             if (mSimulation != null)
             {
-                mSimulation.Finish(render.ViewContext);
+                mSimulation.Close();
+                mSimulation.SetViewer(null);
+                mSimulation.Dispose();
                 mSimulation = null;
             }
-        }
 
-        public override void Animation(IRenderView render, float time)
-        {
-            if (mSimulation != null)
-                mSimulation.OnTime(render.ViewContext, time);
+            AnimationPlayerSetting.Instance().Reset();
         }
     }
 }

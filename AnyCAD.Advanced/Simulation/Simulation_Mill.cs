@@ -1,11 +1,12 @@
 using AnyCAD.Foundation;
 using AnyCAD.Simulate;
+using System;
 
 namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Mill : TestCase
     {
-        MillSimulationEditMode mSimulation;
+        MillSimulationSession mSimulation;
 
         public override void Run(IRenderView render)
         {
@@ -142,10 +143,9 @@ namespace AnyCAD.Demo.Graphics
                 Motions = motions
             };
 
-            mSimulation = new MillSimulationEditMode();
-            mSimulation.SetStock(stock);
-            mSimulation.SetProgram(program);
-            mSimulation.Start(render.ViewContext);
+            mSimulation = new MillSimulationSession();
+            mSimulation.SetViewer(render.Viewer);
+            mSimulation.Start(stock, program);
             render.EnableAnimation(true);
         }
 
@@ -154,15 +154,11 @@ namespace AnyCAD.Demo.Graphics
             render.EnableAnimation(false);
             if (mSimulation != null)
             {
-                mSimulation.Finish(render.ViewContext);
+                mSimulation.Close();
+                mSimulation.SetViewer(null);
+                mSimulation.Dispose();
                 mSimulation = null;
             }
-        }
-
-        public override void Animation(IRenderView render, float time)
-        {
-            if (mSimulation != null)
-                mSimulation.OnTime(render.ViewContext, time);
         }
 
         static void AddStroke(ManufacturingMotionList motions, int toolId, double z, params Vector3d[] points)

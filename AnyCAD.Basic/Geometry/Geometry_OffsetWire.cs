@@ -53,8 +53,8 @@ namespace AnyCAD.Demo.Geometry
 
             var arc2 = FeatureTool.OffsetWire(arc, 1, 0, EnumGeomJoinType.Arc, true);
 
-            render.ShowShape(arc, ColorTable.AliceBlue);
-            render.ShowShape(arc2, ColorTable.DarkRed);
+            render.ShowSceneNode(BrepSceneNode.Create(arc, ColorTable.AliceBlue, true));
+            render.ShowSceneNode(BrepSceneNode.Create(arc2, ColorTable.DarkRed, true));
         }
 
         public override void Run(IRenderView render)
@@ -72,8 +72,8 @@ namespace AnyCAD.Demo.Geometry
 
             var topShp = Test(7.8);
             var topShp2 = Test(15.6);
-            render.ShowShape(topShp, ColorTable.Red);
-            render.ShowShape(topShp2, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(topShp, ColorTable.Red, true));
+            render.ShowSceneNode(BrepSceneNode.Create(topShp2, ColorTable.Green, true));
 
             OffsetArc(render);
         }

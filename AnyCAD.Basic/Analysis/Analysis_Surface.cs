@@ -20,7 +20,7 @@ namespace AnyCAD.Demo.Geometry
             foreach (var wire in wires)
             {
                 // Show wire
-                renderer.ShowShape(wire, ColorTable.Red);
+                renderer.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.Red, true));
 
                 var curve = new ParametricCurve(wire);
                 var paramList = curve.SplitByUniformLength(1, 0.01);

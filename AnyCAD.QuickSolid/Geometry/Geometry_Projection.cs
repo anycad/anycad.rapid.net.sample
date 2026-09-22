@@ -10,7 +10,7 @@ namespace AnyCAD.Test
         {
             var cylinder = ShapeBuilder.MakeCylinder(GP.XOY(), 10, 10, 0);
             var line = SketchBuilder.MakeLine(new GPnt(10, 0, 0), new GPnt(0, 10, 5));
-            render.ShowShape(cylinder, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(cylinder, ColorTable.Blue, true));
 
             var faces = cylinder.GetChildren(EnumTopoShapeType.Topo_FACE);
             foreach (var face in faces)
@@ -45,7 +45,7 @@ namespace AnyCAD.Test
                         }
 
 
-                        render.ShowShape(prjWire, ColorTable.Red);
+                        render.ShowSceneNode(BrepSceneNode.Create(prjWire, ColorTable.Red, true));
                     }
                 }
             }
@@ -179,7 +179,7 @@ namespace AnyCAD.Test
 
             shapes.Add(line56);
             var wire = SketchBuilder.MakeWire(shapes);
-            render.ShowShape(wire, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.Green, true));
 
             //构建一个抛物面
             GParab parab = new GParab(gax, F1);
@@ -190,14 +190,14 @@ namespace AnyCAD.Test
             //render.ShowShape(paraShape, Vector3.Red);
 
             var projWire = ProjectionTool.ProjectOnShape(wire, paraShape, new GDir(0, 0, -1));
-            render.ShowShape(projWire, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(projWire, ColorTable.Green, true));
 
             var faces = paraShape.GetChildren(EnumTopoShapeType.Topo_FACE);
 
             foreach (var face in faces)
             {
                 var ss = SurfaceBuilder.MakeSurface(face, projWire);
-                render.ShowShape(ss, ColorTable.Blue);
+                render.ShowSceneNode(BrepSceneNode.Create(ss, ColorTable.Blue, true));
             }
         }
         public override void Run(IRenderView render)
@@ -235,11 +235,11 @@ namespace AnyCAD.Test
             foreach (var face in faces)
             {
                 var ss = SurfaceBuilder.MakeSurface(face, projWire);
-                render.ShowShape(ss, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(ss, ColorTable.Red, true));
             }
 
-            render.ShowShape(wire, ColorTable.LightGrey);
-            render.ShowShape(paraShape, ColorTable.LightGray);
+            render.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.LightGrey, true));
+            render.ShowSceneNode(BrepSceneNode.Create(paraShape, ColorTable.LightGray, true));
         }
     }
 }

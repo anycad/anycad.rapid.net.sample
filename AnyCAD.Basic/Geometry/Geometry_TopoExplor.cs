@@ -32,7 +32,7 @@ namespace AnyCAD.Demo.Geometry
             }
             node.UpdateBoundingBox();
 
-            render.ShowShape(wire, ColorTable.GoldEnrod);
+            render.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.GoldEnrod, true));
             render.ShowSceneNode(node);
         }
     }

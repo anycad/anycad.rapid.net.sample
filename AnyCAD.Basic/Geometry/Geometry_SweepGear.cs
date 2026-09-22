@@ -23,7 +23,7 @@ namespace AnyCAD.Demo.Geometry
             section.Add(profile);
             section.Add(top);
             var solid = FeatureTool.Loft(section, true, false);
-            render.ShowShape(solid, ColorTable.BrulyWood);
+            render.ShowSceneNode(BrepSceneNode.Create(solid, ColorTable.BrulyWood, true));
         }
 
         void Run2(IRenderView render)
@@ -31,17 +31,17 @@ namespace AnyCAD.Demo.Geometry
             var profile = ShapeIO.Open(GetResourcePath("sweep/profile2.brep"));
             var path = ShapeIO.Open(GetResourcePath("sweep/path2.brep"));
 
-            render.ShowShape(profile, ColorTable.Purple);
-            render.ShowShape(path, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(profile, ColorTable.Purple, true));
+            render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Red, true));
 
             var solid = FeatureTool.SweepByFrenet(profile, path, EnumSweepTransitionMode.RoundCorner, true);
-            render.ShowShape(solid, ColorTable.Gold);
+            render.ShowSceneNode(BrepSceneNode.Create(solid, ColorTable.Gold, true));
         }
 
         void Run3(IRenderView render)
         {
             var path = ShapeIO.Open(GetResourcePath("sweep/path2.brep"));
-            render.ShowShape(path, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Green, true));
 
             TopoShape wire = ShapeIO.Open(GetResourcePath("sweep/AxialPro.brep"));
             ParametricCurve pc = new ParametricCurve(wire);
@@ -62,11 +62,11 @@ namespace AnyCAD.Demo.Geometry
             listlines.Add(line2);
             var FaceTeeth = SketchBuilder.MakeWire(listlines);
 
-            render.ShowShape(FaceTeeth, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(FaceTeeth, ColorTable.Red, true));
 
             var TeethSolid = FeatureTool.SweepByFrenet(FaceTeeth, path, EnumSweepTransitionMode.RightCorner, true);
 
-            render.ShowShape(TeethSolid, ColorTable.Gold);
+            render.ShowSceneNode(BrepSceneNode.Create(TeethSolid, ColorTable.Gold, true));
         }
         public override void Run(IRenderView render)
         {

@@ -34,7 +34,7 @@ namespace AnyCAD.QuickSolid.Geometry
                 for (int j = 0; j < nWaterlines; j++)
                     pts.Add(new GPnt(xStations[i], yData[i, j], zWaterlines[j]));
                 profiles.Add(CurveBuilder.MakeBSplineByPoints(pts, 3, 3, EnumGeometryContinuity.G2, 0.01));
-                render.ShowShape(profiles[i], ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(profiles[i], ColorTable.Red, true));
             }
 
             for (int j = 0; j < nWaterlines; j++)
@@ -43,7 +43,7 @@ namespace AnyCAD.QuickSolid.Geometry
                 for (int i = 0; i < nStations; i++)
                     pts.Add(new GPnt(xStations[i], yData[i, j], zWaterlines[j]));
                 guides.Add(CurveBuilder.MakeBSplineByPoints(pts, 3, 3, EnumGeometryContinuity.G2, 0.01));
-                render.ShowShape(guides[j], ColorTable.Blue);
+                render.ShowSceneNode(BrepSceneNode.Create(guides[j], ColorTable.Blue, true));
             }
 
             TopoShape hull = AdvSurfaceBuilder.MakeNetworkSurface(profiles, guides, 0.1);

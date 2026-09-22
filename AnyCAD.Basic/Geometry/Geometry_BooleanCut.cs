@@ -331,7 +331,7 @@ namespace AnyCAD.Basic.Geometry
 
 
             var part = CreateDiaphragm(render, OutPoints4, ArcBoolList4, InnerPoints4, ArcBoolInList4);
-            render.ShowShape(part, ColorTable.LightGreen);
+            render.ShowSceneNode(BrepSceneNode.Create(part, ColorTable.LightGreen, true));
         }
     }
 }

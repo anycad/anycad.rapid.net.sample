@@ -68,7 +68,7 @@ namespace AnyCAD.Demo.Geometry
             TopoShape tt3 = FeatureTool.Extrude(tt2, length, GP.DZ());
 
             foreach(var e  in shapeList)
-                render.ShowShape(e, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(e, ColorTable.Red, true));
 
             return tt3;
         }

@@ -64,7 +64,7 @@ namespace AnyCAD.Demo.Geometry
 
             foreach(var edge in sectionEdges)
             {
-                renderer.ShowShape(edge, ColorTable.Bisque);
+                renderer.ShowSceneNode(BrepSceneNode.Create(edge, ColorTable.Bisque, true));
             }
             //if(baseList.Count > 1)
             //{

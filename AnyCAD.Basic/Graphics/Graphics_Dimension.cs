@@ -31,7 +31,7 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(angle);
 
             var circle = SketchBuilder.MakeCircle(GP.Origin(), 25, GP.DZ());
-            render.ShowShape(circle, ColorTable.Beige);
+            render.ShowSceneNode(BrepSceneNode.Create(circle, ColorTable.Beige, true));
 
             var radiusDim = new RadiusDimensionNode(new Vector3(0), new Vector3(25,25,0), new Vector3(30,30,0), "R25");
             radiusDim.Update();

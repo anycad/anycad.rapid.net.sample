@@ -24,7 +24,7 @@ namespace AnyCAD.Demo.Graphics
         void CreateDynamicCurves(IRenderView render)
         {
             int segments = 100;
-            int curvesPerRow = GRID_SIZE;
+            // int curvesPerRow = GRID_SIZE; // unused, removed
             int totalCurves = GRID_SIZE * GRID_SIZE;
             int pointsPerCurve = segments + 1;
             int totalPoints = totalCurves * pointsPerCurve;

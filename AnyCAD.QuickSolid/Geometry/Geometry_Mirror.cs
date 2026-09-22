@@ -56,7 +56,7 @@ namespace AnyCAD.Demo.Geometry
            
             tra = TransformTool.Translate(tra, new GVec(0, (-100) / 2.0, 0));
             tra = FeatureTool.Extrude(tra, 100, GP.DY());
-            render.ShowShape(tra, ColorTable.Hex(shapeColor));
+            render.ShowSceneNode(BrepSceneNode.Create(tra, ColorTable.Hex(shapeColor), true));
 
             var offset = FeatureTool.OffsetShape(tra, 5);
 

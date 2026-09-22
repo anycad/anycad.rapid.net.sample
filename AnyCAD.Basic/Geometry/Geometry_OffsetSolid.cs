@@ -9,7 +9,7 @@ namespace AnyCAD.Demo.Geometry
             //var solid = ShapeBuilder.MakeCylinder(new GAx2(), 10, 10, System.Math.PI/4 * 5);
             var solid = ShapeIO.Open(OpenModelFile());            
 
-            render.ShowShape(solid, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(solid, ColorTable.Red, true));
             {
                 var ss = FeatureTool.OffsetShape(solid, 0.1);
                 if (ss == null)

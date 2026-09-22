@@ -15,7 +15,7 @@ namespace AnyCAD.Demo.Geometry
             shapeList.Add(topSketch);
             var shape = FeatureTool.SweepBySections(shapeList, path, EnumSweepTransitionMode.RoundCorner, true);
 
-            render.ShowShape(shape, ColorTable.Beige);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Beige, true));
         }
 
         public void SweepBySections2(IRenderView render)
@@ -30,14 +30,14 @@ namespace AnyCAD.Demo.Geometry
             topLst.Add(topWire);
             var path2 = SketchBuilder.MakeLine(new GPnt(35 + 15, -60 + 10, 0), new GPnt(35 + 15, -60 + 10, 30));
 
-            render.ShowShape(baseWire, ColorTable.Violet);
-            render.ShowShape(midWire, ColorTable.Violet);
-            render.ShowShape(topWire, ColorTable.Violet);
+            render.ShowSceneNode(BrepSceneNode.Create(baseWire, ColorTable.Violet, true));
+            render.ShowSceneNode(BrepSceneNode.Create(midWire, ColorTable.Violet, true));
+            render.ShowSceneNode(BrepSceneNode.Create(topWire, ColorTable.Violet, true));
 
-            render.ShowShape(path2, ColorTable.Violet);
+            render.ShowSceneNode(BrepSceneNode.Create(path2, ColorTable.Violet, true));
 
             var sweepFrenet = FeatureTool.SweepBySections(topLst, path2, EnumSweepTransitionMode.Transformed, true);
-            render.ShowShape(sweepFrenet, ColorTable.LightYellow);
+            render.ShowSceneNode(BrepSceneNode.Create(sweepFrenet, ColorTable.LightYellow, true));
         }
 
         public override void Run(IRenderView render)

@@ -54,7 +54,7 @@ namespace AnyCAD.Demo.Geometry
                 // Create pipe
                 var pipe = FeatureTool.Sweep(sketch, path, EnumGeomFillTrihedron.CorrectedFrenet);
 
-                render.ShowShape(pipe, new Vector3(0.8f));
+                render.ShowSceneNode(BrepSceneNode.Create(pipe, new Vector3(0.8f), true));
             }
 
 
@@ -88,7 +88,7 @@ namespace AnyCAD.Demo.Geometry
                 // Create pipe
                 var pipe = FeatureTool.Sweep(sketch, path, EnumGeomFillTrihedron.CorrectedFrenet);
 
-                render.ShowShape(pipe, colors[i]);
+                render.ShowSceneNode(BrepSceneNode.Create(pipe, colors[i], true));
             }
 
         }

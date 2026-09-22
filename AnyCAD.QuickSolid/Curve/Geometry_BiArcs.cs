@@ -13,10 +13,11 @@ namespace AnyCAD.Demo.Geometry
             var plane = new GPln();
             foreach(var edge in edges)
             {
-                var node = render.ShowShape(edge, ColorTable.Green);
+                var node = BrepSceneNode.Create(edge, ColorTable.Green, true);
+                render.ShowSceneNode(node);
                 node.SetTransform(Matrix4d.makeTranslate(0, 0, 1));
 
-                render.ShowShape(edge, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(edge, ColorTable.Red, true));
             }
         }
     }

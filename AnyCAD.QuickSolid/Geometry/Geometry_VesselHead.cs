@@ -24,7 +24,7 @@ namespace AnyCAD.Demo.Geometry
             TopoShape upWire = BooleanTool.Section(nozzelOuter, myVessel.OuterFace);
             upWire = SketchBuilder.MakeBSplineByWire(upWire, 1, EnumConvertParameterisationType.RationalC1);
             TopoShape cutFace = FeatureTool.Loft(downWire, upWire, false);
-            render.ShowShape(cutFace, ColorTable.SaddleBrown);
+            render.ShowSceneNode(BrepSceneNode.Create(cutFace, ColorTable.SaddleBrown, true));
         }
     }
 }

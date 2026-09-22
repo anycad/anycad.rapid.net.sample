@@ -20,7 +20,8 @@ namespace AnyCAD.Demo.Geometry
                 {
                     var edges = builder.GetVisibleOutlines();
                     var group = ShapeBuilder.MakeCompound(edges);
-                    var node = render.ShowShape(group, ColorTable.LightGreen);
+                    var node = BrepSceneNode.Create(group, ColorTable.LightGreen, true);
+                    render.ShowSceneNode(node);
                     var trf = TransformTool.ToMatrix4d(ax);
                     node.SetTransform(trf);
                 }
@@ -31,7 +32,8 @@ namespace AnyCAD.Demo.Geometry
                 {
                     var edges = builder.GetVisibleOutlines();
                     var group = ShapeBuilder.MakeCompound(edges);
-                    var node = render.ShowShape(group, ColorTable.LightPink);
+                    var node = BrepSceneNode.Create(group, ColorTable.LightPink, true);
+                    render.ShowSceneNode(node);
                     var trf = TransformTool.ToMatrix4d(ax);
                     node.SetTransform(trf);
                 }
@@ -42,13 +44,14 @@ namespace AnyCAD.Demo.Geometry
                 {
                     var edges = builder.GetVisibleOutlines();
                     var group = ShapeBuilder.MakeCompound(edges);
-                    var node = render.ShowShape(group, ColorTable.GreenYellow);
+                    var node = BrepSceneNode.Create(group, ColorTable.GreenYellow, true);
+                    render.ShowSceneNode(node);
                     var trf = TransformTool.ToMatrix4d(ax);
                     node.SetTransform(trf);
                 }
             }
 
-            render.ShowShape(model, ColorTable.LightGray);
+            render.ShowSceneNode(BrepSceneNode.Create(model, ColorTable.LightGray, true));
         }
     }
 }

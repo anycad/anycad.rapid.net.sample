@@ -51,9 +51,9 @@ namespace AnyCAD.Demo.Geometry
             var View1 = SketchBuilder.MakePlanarFace(Shape);
             View1 = TransformTool.Rotation(View1, new GAx1(new GPnt(0, 0, 0), new GDir(0, 1, 0)), Math.PI / 2);
             View1 = TransformTool.Rotation(View1, new GAx1(new GPnt(0, 0, 0), new GDir(1, 0, 0)), Math.PI / 2);
-            mRenderView.ShowShape(View1, ColorTable.Green);
+            mRenderView.ShowSceneNode(BrepSceneNode.Create(View1, ColorTable.Green, true));
             var widget = AxisWidget.Create(0.01f, new Vector3(0.1f));
-            mRenderView.ShowShape(View, ColorTable.Red);
+            mRenderView.ShowSceneNode(BrepSceneNode.Create(View, ColorTable.Red, true));
             GAx3 gAx31 = new GAx3(new GAx2(new GPnt(0, 0, 0), new GDir(0, 0, 1), new GDir(1, 0, 0)));
             GAx3 gAx32 = new GAx3(new GAx2(new GPnt(0, 0, 0), new GDir(1, 0, 0), new GDir(0, 1, 0)));
             var dsad = gAx32.Direction().XYZ().X();
@@ -61,7 +61,7 @@ namespace AnyCAD.Demo.Geometry
             gTrsf.SetTransformation(gAx32, gAx31);
             View = TransformTool.Transform(View, gTrsf);
 
-            mRenderView.ShowShape(View, ColorTable.Blue);
+            mRenderView.ShowSceneNode(BrepSceneNode.Create(View, ColorTable.Blue, true));
         }
         public override void Run(IRenderView render)
         {
@@ -87,7 +87,7 @@ namespace AnyCAD.Demo.Geometry
 
             //用移动后的toposhape做cut运算
             var cut = BooleanTool.Cut(tp, sphere);
-            render.ShowShape(cut, ColorTable.BlanchedAlmond);
+            render.ShowSceneNode(BrepSceneNode.Create(cut, ColorTable.BlanchedAlmond, true));
 
             //render.ShowShape(sphere, ColorTable.BrulyWood);      
             render.ShowSceneNode(node);

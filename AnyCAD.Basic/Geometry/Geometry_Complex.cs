@@ -36,7 +36,7 @@ namespace AnyCAD.Demo.Geometry
                 var curve = CreateSpline(GetResourcePath(fileName));
                 if(curve!=null)
                 {
-                    render.ShowShape(curve, ColorTable.Hex(0xFF0000));
+                    render.ShowSceneNode(BrepSceneNode.Create(curve, ColorTable.Hex(0xFF0000), true));
                     auxCurves.Add(curve);
                 }
             }
@@ -47,7 +47,7 @@ namespace AnyCAD.Demo.Geometry
                 var curve = CreateSpline(GetResourcePath(fileName));
                 if (curve != null)
                 {
-                    render.ShowShape(curve, ColorTable.Hex(0xFF00FF));
+                    render.ShowSceneNode(BrepSceneNode.Create(curve, ColorTable.Hex(0xFF00FF), true));
                     auxCurves.Add(curve);
                 }
             }

@@ -21,7 +21,7 @@ namespace AnyCAD.Demo.Graphics
             var spline = CurveBuilder.MakeBSplineByCurves(new TopoShapeList { curve1, curve2 }, EnumConvertParameterisationType.Polynomial);
           
 
-            render.ShowShape(spline, ColorTable.AliceBlue);
+            render.ShowSceneNode(BrepSceneNode.Create(spline, ColorTable.AliceBlue, true));
         }
     }
 }

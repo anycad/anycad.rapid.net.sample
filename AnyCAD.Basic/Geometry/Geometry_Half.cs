@@ -21,7 +21,7 @@ namespace AnyCAD.Demo.Geometry
             var halfSpace = ShapeBuilder.MakeHalfSpace(new GPnt(), new GDir(0, 0, 1));
             surf = BooleanTool.Cut(surf, halfSpace);
 
-            render.ShowShape(surf, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(surf, ColorTable.Red, true));
 
         }
     }

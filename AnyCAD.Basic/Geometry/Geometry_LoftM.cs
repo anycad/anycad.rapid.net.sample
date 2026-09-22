@@ -36,7 +36,7 @@ namespace AnyCAD.Demo.Geometry
 
 
             var temp1 = FeatureTool.Loft(tg, true, true);
-            render.ShowShape(temp1, ColorTable.Hex(0xFF0000));
+            render.ShowSceneNode(BrepSceneNode.Create(temp1, ColorTable.Hex(0xFF0000), true));
 
         
 

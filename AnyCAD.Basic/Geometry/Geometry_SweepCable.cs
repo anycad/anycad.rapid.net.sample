@@ -30,7 +30,7 @@ namespace AnyCAD.Demo.Geometry
             }
 
             var path = SketchBuilder.MakePolygon(points, false);
-            render.ShowShape(path, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Red, true));
 
             var curve = new ParametricCurve(path);
             var rt = curve.D1(curve.FirstParameter());
@@ -38,7 +38,7 @@ namespace AnyCAD.Demo.Geometry
             var position = rt.GetPoint();
             var dir = new GDir(rt.GetVectors()[0]);
             var sketch = SketchBuilder.MakeCircle(position, 10, dir);
-            render.ShowShape(sketch, new Vector3(0.8f));
+            render.ShowSceneNode(BrepSceneNode.Create(sketch, new Vector3(0.8f), true));
             var pipe = FeatureTool.SweepByFrenet(sketch, path, EnumSweepTransitionMode.RoundCorner, false);
 
             try
@@ -46,7 +46,7 @@ namespace AnyCAD.Demo.Geometry
 
                 if (pipe != null)
                 {
-                    render.ShowShape(pipe, new Vector3(0.8f));
+                    render.ShowSceneNode(BrepSceneNode.Create(pipe, new Vector3(0.8f), true));
                 }
 
             }
@@ -63,9 +63,10 @@ namespace AnyCAD.Demo.Geometry
             var we = new WireExplor(sketch);
             var wire = we.GetOuterWire();
 
-            render.ShowShape(path, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Red, true));
             var pipe = FeatureTool.SweepByFrenet(wire, path, EnumSweepTransitionMode.RoundCorner, true);
-            var node = BrepSceneNode.Cast(render.ShowShape(pipe, ColorTable.Chocolate));
+            var node = BrepSceneNode.Create(pipe, ColorTable.Chocolate, true);
+            render.ShowSceneNode(node);
             node.SetDisplayFilter(EnumShapeFilter.Face);
         }
         public override void Run(IRenderView render)

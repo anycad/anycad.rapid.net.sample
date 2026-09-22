@@ -65,7 +65,7 @@ class Geometry_SweepBySections : TestCase
         var shape = FeatureTool.SweepBySections(shapeList, path, EnumSweepTransitionMode.RoundCorner, true, false, false);
         //var shape = FeatureTool.SweepByFrenet(sketch1, path, EnumSweepTransitionMode.RoundCorner, true, true);
 
-        mRenderView.ShowShape(shape, new Vector3(0.8f));
+        mRenderView.ShowSceneNode(BrepSceneNode.Create(shape, new Vector3(0.8f), true));
 
     }
 

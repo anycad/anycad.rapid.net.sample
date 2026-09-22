@@ -9,10 +9,10 @@ namespace AnyCAD.Demo.Geometry
         public void Sweep(IRenderView render)
         {
             var path2 = ShapeIO.Open(GetResourcePath("sweep/path_pl.igs"));
-            render.ShowShape(path2, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(path2, ColorTable.Red, true));
             var rectShp = SketchBuilder.MakeRectangle(GP.YOZ(), 0.2, 0.1, 0, false);
             rectShp = TransformTool.Translate(rectShp, new GVec(0.0, 5.0, 0.0));
-            render.ShowShape(rectShp, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(rectShp, ColorTable.Blue, true));
             //var topshp3 = FeatureTool.SweepByFrenet(rectShp, path2, EnumSweepTransitionMode.RoundCorner, true, false, false);
             //render.ShowShape(topshp3, ColorTable.Red);
         }
@@ -28,7 +28,7 @@ namespace AnyCAD.Demo.Geometry
             var line = CurveBuilder.MakeLine(new GPnt(), new GPnt(0, 100, 0));
             var shape = FeatureTool.SweepByFrenet(wire, line, EnumSweepTransitionMode.Transformed, true);
 
-            render.ShowShape(shape, ColorTable.Azure);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Azure, true));
 
         }
 
@@ -39,11 +39,11 @@ namespace AnyCAD.Demo.Geometry
 
             var shape = FeatureTool.SweepByFrenet(spline, path, EnumSweepTransitionMode.Transformed, false, false, false);
 
-            render.ShowShape(shape, ColorTable.Red);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Red, true));
 
             var cylinder = ShapeIO.Open(GetResourcePath("sweep/Cylinder.igs"));
 
-            render.ShowShape(cylinder, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(cylinder, ColorTable.Blue, true));
         }
         public override void Run(IRenderView render)
         {

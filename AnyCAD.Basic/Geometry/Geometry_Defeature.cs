@@ -18,7 +18,7 @@ namespace AnyCAD.Demo.Geometry
             foreach( var face in faces )
             {
                 var newShape = FixShapeTool.RemoveInternalWires(face, 100000);
-                render.ShowShape(newShape, ColorTable.LightBlue);
+                render.ShowSceneNode(BrepSceneNode.Create(newShape, ColorTable.LightBlue, true));
             }
 
         }

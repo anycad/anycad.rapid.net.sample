@@ -22,11 +22,12 @@ namespace AnyCAD.Demo.Geometry
             }
            
             var wire = SketchBuilder.MakeWire(edges);
-            
-            var wireNode = render.ShowShape(wire, ColorTable.Red);
+
+            var wireNode = BrepSceneNode.Create(wire, ColorTable.Red, true);
+            render.ShowSceneNode(wireNode);
             wireNode.SetChildrenPickable(false);
 
-            render.ShowShape(shape, ColorTable.Gray);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Gray, true));
 
         }
     }

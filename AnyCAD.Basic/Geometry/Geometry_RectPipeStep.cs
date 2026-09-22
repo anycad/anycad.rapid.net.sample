@@ -13,7 +13,7 @@ namespace AnyCAD.Demo.Geometry
 
             var extrude = FeatureTool.Extrude(cut, 100, GP.DZ());
 
-            render.ShowShape(extrude, ColorTable.Blue);
+            render.ShowSceneNode(BrepSceneNode.Create(extrude, ColorTable.Blue, true));
         }
     }
 }

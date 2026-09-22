@@ -10,7 +10,7 @@ namespace AnyCAD.Demo.Geometry
 
             var fillet = FeatureTool.Fillet(shape1, new Uint32List(new uint[] { 5, 4 }), new DoubleList(new double[] { 5, 5 }));
 
-            render.ShowShape(fillet, ColorTable.Aqua);
+            render.ShowSceneNode(BrepSceneNode.Create(fillet, ColorTable.Aqua, true));
         }
     }
 }

@@ -67,11 +67,11 @@ namespace AnyCAD.Demo.Geometry
                 var items = task.GetAwaiter().GetResult();
                 foreach(var item in items)
                 {
-                    render.ShowShape(item, ColorTable.GreenYellow);
+                    render.ShowSceneNode(BrepSceneNode.Create(item, ColorTable.GreenYellow, true));
                 }
             }
 
-            render.ShowShape(shape, ColorTable.BrulyWood);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.BrulyWood, true));
         }
     }
 }

@@ -11,7 +11,7 @@ namespace AnyCAD.Demo.Geometry
                 return;
 
             var shape = ShapeIO.Open(fileName);
-            if(shape == null) 
+            if (shape == null)
                 return;
 
             var faceList = shape.GetChildren(EnumTopoShapeType.Topo_FACE);
@@ -19,20 +19,21 @@ namespace AnyCAD.Demo.Geometry
             int halfCount = faceList.Count / 2; int ii = 0;
             float x = 0, y = 0;
             float maxY = 0;
-            foreach ( var face in faceList )
+            foreach (var face in faceList)
             {
                 var wires = AdvFeatureTool.Unwrap(face);
                 var plane = SketchBuilder.MakePolygonFace(wires);
-                if(plane != null)
+                if (plane != null)
                 {
-                    var node = render.ShowShape(plane, ColorTable.GreenYellow);
+                    var node = BrepSceneNode.Create(plane, ColorTable.GreenYellow, true);
+                    render.ShowSceneNode(node);
                     node.SetTransform(Matrix4d.makeTranslation(x, y, 0));
                     node.RequestUpdate();
 
                     var bbox = node.GetBoundingBox();
                     var sz = bbox.getSize();
 
-                    if(ii == halfCount)
+                    if (ii == halfCount)
                     {
                         x = 0;
                         y = maxY;
@@ -42,7 +43,7 @@ namespace AnyCAD.Demo.Geometry
                         x += (float)sz.x;
                     }
 
-                    if(ii < halfCount)
+                    if (ii < halfCount)
                     {
 
                         maxY = System.Math.Max(maxY, (float)sz.y);
@@ -51,7 +52,7 @@ namespace AnyCAD.Demo.Geometry
                 }
             }
 
-            render.ShowShape(shape, ColorTable.Honeydew);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Honeydew, true));
         }
     }
 }

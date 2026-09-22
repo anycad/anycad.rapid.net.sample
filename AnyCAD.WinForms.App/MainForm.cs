@@ -337,7 +337,7 @@ namespace AnyCAD.Demo
             CADReader doc = new CADReader();
             doc.Open(dialog.FileName, (XdeNode xn, TopoShape shape, GTrsf trf, Vector3 color) =>
             {
-                mRenderView.ShowShape(TransformTool.Transform(shape, trf), color);
+                mRenderView.ShowSceneNode(BrepSceneNode.Create(TransformTool.Transform(shape, trf), color, true));
             });
 
             mRenderView.ZoomAll();
@@ -357,14 +357,14 @@ namespace AnyCAD.Demo
             var solidList = shape.GetChildren(EnumTopoShapeType.Topo_SOLID);
             if (solidList.Count > 0)
             {
-                foreach (var solid in solidList)
-                {
-                    mRenderView.ShowShape(solid, new Vector3(0.8f));
-                }
+                    foreach (var solid in solidList)
+                    {
+                        mRenderView.ShowSceneNode(BrepSceneNode.Create(solid, new Vector3(0.8f), true));
+                    }
             }
             else
             {
-                mRenderView.ShowShape(shape, new Vector3(0.8f));
+                mRenderView.ShowSceneNode(BrepSceneNode.Create(shape, new Vector3(0.8f), true));
             }
 
 

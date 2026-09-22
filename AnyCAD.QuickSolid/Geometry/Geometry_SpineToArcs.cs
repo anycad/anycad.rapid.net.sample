@@ -19,10 +19,11 @@ namespace AnyCAD.Demo.Geometry
                     var simpleCurve = AdvCurveBuilder.SplineToArcs(edge, 0.01);
                     foreach(var curve in simpleCurve)
                     {
-                        render.ShowShape(curve, ColorTable.Red);
+                        render.ShowSceneNode(BrepSceneNode.Create(curve, ColorTable.Red, true));
                     }
 
-                    var node = render.ShowShape(edge, ColorTable.Green);
+                    var node = BrepSceneNode.Create(edge, ColorTable.Green, true);
+                    render.ShowSceneNode(node);
                     node.SetTransform(Matrix4d.makeTranslate(0,0,1));
                 }
             }

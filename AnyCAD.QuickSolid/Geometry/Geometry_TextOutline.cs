@@ -27,7 +27,7 @@ namespace AnyCAD.Demo.Geometry
                 }
             }
 
-            render.ShowShape(wires, ColorTable.玫瑰棕色);
+            render.ShowSceneNode(BrepSceneNode.Create(wires, ColorTable.玫瑰棕色, true));
         }
     }
 }

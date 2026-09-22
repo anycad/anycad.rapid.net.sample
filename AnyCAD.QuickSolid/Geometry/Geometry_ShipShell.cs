@@ -76,7 +76,7 @@ namespace AnyCAD.QuickSolid.Geometry
             hullCurves.Add(midCurve);
             hullCurves.Add(bowCurve);
             TopoShape hullSurface = FeatureTool.Loft(hullCurves, false, false);
-            mRenderControl.ShowShape(hullSurface, new Vector3(0.2f, 0.4f, 0.8f));
+            mRenderControl.ShowSceneNode(BrepSceneNode.Create(hullSurface, new Vector3(0.2f, 0.4f, 0.8f), true));
             System.Diagnostics.Debug.WriteLine("外板曲面创建成功");
 
             // ========== 4. 用直线放样创建甲板面 ==========
@@ -87,7 +87,7 @@ namespace AnyCAD.QuickSolid.Geometry
             TopoShape deckSurface = FeatureTool.Loft(deckCurves, false, false);
             //mRenderControl.ShowShape(deckSurface, mRenderControl.GetMaterial(new Vector3(0.3f, 0.8f, 0.3f), 0.5f), null);
 
-            mRenderControl.ShowShape(deckSurface, new Vector3(0.3f, 0.8f, 0.3f));
+            mRenderControl.ShowSceneNode(BrepSceneNode.Create(deckSurface, new Vector3(0.3f, 0.8f, 0.3f), true));
 
             System.Diagnostics.Debug.WriteLine("甲板曲面创建成功");
 
@@ -96,7 +96,7 @@ namespace AnyCAD.QuickSolid.Geometry
             bowFaces.Add(bowCurve);
             bowFaces.Add(bowLine);
             TopoShape bowSurface = FeatureTool.Loft(bowFaces, false, false);
-            mRenderControl.ShowShape(bowSurface, new Vector3(1.0f, 0.6f, 0.2f));
+            mRenderControl.ShowSceneNode(BrepSceneNode.Create(bowSurface, new Vector3(1.0f, 0.6f, 0.2f), true));
             System.Diagnostics.Debug.WriteLine("船首封板创建成功");
 
             // ========== 6. 创建尾封板面（船尾曲线 + 船尾直线） ==========
@@ -104,7 +104,7 @@ namespace AnyCAD.QuickSolid.Geometry
             sternFaces.Add(sternCurve);
             sternFaces.Add(sternLine);
             TopoShape sternSurface = FeatureTool.Loft(sternFaces, false, false);
-            mRenderControl.ShowShape(sternSurface, new Vector3(0.9f, 0.2f, 0.2f));
+            mRenderControl.ShowSceneNode(BrepSceneNode.Create(sternSurface, new Vector3(0.9f, 0.2f, 0.2f), true));
             System.Diagnostics.Debug.WriteLine("船尾封板创建成功");
 
             // ========== 7. 收集所有面 ==========
@@ -142,7 +142,7 @@ namespace AnyCAD.QuickSolid.Geometry
                     {
                         // 隐藏曲面，显示实体
                         mRenderControl.ClearScene();
-                        mRenderControl.ShowShape(solid, new Vector3(0.2f, 0.5f, 0.8f));
+                        mRenderControl.ShowSceneNode(BrepSceneNode.Create(solid, new Vector3(0.2f, 0.5f, 0.8f), true));
                         System.Diagnostics.Debug.WriteLine("封闭实体创建成功！");
                     }
                     else

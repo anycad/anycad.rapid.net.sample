@@ -11,13 +11,13 @@ namespace AnyCAD.Demo.Geometry
             var w2 = ShapeIO.Open(GetResourcePath("CutByWire/wire2.brep"));
 
             var f0 = AdvSurfaceBuilder.AddHoles(faces, new TopoShapeList { w1, w2 });
-            render.ShowShape(f0, ColorTable.AliceBlue);
+            render.ShowSceneNode(BrepSceneNode.Create(f0, ColorTable.AliceBlue, true));
 
             var f1 = AdvSurfaceBuilder.MakeSurface(faces, w1);
-            render.ShowShape(f1, ColorTable.LightPink);
+            render.ShowSceneNode(BrepSceneNode.Create(f1, ColorTable.LightPink, true));
 
             var f2 = AdvSurfaceBuilder.MakeSurface(faces, w2);
-            render.ShowShape(f2, ColorTable.Purple);
+            render.ShowSceneNode(BrepSceneNode.Create(f2, ColorTable.Purple, true));
         }
     }
 }

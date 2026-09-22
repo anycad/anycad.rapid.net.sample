@@ -11,8 +11,8 @@ namespace AnyCAD.Demo.Graphics
         // L系统参数
         string mAxiom = "F";           // 起始符号
         Dictionary<char, string> mRules = new Dictionary<char, string>(); // 产生式规则
-        int mIterations = 5;           // 迭代次数
-        float mAngle = 25.0f;          // 旋转角度
+        int mIterations = 5;           // 迭代次数 (保留作说明，实际运行时使用 mCurrentIterations)
+        float mAngle = 25.0f;          // 旋转角度 (保留作说明，实际运行时使用 mCurrentAngle)
         float mLength = 10.0f;         // 线段长度
         float mLengthScale = 0.5f;     // 长度缩放因子
 

@@ -78,7 +78,7 @@ namespace AnyCAD.Demo.Geometry
 
             var cut = BooleanTool.Cut(shape, feature);   // 求差  保留前面的一个
             if (cut != null)
-                render.ShowShape(cut, ColorTable.Green);
+                render.ShowSceneNode(BrepSceneNode.Create(cut, ColorTable.Green, true));
 
             //var cut2 = BooleanTool.Cut(feature, shape);
             //if (cut2 != null)

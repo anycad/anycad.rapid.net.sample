@@ -11,8 +11,8 @@ namespace AnyCAD.Demo.Geometry
             var pt = new GPnt(30, 1, 0);
             var line = SketchBuilder.MakeTangentLine(cirlce, pt, new GLin(pt, new GDir(1, 0, 0)), Math.PI / 2, 100);
 
-            renderer.ShowShape(cirlce, ColorTable.Red);
-            renderer.ShowShape(line, ColorTable.Green);
+            renderer.ShowSceneNode(BrepSceneNode.Create(cirlce, ColorTable.Red, true));
+            renderer.ShowSceneNode(BrepSceneNode.Create(line, ColorTable.Green, true));
         }
     }
 }

@@ -17,9 +17,9 @@ namespace AnyCAD.Demo.Geometry
             var wires = wireExp.GetInnerWires();
             foreach(var wire in wires)
             {
-                render.ShowShape(wire, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.Red, true));
             }
-            render.ShowShape(shape,  ColorTable.LightYellow);
+            render.ShowSceneNode(BrepSceneNode.Create(shape,  ColorTable.LightYellow, true));
         }
     }
 }

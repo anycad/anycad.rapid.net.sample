@@ -56,7 +56,7 @@ namespace AnyCAD.Demo.Geometry
                 renderer.ShowSceneNode(axw);
             }
 
-            renderer.ShowShape(wire, ColorTable.DarkRed);
+            renderer.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.DarkRed, true));
         }
     }
 }

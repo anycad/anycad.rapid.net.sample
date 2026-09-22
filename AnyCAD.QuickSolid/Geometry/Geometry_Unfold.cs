@@ -10,8 +10,9 @@ namespace AnyCAD.Demo.Geometry
 
             var plan = SheetMetalTool.Unfold(solid, 0.5, 0.1);
 
-            render.ShowShape(solid, ColorTable.AliceBlue);
-            var node = render.ShowShape(plan, ColorTable.LightCoral);
+            render.ShowSceneNode(BrepSceneNode.Create(solid, ColorTable.AliceBlue, true));
+            var node = BrepSceneNode.Create(plan, ColorTable.LightCoral, true);
+            render.ShowSceneNode(node);
             node.SetTransform(Matrix4d.makeTranslate(0, 0, -100));
         }
     }

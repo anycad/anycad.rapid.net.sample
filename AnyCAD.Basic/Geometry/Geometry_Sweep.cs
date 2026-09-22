@@ -13,22 +13,22 @@ namespace AnyCAD.Demo.Geometry
             {
                 GPntList points = new GPntList { GP.Origin(), new GPnt(20, 10, 30), new GPnt(50, 50, 50), };
                 var path = SketchBuilder.MakeBSpline(points);
-                render.ShowShape(path, ColorTable.Green);
+                render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Green, true));
 
                 {
                     var feature = FeatureTool.SweepByFrenet(sketch, path, EnumSweepTransitionMode.RoundCorner, false, true, true);
-                    render.ShowShape(feature, ColorTable.Blue);
+                    render.ShowSceneNode(BrepSceneNode.Create(feature, ColorTable.Blue, true));
                 }
 
                 {
                     var feature = FeatureTool.SweepByFrenet(sketch, path, EnumSweepTransitionMode.RoundCorner, true, false, false);
-                    var node = render.ShowShape(feature, ColorTable.RoyalBlue);
+                    var node = BrepSceneNode.Create(feature, ColorTable.RoyalBlue, true); render.ShowSceneNode(node);
                     node.SetTransform(Matrix4d.makeTranslation(50, 50, 0));
                     node.RequestUpdate();
                 }
                 {
                     var feature2 = FeatureTool.Sweep(sketch, path, EnumGeomFillTrihedron.ConstantNormal);
-                    var node = render.ShowShape(feature2, ColorTable.Green);
+                    var node = BrepSceneNode.Create(feature2, ColorTable.Green, true); render.ShowSceneNode(node);
                     node.SetTransform(Matrix4d.makeTranslation(-50,-50,0));
                     node.RequestUpdate();
                 }

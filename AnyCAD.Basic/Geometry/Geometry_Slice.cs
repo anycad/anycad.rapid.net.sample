@@ -16,7 +16,7 @@ namespace AnyCAD.Demo.Geometry
 
                 var result = BooleanTool.Slice(shape, pos, dir, 0.01);
                 foreach(var face in result)
-                    render.ShowShape(face, ColorTable.BlanchedAlmond);
+                    render.ShowSceneNode(BrepSceneNode.Create(face, ColorTable.BlanchedAlmond, true));
             }
 
             var material = MeshStandardMaterial.Create("cut-transparent");

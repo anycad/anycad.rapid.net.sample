@@ -27,8 +27,8 @@ namespace AnyCAD.Demo.Geometry
                 render.ShowSceneNode(node);
             }
 
-            render.ShowShape(arc, ColorTable.Red);
-            render.ShowShape(line, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(arc, ColorTable.Red, true));
+            render.ShowSceneNode(BrepSceneNode.Create(line, ColorTable.Green, true));
         }
     }
 }

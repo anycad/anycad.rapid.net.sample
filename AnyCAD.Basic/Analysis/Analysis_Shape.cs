@@ -23,9 +23,9 @@ namespace AnyCAD.Demo.Geometry
             {
                 var edge = shapeExplor.GetEdge(ii);
                 if(edge.GetCurveType() == EnumCurveType.CurveType_Line)
-                    renderer.ShowShape(edge.GetShape(), ColorTable.Blue);
+                    renderer.ShowSceneNode(BrepSceneNode.Create(edge.GetShape(), ColorTable.Blue, true));
                 else
-                    renderer.ShowShape(edge.GetShape(), ColorTable.Red);
+                    renderer.ShowSceneNode(BrepSceneNode.Create(edge.GetShape(), ColorTable.Red, true));
             }
         }
     }

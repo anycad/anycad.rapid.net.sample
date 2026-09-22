@@ -14,7 +14,7 @@ namespace AnyCAD.Demo.Geometry
             // make loft
             var shape =  FeatureTool.Loft(baseSketch, topSketch, true);
 
-            render.ShowShape(shape, ColorTable.Green);
+            render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.Green, true));
         }
     }
 }

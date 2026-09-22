@@ -14,7 +14,7 @@ namespace AnyCAD.Demo.Geometry
 
             var face = BooleanTool.Fuse(face1, face2);
 
-            render.ShowShape(face, ColorTable.LightBlue);
+            render.ShowSceneNode(BrepSceneNode.Create(face, ColorTable.LightBlue, true));
         }
     }
 }

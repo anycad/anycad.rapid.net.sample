@@ -8,7 +8,7 @@ namespace AnyCAD.Demo.Geometry
         {           
             var dxf = ShapeIO.Open(GetResourcePath("dxf/tiger.dxf"));
 
-            render.ShowShape(dxf, ColorTable.LightGreen);
+            render.ShowSceneNode(BrepSceneNode.Create(dxf, ColorTable.LightGreen, true));
 
             var circle = CurveBuilder.MakeCircle(new GPnt(), 50, new GDir(0, 0, 1));
             var face = FeatureTool.Extrude(circle, 500, new GDir(0, 0, -1));
@@ -17,9 +17,9 @@ namespace AnyCAD.Demo.Geometry
             {
                 var curves = AdvFeatureTool.Wrapping(edge, face);
 
-                render.ShowShape(curves, ColorTable.Red);
+                render.ShowSceneNode(BrepSceneNode.Create(curves, ColorTable.Red, true));
             }
-            render.ShowShape(face, ColorTable.LightGray);
+            render.ShowSceneNode(BrepSceneNode.Create(face, ColorTable.LightGray, true));
         }
     }
 }

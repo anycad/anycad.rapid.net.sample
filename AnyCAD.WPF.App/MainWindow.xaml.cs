@@ -49,6 +49,8 @@ namespace AnyCAD.WPF
             if (vm == null)
                 throw new Exception("DataContext is null!");
 
+            CoordinateWidgetSetting setting = new CoordinateWidgetSetting(this.mRenderCtrl.Viewer);
+            setting.SetCoordinateWidget(EnumViewCoordinateType.AxisAndSphere);
             vm.ViewReady();
         }
 

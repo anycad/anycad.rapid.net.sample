@@ -1,5 +1,6 @@
 ﻿using AnyCAD.Foundation;
 using System;
+using System.Xml.Linq;
 
 namespace AnyCAD.Demo.Geometry
 {
@@ -10,7 +11,10 @@ namespace AnyCAD.Demo.Geometry
             //创建实体
 
             TopoShape aa1 = CreateArcBoard2(render, 300, 500, 30, 10, 10, 45, 2000);
-            render.ShowSceneNode(BrepSceneNode.Create(aa1, ColorTable.LightBlue, true));
+            var node = BrepSceneNode.Create(aa1, ColorTable.LightBlue, true);
+            render.ShowSceneNode(node);
+            render.ViewContext.GetSceneManager().SelectSubTopo(node.GetUuid(), EnumTopoShapeType.Topo_FACE, 1);
+
         }
 
 

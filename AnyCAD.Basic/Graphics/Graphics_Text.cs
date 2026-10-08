@@ -23,7 +23,7 @@ namespace AnyCAD.Demo.Graphics
                 fontMaterial.SetBackground(new Vector3(0, 0, 1));
                 fontMaterial.SetBillboard(true);
 
-                var dim = fontMaterial.SetText(" Hello 世界! ", 128, "LS");
+                var dim = fontMaterial.SetText("Hello 世界!", 128, "LS");
                 var shape = GeometryBuilder.CreatePlane(dim.x * 0.05f, dim.y * 0.05f);
 
                 var node = new PrimitiveSceneNode(shape, fontMaterial);
@@ -47,13 +47,13 @@ namespace AnyCAD.Demo.Graphics
             }
 
             {
-                var text = new TextSceneNode(" 33.0℃ ", 64, ColorTable.White, ColorTable.Green, true);
-                var tag = TagNode2D.Create(text, new Vector3(10, 10, 0), new Vector3(0));
-                render.ShowSceneNode(tag);
+                var text = new TextSceneNode("33.0℃", 32, ColorTable.White, ColorTable.Green, true, new Vector4(13,1,10,1), 2, ColorTable.Red);
+                text.SetTransform(Matrix4d.makeTranslate(100, 100, 100));
+                render.ShowSceneNode(text);
             }
 
             {
-                var text = TextSceneNode.Create("不缩放大小", ColorTable.Green, 24, true);
+                var text = TextSceneNode.Create("不缩放大小", ColorTable.Green, 32, true);
                 var tag = TagNode2D.Create(text, new Vector3(-10, -10, -10));               
                 render.ShowSceneNode(tag);
 

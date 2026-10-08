@@ -86,19 +86,20 @@ API4AI/
 
 ## 2 程序示例
 
-本仓库共包含 **130** 个可运行示例，全部通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。
-下表列出了**全部示例**：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。效果图存放于 [showcase](showcase) 目录，
+本仓库共包含 **120** 个可运行示例，全部通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。
+下表列出了全部可正常运行并截图成功的示例：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。
+另有 **10** 个示例因原生崩溃或托管异常无法截图，未列入下表（清单见 [scripts/capture_skip.txt](scripts/capture_skip.txt)）。效果图存放于 [showcase](showcase) 目录，
 由 [scripts](scripts/README.md) 中的工具自动运行每个示例并截图生成（三维模型自动采用等轴测视角）。
 
 | 模块 | 工程 | 数量 | 说明 |
 | --- | --- | --- | --- |
-| 基础功能 | AnyCAD.Basic | 86 | 几何造型、分析、显示、交互等基础功能示例 |
-| 运动仿真与高级功能 | AnyCAD.Advanced | 23 | 运动仿真（碰撞、动力学、机器人）、CAE、点云、交互测量等高级功能示例 |
-| 高级造型 | AnyCAD.QuickSolid | 21 | 快速建模与高级造型（放样、展开、船体、管件等）示例 |
+| 基础功能 | AnyCAD.Basic | 83 | 几何造型、分析、显示、交互等基础功能示例 |
+| 运动仿真与高级功能 | AnyCAD.Advanced | 22 | 运动仿真（碰撞、动力学、机器人）、CAE、点云、交互测量等高级功能示例 |
+| 高级造型 | AnyCAD.QuickSolid | 15 | 快速建模与高级造型（放样、展开、船体、管件等）示例 |
 
-### 2.1 基础功能（AnyCAD.Basic，共 86 个）
+### 2.1 基础功能（AnyCAD.Basic，共 83 个）
 
-**造型（39）**
+**造型（37）**
 
 | 示例 | 源码 | 效果图 |
 | --- | --- | --- |
@@ -134,8 +135,6 @@ API4AI/
 | Sweep | [Geometry_Sweep.cs](AnyCAD.Basic/Geometry/Geometry_Sweep.cs) | <img src="showcase/geometry.sweep.png" width="240" alt="Sweep"/> |
 | SweepByFrenet | [Geometry_SweepByFrenet.cs](AnyCAD.Basic/Geometry/Geometry_SweepByFrenet.cs) | <img src="showcase/geometry.sweepbyfrenet.png" width="240" alt="SweepByFrenet"/> |
 | SweepBySections | [Geometry_SweepBySections.cs](AnyCAD.Basic/Geometry/Geometry_SweepBySections.cs) | <img src="showcase/geometry.sweepbysections.png" width="240" alt="SweepBySections"/> |
-| SweepCable | [Geometry_SweepCable.cs](AnyCAD.Basic/Geometry/Geometry_SweepCable.cs) | ⚠️ 截图失败 |
-| SweepGear | [Geometry_SweepGear.cs](AnyCAD.Basic/Geometry/Geometry_SweepGear.cs) | ⚠️ 截图失败 |
 | SweepLoft | [Geometry_SweepLoft.cs](AnyCAD.Basic/Geometry/Geometry_SweepLoft.cs) | <img src="showcase/geometry.sweeploft.png" width="240" alt="SweepLoft"/> |
 | TopoExplor | [Geometry_TopoExplor.cs](AnyCAD.Basic/Geometry/Geometry_TopoExplor.cs) | <img src="showcase/geometry.topoexplor.png" width="240" alt="TopoExplor"/> |
 | Transform | [Geometry_Transform.cs](AnyCAD.Basic/Geometry/Geometry_Transform.cs) | <img src="showcase/geometry.transform.png" width="240" alt="Transform"/> |
@@ -193,13 +192,12 @@ API4AI/
 | PickEdge | [Interaction_PickEdge.cs](AnyCAD.Basic/Interaction/Interaction_PickEdge.cs) | <img src="showcase/interaction.pickedge.png" width="240" alt="PickEdge"/> |
 | PickFace | [Interaction_PickFace.cs](AnyCAD.Basic/Interaction/Interaction_PickFace.cs) | <img src="showcase/interaction.pickface.png" width="240" alt="PickFace"/> |
 
-**分析（11）**
+**分析（10）**
 
 | 示例 | 源码 | 效果图 |
 | --- | --- | --- |
 | Curve | [Analysis_Curve.cs](AnyCAD.Basic/Analysis/Analysis_Curve.cs) | <img src="showcase/analysis.curve.png" width="240" alt="Curve"/> |
 | Distance | [Analysis_Distance.cs](AnyCAD.Basic/Analysis/Analysis_Distance.cs) | <img src="showcase/analysis.distance.png" width="240" alt="Distance"/> |
-| MiddlePath | [Analysis_MiddlePath.cs](AnyCAD.Basic/Analysis/Analysis_MiddlePath.cs) | ⚠️ 截图失败 |
 | PointPlane | [Analysis_PointPlane.cs](AnyCAD.Basic/Analysis/Analysis_PointPlane.cs) | <img src="showcase/analysis.pointplane.png" width="240" alt="PointPlane"/> |
 | PosAxis | [Analysis_PosAxis.cs](AnyCAD.Basic/Analysis/Analysis_PosAxis.cs) | <img src="showcase/analysis.posaxis.png" width="240" alt="PosAxis"/> |
 | Shape | [Analysis_Shape.cs](AnyCAD.Basic/Analysis/Analysis_Shape.cs) | <img src="showcase/analysis.shape.png" width="240" alt="Shape"/> |
@@ -209,7 +207,7 @@ API4AI/
 | TangentLine | [Analysis_TangentLine.cs](AnyCAD.Basic/Analysis/Analysis_TangentLine.cs) | <img src="showcase/analysis.tangentline.png" width="240" alt="TangentLine"/> |
 | Wire | [Analysis_Wire.cs](AnyCAD.Basic/Analysis/Analysis_Wire.cs) | <img src="showcase/analysis.wire.png" width="240" alt="Wire"/> |
 
-### 2.2 运动仿真与高级功能（AnyCAD.Advanced，共 23 个）
+### 2.2 运动仿真与高级功能（AnyCAD.Advanced，共 22 个）
 
 **交互（5）**
 
@@ -240,13 +238,12 @@ API4AI/
 | PointCloud | [Graphics_PointCloud.cs](AnyCAD.Advanced/Graphics/Graphics_PointCloud.cs) | <img src="showcase/graphics.pointcloud.png" width="240" alt="PointCloud"/> |
 | PointCloudWithNormal | [Graphics_PointCloud_Normals.cs](AnyCAD.Advanced/Graphics/Graphics_PointCloud_Normals.cs) | <img src="showcase/graphics.pointcloudwithnormal.png" width="240" alt="PointCloudWithNormal"/> |
 
-**仿真（8）**
+**仿真（7）**
 
 | 示例 | 源码 | 效果图 |
 | --- | --- | --- |
 | Additive | [Simulation_Additive.cs](AnyCAD.Advanced/Simulation/Simulation_Additive.cs) | <img src="showcase/simulation.additive.png" width="240" alt="Additive"/> |
 | Collision | [Simulation_Collision.cs](AnyCAD.Advanced/Simulation/Simulation_Collision.cs) | <img src="showcase/simulation.collision.png" width="240" alt="Collision"/> |
-| Collision2 | [Simulation_Collision2.cs](AnyCAD.Advanced/Simulation/Simulation_Collision2.cs) | ⚠️ 截图失败 |
 | DynamicRay | [Simulation_DynamicRay.cs](AnyCAD.Advanced/Simulation/Simulation_DynamicRay.cs) | <img src="showcase/simulation.dynamicray.png" width="240" alt="DynamicRay"/> |
 | Flying | [Simulation_Flying.cs](AnyCAD.Advanced/Simulation/Simulation_Flying.cs) | <img src="showcase/simulation.flying.png" width="240" alt="Flying"/> |
 | Mill | [Simulation_Mill.cs](AnyCAD.Advanced/Simulation/Simulation_Mill.cs) | <img src="showcase/simulation.mill.png" width="240" alt="Mill"/> |
@@ -259,31 +256,25 @@ API4AI/
 | --- | --- | --- |
 | Points | [Analysis_Points.cs](AnyCAD.Advanced/Analysis/Analysis_Points.cs) | <img src="showcase/analysis.points.png" width="240" alt="Points"/> |
 
-### 2.3 高级造型（AnyCAD.QuickSolid，共 21 个）
+### 2.3 高级造型（AnyCAD.QuickSolid，共 15 个）
 
-**造型（19）**
+**造型（13）**
 
 | 示例 | 源码 | 效果图 |
 | --- | --- | --- |
 | Bending | [Geometry_Bending.cs](AnyCAD.QuickSolid/Geometry/Geometry_Bending.cs) | <img src="showcase/geometry.bending.png" width="240" alt="Bending"/> |
-| BiArcs | [Geometry_BiArcs.cs](AnyCAD.QuickSolid/Curve/Geometry_BiArcs.cs) | ⚠️ 截图失败 |
-| BiArcsBasic | [Geometry_BiArcs.cs](AnyCAD.QuickSolid/Geometry/Geometry_BiArcs.cs) | ⚠️ 截图失败 |
-| CutByWires | [Geometry_CutByWire.cs](AnyCAD.QuickSolid/Geometry/Geometry_CutByWire.cs) | ⚠️ 截图失败 |
 | Hatcher | [Geometry_Hatcher.cs](AnyCAD.QuickSolid/Geometry/Geometry_Hatcher.cs) | <img src="showcase/geometry.hatcher.png" width="240" alt="Hatcher"/> |
 | HLR | [Geometry_HLR.cs](AnyCAD.QuickSolid/Geometry/Geometry_HLR.cs) | <img src="showcase/geometry.hlr.png" width="240" alt="HLR"/> |
 | Mirror | [Geometry_Mirror.cs](AnyCAD.QuickSolid/Geometry/Geometry_Mirror.cs) | <img src="showcase/geometry.mirror.png" width="240" alt="Mirror"/> |
 | ProjectionTestCase | [Geometry_Projection.cs](AnyCAD.QuickSolid/Geometry/Geometry_Projection.cs) | <img src="showcase/geometry.projectiontestcase.png" width="240" alt="ProjectionTestCase"/> |
 | ShipHullFromGrid | [Geometry_ShipHullFromGrid.cs](AnyCAD.QuickSolid/Geometry/Geometry_ShipHullFromGrid.cs) | <img src="showcase/geometry.shiphullfromgrid.png" width="240" alt="ShipHullFromGrid"/> |
 | ShipShell | [Geometry_ShipShell.cs](AnyCAD.QuickSolid/Geometry/Geometry_ShipShell.cs) | <img src="showcase/geometry.shipshell.png" width="240" alt="ShipShell"/> |
-| SplineToArcs | [Geometry_SpineToArcs.cs](AnyCAD.QuickSolid/Geometry/Geometry_SpineToArcs.cs) | ⚠️ 截图失败 |
 | SweepByPath | [Geometry_SweepByPath.cs](AnyCAD.QuickSolid/Geometry/Geometry_SweepByPath.cs) | <img src="showcase/geometry.sweepbypath.png" width="240" alt="SweepByPath"/> |
 | TextOutline | [Geometry_TextOutline.cs](AnyCAD.QuickSolid/Geometry/Geometry_TextOutline.cs) | <img src="showcase/geometry.textoutline.png" width="240" alt="TextOutline"/> |
 | Tube | [Geometry_Tube.cs](AnyCAD.QuickSolid/Geometry/Geometry_Tube.cs) | <img src="showcase/geometry.tube.png" width="240" alt="Tube"/> |
-| Unfold | [Geometry_Unfold.cs](AnyCAD.QuickSolid/Geometry/Geometry_Unfold.cs) | ⚠️ 截图失败 |
 | Unify | [Geometry_Unify.cs](AnyCAD.QuickSolid/Geometry/Geometry_Unify.cs) | <img src="showcase/geometry.unify.png" width="240" alt="Unify"/> |
 | Unwrap | [Geometry_Unwrap.cs](AnyCAD.QuickSolid/Geometry/Geometry_Unwrap.cs) | <img src="showcase/geometry.unwrap.png" width="240" alt="Unwrap"/> |
 | VesselHead | [Geometry_VesselHead.cs](AnyCAD.QuickSolid/Geometry/Geometry_VesselHead.cs) | <img src="showcase/geometry.vesselhead.png" width="240" alt="VesselHead"/> |
-| Wrap | [Geometry_Wrap.cs](AnyCAD.QuickSolid/Curve/Geometry_Wrap.cs) | ⚠️ 截图失败 |
 
 **分析（2）**
 
@@ -291,19 +282,6 @@ API4AI/
 | --- | --- | --- |
 | Curvature | [Analysis_Curvature.cs](AnyCAD.QuickSolid/Analysis/Analysis_Curvature.cs) | <img src="showcase/analysis.curvature.png" width="240" alt="Curvature"/> |
 | Holes | [Analysis_Holes.cs](AnyCAD.QuickSolid/Analysis/Analysis_Holes.cs) | <img src="showcase/analysis.holes.png" width="240" alt="Holes"/> |
-
-> ⚠️ 以下截图生成失败（共 10 个），待补拍：
-
-> - showcase/analysis.middlepath.png
-> - showcase/geometry.sweepcable.png
-> - showcase/geometry.sweepgear.png
-> - showcase/simulation.collision2.png
-> - showcase/geometry.biarcs.png
-> - showcase/geometry.wrap.png
-> - showcase/geometry.biarcsbasic.png
-> - showcase/geometry.cutbywires.png
-> - showcase/geometry.splinetoarcs.png
-> - showcase/geometry.unfold.png
 
 ## 3 Documentation
 

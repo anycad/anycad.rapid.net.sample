@@ -129,6 +129,8 @@ namespace AnyCADShowcaseRunner
         {
             _viewerReady = true;
             Log("viewer ready");
+
+            _view.SetViewCube(EnumViewCoordinateType.Sphere);
         }
 
         static void StartCapture()
@@ -153,8 +155,12 @@ namespace AnyCADShowcaseRunner
                     if (_maxCases > 0 && i >= _maxCases) break;
                     var c = cases[i];
                     string key = NormalizeCaseKey(c.group + "." + c.name);
-                    if (!string.IsNullOrEmpty(_onlyName) && c.name != _onlyName && (c.group + "." + c.name) != _onlyName)
-                        continue;
+                    if (!string.IsNullOrEmpty(_onlyName))
+                    {
+                        string onlyKey = NormalizeCaseKey(_onlyName);
+                        if (onlyKey != key && onlyKey != NormalizeCaseKey(c.name))
+                            continue;
+                    }
                     if (!string.IsNullOrEmpty(_viewProbe))
                     {
                         string probeKey = NormalizeCaseKey(_viewProbe);
@@ -194,6 +200,7 @@ namespace AnyCADShowcaseRunner
                         }
 
                         ApplySmartView(c);
+                        Pump(2000); // 截屏前等待场景完整渲染（部分场景纹理/大场景渲染较慢）
                         bool saved = SaveShot(outFile);
                         if (saved)
                         {

@@ -54,6 +54,7 @@ python .\verify_readme.py
 
 - 运行器必须位于 `bin\Release\net8.0-windows\`（TestCase.GetResourcePath 按 `AppBase\..\..\..\data` 解析资源）。
 - 本机 AnyCAD.Rapid.NET 构建的 `ScreenShot.SaveFile` 返回 false（缺陷），运行器改用 `CreateMemoryImage()` 取 PNG 字节直写。
+- 运行器在截图前会额外等待 2 秒（`Pump(2000)`），确保纹理、大场景等完整渲染后再截屏。
 - 部分用例存在原生库崩溃（如 Geometry/SweepCable、Geometry/SweepGear、Geometry/CutByWires）或托管异常
   （如 Analysis/MiddlePath、Geometry/BiArcs、Geometry/Wrap、Geometry/Unfold 等），守护循环会自动跳过并在 README 中标注。
 - `run_capture_loop.ps1` 必须保存为 **UTF-8 with BOM**（PowerShell 5.1 按 ANSI 读取无 BOM 脚本会导致中文路径乱码）。

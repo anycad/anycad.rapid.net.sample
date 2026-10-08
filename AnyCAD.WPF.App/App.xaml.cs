@@ -11,7 +11,9 @@ namespace AnyCAD.WPF
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             AnyCAD.Foundation.GlobalInstance.LogFileName = "anycad.log";
+            AnyCAD.Foundation.GlobalInstance.EnableD3DWPF = true;
             AnyCAD.Foundation.GlobalInstance.Initialize();
+            AnyCAD.Foundation.ExchangeInstance.Initialize();
             // 启用Shape捕捉功能。
             AnyCAD.Foundation.ModelingEngine.EnableSnapShape();
         }

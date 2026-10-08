@@ -8,6 +8,21 @@ REPO = r"D:\OpenSource\anycad.rapid.net.sample示例"
 CASE_MAP = os.path.join(REPO, "case_map.txt")
 SHOWCASE = os.path.join(REPO, "showcase")
 README = os.path.join(REPO, "README.md")
+SKIP_FILE = os.path.join(REPO, "scripts", "capture_skip.txt")
+
+
+def load_skip_keys():
+    """读取 capture_skip.txt，返回归一化键集合（小写、/ 转 .）。"""
+    keys = set()
+    if not os.path.exists(SKIP_FILE):
+        return keys
+    with open(SKIP_FILE, "r", encoding="utf-8-sig") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            keys.add(line.replace("\\", "/").replace("/", ".").lower())
+    return keys
 
 GROUP_UI = {
     "Graphics": "显示",
@@ -53,6 +68,11 @@ def main():
             module, group, name, fullname, cs = parts[0], parts[1], parts[2], parts[3], parts[4]
             rows.append(dict(module=module, group=group, name=name, cs=cs))
 
+    skip_keys = load_skip_keys()
+    before = len(rows)
+    rows = [r for r in rows if f"{r['group']}.{r['name']}".lower() not in skip_keys]
+    excluded = before - len(rows)
+
     # 校验截图存在
     missing = []
     for r in rows:
@@ -69,7 +89,8 @@ def main():
     lines = []
     lines.append("## 2 程序示例\n")
     lines.append(f"本仓库共包含 **{total}** 个可运行示例，全部通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。")
-    lines.append("下表列出了**全部示例**：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。效果图存放于 [showcase](showcase) 目录，")
+    lines.append("下表列出了全部可正常运行并截图成功的示例：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。")
+    lines.append(f"另有 **{excluded}** 个示例因原生崩溃或托管异常无法截图，未列入下表（清单见 [scripts/capture_skip.txt](scripts/capture_skip.txt)）。效果图存放于 [showcase](showcase) 目录，")
     lines.append("由 [scripts](scripts/README.md) 中的工具自动运行每个示例并截图生成（三维模型自动采用等轴测视角）。\n")
     lines.append("| 模块 | 工程 | 数量 | 说明 |")
     lines.append("| --- | --- | --- | --- |")
@@ -126,7 +147,7 @@ def main():
     with open(README, "w", encoding="utf-8") as f:
         f.write(new_content)
 
-    print(f"OK: {total} rows, missing images: {len(missing)}")
+    print(f"OK: {total} rows (excluded {excluded} by capture_skip.txt), missing images: {len(missing)}")
     for x in missing:
         print("  MISSING: " + x)
 

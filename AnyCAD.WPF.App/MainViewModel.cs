@@ -155,16 +155,12 @@ namespace AnyCAD.WPF
         [RelayCommand]
         void OnOpenMesh()
         {
-            var dlg = new Microsoft.Win32.OpenFileDialog
-            {
-                DefaultExt = ".obj",
-                Filter = SceneIO.FormatFilters()
-            };
-            if (dlg.ShowDialog() != true)
+            var fileName = DialogUtil.OpenFileDialog("打开", SceneIO.ReaderFilters());
+            if (fileName.IsEmpty())
                 return;
 
             SceneNode? node = null;
-            node = SceneIO.Load(dlg.FileName);
+            node = SceneIO.Load(fileName);
 
             if (node == null)
                 return;

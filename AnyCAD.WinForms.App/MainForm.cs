@@ -143,12 +143,11 @@ namespace AnyCAD.Demo
 
         private void importToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenFileDialog dlg = new OpenFileDialog();
-            dlg.Filter = SceneIO.FormatFilters();
-            if (dlg.ShowDialog() != DialogResult.OK)
+            var fileName = DialogUtil.OpenFileDialog("打开", SceneIO.ReaderFilters());
+            if (fileName.IsEmpty())
                 return;
 
-            var node = SceneIO.Load(dlg.FileName);
+            var node = SceneIO.Load(fileName);
             if (node == null)
                 return;
 

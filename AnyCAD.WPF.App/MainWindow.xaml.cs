@@ -64,5 +64,32 @@ namespace AnyCAD.WPF
             });
         }
 
+        /// <summary>
+        /// 浮动工具条命令：命令名放在按钮的 Tag 上，经 RenderControl（IRenderView）执行。
+        /// 模式类命令（ToggleButton）在工具条内互斥选中：点亮的那个表示当前交互模式。
+        /// </summary>
+        private void ToolbarCommand_Click(object sender, RoutedEventArgs e)
+        {
+            var commandName = (sender as FrameworkElement)?.Tag as string;
+            if (string.IsNullOrEmpty(commandName))
+                return;
+
+            mRenderCtrl.ExecuteCommand(commandName, new AnyCAD.Foundation.ParameterDict());
+
+            if (sender is System.Windows.Controls.Primitives.ToggleButton clicked)
+            {
+                // 互斥：同一 StackPanel 里其余模式按钮取消选中
+                if (clicked.Parent is StackPanel panel)
+                {
+                    foreach (var child in panel.Children)
+                    {
+                        if (child is System.Windows.Controls.Primitives.ToggleButton tb && !ReferenceEquals(tb, clicked))
+                            tb.IsChecked = false;
+                    }
+                }
+                clicked.IsChecked = true;
+            }
+        }
+
     }
 }

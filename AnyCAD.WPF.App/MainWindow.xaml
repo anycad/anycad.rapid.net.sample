@@ -20,7 +20,164 @@
                 <ColumnDefinition Width="3"/>
                 <ColumnDefinition MinWidth="100" Width="200"/>
             </Grid.ColumnDefinitions>
-            <anycad:RenderControl Grid.Column="0" x:Name="mRenderCtrl" Margin="0,0,0,0" ViewerReady="RenderCtrl_ViewerReady"/>
+            <Grid Grid.Column="0">
+                <anycad:RenderControl x:Name="mRenderCtrl" Margin="0,0,0,0" ViewerReady="RenderCtrl_ViewerReady"/>
+
+                <!-- 浮动工具条：顶部居中叠加在三维视图上 -->
+                <Border HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,10,0,0"
+                        Background="#D82D2D30"
+                        BorderBrush="#45454C"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="4,2">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Opacity="0.4" BlurRadius="10" ShadowDepth="1"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Resources>
+                            <!-- 矢量图标基线：描边色继承按钮 Foreground，悬停/选中/按下自动换色 -->
+                            <Style x:Key="VecIcon" TargetType="Path">
+                                <Setter Property="Width" Value="16"/>
+                                <Setter Property="Height" Value="16"/>
+                                <Setter Property="Stretch" Value="Uniform"/>
+                                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                                <Setter Property="UseLayoutRounding" Value="True"/>
+                                <Setter Property="Fill" Value="Transparent"/>
+                                <Setter Property="Stroke" Value="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
+                                <Setter Property="StrokeThickness" Value="1.2"/>
+                                <Setter Property="StrokeStartLineCap" Value="Round"/>
+                                <Setter Property="StrokeEndLineCap" Value="Round"/>
+                                <Setter Property="StrokeLineJoin" Value="Round"/>
+                            </Style>
+                            <!-- 缩放适配：四角框 + 中心矩形 -->
+                            <Style x:Key="IconZoomToFit" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M1.6,5.6 L1.6,1.6 L5.6,1.6 M10.4,1.6 L14.4,1.6 L14.4,5.6 M14.4,10.4 L14.4,14.4 L10.4,14.4 M5.6,14.4 L1.6,14.4 L1.6,10.4 M5.2,5.2 L10.8,5.2 L10.8,10.8 L5.2,10.8 Z"/>
+                            </Style>
+                            <!-- 框选放大：角框 + 小矩形引出放大线 -->
+                            <Style x:Key="IconRectZoom" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M1.6,4 L1.6,1.6 L4,1.6 M12,1.6 L14.4,1.6 L14.4,4 M14.4,12 L14.4,14.4 L12,14.4 M4,14.4 L1.6,14.4 L1.6,12 M4.6,4.6 L7.4,4.6 L7.4,7.4 L4.6,7.4 Z M7,7 L10.2,10.2"/>
+                            </Style>
+                            <!-- 平移：四向箭头十字 -->
+                            <Style x:Key="IconPan" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M8,1.8 L8,14.2 M1.8,8 L14.2,8 M8,1.8 L5.9,4.3 M8,1.8 L10.1,4.3 M8,14.2 L5.9,11.7 M8,14.2 L10.1,11.7 M1.8,8 L4.3,5.9 M1.8,8 L4.3,10.1 M14.2,8 L11.7,5.9 M14.2,8 L11.7,10.1"/>
+                            </Style>
+                            <!-- 剖切：立方体 + 斜切平面 -->
+                            <Style x:Key="IconClipPlane" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M2.4,5.6 L8,2.8 L13.6,5.6 L13.6,10.4 L8,13.2 L2.4,10.4 Z M2.4,5.6 L8,8.4 L13.6,5.6 M8,8.4 L8,13.2 M1.4,12.6 L14.6,2.6"/>
+                            </Style>
+                            <!-- 拾取：光标箭头 -->
+                            <Style x:Key="IconPick" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M3.6,2.2 L3.6,12.6 L6.6,9.9 L8.8,14.2 L10.9,13.2 L8.7,9.1 L12.6,8.9 Z"/>
+                            </Style>
+
+                            <Style x:Key="FloatToolButton" TargetType="Button">
+                                <Setter Property="Width" Value="30"/>
+                                <Setter Property="Height" Value="28"/>
+                                <Setter Property="Margin" Value="1,0"/>
+                                <Setter Property="Padding" Value="6"/>
+                                <Setter Property="Foreground" Value="#CCCCCC"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Focusable" Value="False"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#3F3F46"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#007ACC"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="#5A5A5A"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                            <!-- 模式类命令：选中态蓝底 -->
+                            <Style x:Key="FloatToolToggle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                                <Setter Property="Width" Value="30"/>
+                                <Setter Property="Height" Value="28"/>
+                                <Setter Property="Margin" Value="1,0"/>
+                                <Setter Property="Padding" Value="6"/>
+                                <Setter Property="Foreground" Value="#CCCCCC"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Focusable" Value="False"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#3F3F46"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#007ACC"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#0098FF"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="#5A5A5A"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </StackPanel.Resources>
+
+                        <!-- 命令名放在 Tag，由共享的 ToolbarCommand_Click 执行 -->
+                        <Button Style="{StaticResource FloatToolButton}"
+                                Tag="ZoomToFit"
+                                ToolTip="ZoomToFit：缩放至适配"
+                                Click="ToolbarCommand_Click">
+                            <Path Style="{StaticResource IconZoomToFit}"/>
+                        </Button>
+                        <ToggleButton Style="{StaticResource FloatToolToggle}"
+                                      Tag="RectZoom"
+                                      ToolTip="RectZoom：框选放大"
+                                      Click="ToolbarCommand_Click">
+                            <Path Style="{StaticResource IconRectZoom}"/>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource FloatToolToggle}"
+                                      Tag="Pan"
+                                      ToolTip="Pan：平移"
+                                      Click="ToolbarCommand_Click">
+                            <Path Style="{StaticResource IconPan}"/>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource FloatToolToggle}"
+                                      Tag="ClipPlane"
+                                      ToolTip="ClipPlane：剖切平面"
+                                      Click="ToolbarCommand_Click">
+                            <Path Style="{StaticResource IconClipPlane}"/>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource FloatToolToggle}"
+                                      Tag="Pick"
+                                      ToolTip="Pick：拾取"
+                                      Click="ToolbarCommand_Click">
+                            <Path Style="{StaticResource IconPick}"/>
+                        </ToggleButton>
+                    </StackPanel>
+                </Border>
+            </Grid>
 
             <GridSplitter Grid.Column="1" 
                           ResizeBehavior="PreviousAndNext"  />

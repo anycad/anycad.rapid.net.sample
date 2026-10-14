@@ -31,16 +31,18 @@ namespace AnyCAD.WPF
                 mRenderCtrl.ForceUpdate();
         }
 
-        private void Browser_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        private void SampleGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            TreeView treeView= (TreeView)sender;
-            if(treeView == null)
-                return;
-
-            var node = treeView.SelectedItem as TreeViewItem;
-            if (node == null)
-                return;
-            Demo.TestCase.CreateTest(node.Tag, this.mRenderCtrl);
+            if (sender is not ListBox listBox) return;
+            if (listBox.SelectedItem is not SampleInfo sample) return;
+            try
+            {
+                Demo.TestCase.CreateTest(sample.SampleType, this.mRenderCtrl);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Run sample {sample.Name} failed: {ex.Message}");
+            }
         }
 
         private void RenderCtrl_ViewerReady()

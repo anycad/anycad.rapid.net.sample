@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Motion : TestCase
     {
+        public Graphics_Motion()
+        {
+            Title = "物体运动动画";
+            Description = "演示平移、旋转与缩放组合的物体运动";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         BrepSceneNode TubeNode;
         BrepSceneNode CylinderNode;
         MaterialInstance RedMaterial;

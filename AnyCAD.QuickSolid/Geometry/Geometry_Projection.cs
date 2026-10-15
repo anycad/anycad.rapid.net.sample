@@ -6,10 +6,18 @@ namespace AnyCAD.Test
 
     class Geometry_ProjectionTestCase : TestCase
     {
+        public Geometry_ProjectionTestCase()
+        {
+            Title = "曲面投影";
+            Description = "将线框投影到曲面上并取法向点";
+            Tags.Add("几何");
+            Tags.Add("投影");
+            Level = 2;
+        }
         public void Run2(IRenderView render)
         {
             var cylinder = ShapeBuilder.MakeCylinder(GP.XOY(), 10, 10, 0);
-            var line = SketchBuilder.MakeLine(new GPnt(10, 0, 0), new GPnt(0, 10, 5));
+            var line = CurveBuilder.MakeLine(new GPnt(10, 0, 0), new GPnt(0, 10, 5));
             render.ShowSceneNode(BrepSceneNode.Create(cylinder, ColorTable.Blue, true));
 
             var faces = cylinder.GetChildren(EnumTopoShapeType.Topo_FACE);
@@ -117,9 +125,9 @@ namespace AnyCAD.Test
                 GPnt two = new GPnt(sum, H + W + wr1, 0);
                 GPnt three = new GPnt(0 + sum, H + W + 2 * wr1, 0);
 
-                TopoShape line1 = SketchBuilder.MakeLine(three, one);
+                TopoShape line1 = CurveBuilder.MakeLine(three, one);
                 sort[2 * i] = line1;
-                TopoShape line2 = SketchBuilder.MakeLine(two, three);
+                TopoShape line2 = CurveBuilder.MakeLine(two, three);
                 sort[2 * i + 1] = line2;
 
                 var line11 = TransformTool.Mirror(line1, XP);
@@ -148,9 +156,9 @@ namespace AnyCAD.Test
                 GPnt two = new GPnt(L / 2, H + wr1 + W / 2 + sum, 0);
                 GPnt three = new GPnt(L / 2 + lr1, H + wr1 + W / 2 + sum, 0);
 
-                TopoShape line1 = SketchBuilder.MakeLine(three, one);
+                TopoShape line1 = CurveBuilder.MakeLine(three, one);
                 sort[2 * wc1 + 2 * lc1 - 2 * i - 1] = line1;
-                TopoShape line2 = SketchBuilder.MakeLine(two, three);
+                TopoShape line2 = CurveBuilder.MakeLine(two, three);
                 sort[2 * wc1 + 2 * lc1 - 2 * i - 2] = line2;
 
                 var line11 = TransformTool.Mirror(line1, XP);
@@ -175,17 +183,17 @@ namespace AnyCAD.Test
             }
             GPnt one1 = new GPnt(0, H + W + wr1, 0);
             GPnt three1 = new GPnt(-l[0], H + W + 2 * wr1, 0);
-            TopoShape line56 = SketchBuilder.MakeLine(three1, one1);
+            TopoShape line56 = CurveBuilder.MakeLine(three1, one1);
 
             shapes.Add(line56);
-            var wire = SketchBuilder.MakeWire(shapes);
+            var wire = CurveBuilder.MakeWire(shapes);
             render.ShowSceneNode(BrepSceneNode.Create(wire, ColorTable.Green, true));
 
             //构建一个抛物面
             GParab parab = new GParab(gax, F1);
             GParab parab1 = new GParab(gay, F1);
-            TopoShape parablic = SketchBuilder.MakeParab(parab, 0, 6);
-            TopoShape circle = SketchBuilder.MakeCircle(origin, 8, GP.DZ());
+            TopoShape parablic = CurveBuilder.MakeParab(parab, 0, 6);
+            TopoShape circle = CurveBuilder.MakeCircle(origin, 8, GP.DZ());
             var paraShape = FeatureTool.Sweep(parablic, circle, EnumGeomFillTrihedron.ConstantNormal);
             //render.ShowShape(paraShape, Vector3.Red);
 
@@ -209,22 +217,22 @@ namespace AnyCAD.Test
             GPnt one = new GPnt(0, 0, -5);
             GPnt two = new GPnt(2, 0, -5);
             GPnt three = new GPnt(1, 1, -5);
-            TopoShape line1 = SketchBuilder.MakeLine(one, three);
-            TopoShape line2 = SketchBuilder.MakeLine(two, three);
-            TopoShape line3 = SketchBuilder.MakeLine(two, one);
+            TopoShape line1 = CurveBuilder.MakeLine(one, three);
+            TopoShape line2 = CurveBuilder.MakeLine(two, three);
+            TopoShape line3 = CurveBuilder.MakeLine(two, one);
             var shapes = new TopoShapeList();
             shapes.Add(line1);
             shapes.Add(line2);
             shapes.Add(line3);
-            var wire = SketchBuilder.MakeWire(shapes);
+            var wire = CurveBuilder.MakeWire(shapes);
 
             GAx2 gax = new GAx2(GP.Origin(), GP.DX());
             GAx2 gay = new GAx2(GP.Origin(), GP.DY());
             double F1 = 4;
             GParab parab = new GParab(gax, F1);
             GParab parab1 = new GParab(gay, F1);
-            TopoShape parablic = SketchBuilder.MakeParab(parab, 0, 6);
-            TopoShape circle = SketchBuilder.MakeCircle(GP.Origin(), 8, GP.DZ());
+            TopoShape parablic = CurveBuilder.MakeParab(parab, 0, 6);
+            TopoShape circle = CurveBuilder.MakeCircle(GP.Origin(), 8, GP.DZ());
             var paraShape = FeatureTool.Sweep(parablic, circle, EnumGeomFillTrihedron.ConstantNormal);
 
             

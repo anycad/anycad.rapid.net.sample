@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Cut : TestCase
     {
+        public Geometry_Cut()
+        {
+            Title = "叶片型面";
+            Description = "由数据点生成叶片型面并做切割。";
+            Tags.Add("几何");
+            Tags.Add("叶片");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             string filepathp = GetResourcePath(@"data\blade_p.dat");    // p侧字符型数据
@@ -55,8 +63,8 @@ namespace AnyCAD.Demo.Geometry
                     GPnt P0 = new GPnt(curvee1[mm, 0], curvee1[mm, 1], curvee1[mm, 2]);//   需要进行添加的点，
                     points.Add(P0);
                 }
-                // var quxian = SketchBuilder.MakePolygon(points, true);  //生成拓扑，
-                var quxian = SketchBuilder.MakeBSpline(points, true);
+                // var quxian = CurveBuilder.MakePolygon(points, true);  //生成拓扑，
+                var quxian = CurveBuilder.MakeBSpline(points, true);
                 //mRenderView.ShowShape(quxian, ColorTable.Red);
                 spline.Add(quxian);
             }
@@ -72,8 +80,8 @@ namespace AnyCAD.Demo.Geometry
             points_shroud.Add(P11);
             points_shroud.Add(P12);
             points_shroud.Add(P13);
-            var quxian1 = SketchBuilder.MakePolygon(points_shroud, true);
-            var face = SketchBuilder.MakePlanarFace(quxian1);
+            var quxian1 = CurveBuilder.MakePolygon(points_shroud, true);
+            var face = CurveBuilder.MakePlanarFace(quxian1);
             var feature = FeatureTool.Revolve(face, new GAx1(new GPnt(0, 0, 0), GP.DZ()), 0);
 
             var cut = BooleanTool.Cut(shape, feature);   // 求差  保留前面的一个

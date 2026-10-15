@@ -30,10 +30,10 @@ namespace AnyCAD.Demo
 
         private void PreviewForm_Load(object sender, EventArgs e)
         {
-            var shape = SketchBuilder.MakeLine(new GPnt(), new GPnt(100, 100, 0));
+            var shape = CurveBuilder.MakeLine(new GPnt(), new GPnt(100, 100, 0));
             var node1 = BrepSceneNode.Create(shape, null, null);
 
-            shape = SketchBuilder.MakeLine(new GPnt(), new GPnt(100, 100, 100));
+            shape = CurveBuilder.MakeLine(new GPnt(), new GPnt(100, 100, 100));
             var node2 = BrepSceneNode.Create(shape, null, null);
 
             var group = new GroupSceneNode();

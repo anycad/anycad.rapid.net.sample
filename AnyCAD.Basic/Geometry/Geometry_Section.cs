@@ -8,6 +8,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Section : TestCase
     {
+        public Geometry_Section()
+        {
+            Title = "瓶体剖切";
+            Description = "多层并行剖切瓶体提取截面轮廓。";
+            Tags.Add("几何");
+            Tags.Add("剖切");
+            Level = 1;
+        }
 
         GDir _Dir = GP.DZ();
         TopoShape _Face;

@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Geometry_HeartCurve : TestCase
     {
+        public Geometry_HeartCurve()
+        {
+            Title = "心形曲线";
+            Description = "由贝塞尔曲线镜像拼接心形轮廓。";
+            Tags.Add("几何");
+            Tags.Add("曲线");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var curve = CurveBuilder.MakeBezierCurve(new GPntList()

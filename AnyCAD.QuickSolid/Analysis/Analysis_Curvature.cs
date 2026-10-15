@@ -8,6 +8,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Curvature : TestCase
     {
+        public Analysis_Curvature()
+        {
+            Title = "曲面曲率云图";
+            Description = "计算曲面平均曲率并以色阶云图显示";
+            Tags.Add("分析");
+            Tags.Add("曲率");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             //1. Create Shape
@@ -23,7 +31,7 @@ namespace AnyCAD.Demo.Geometry
                     {
                         if(points.Count > 0)
                         {
-                            var temp2 = SketchBuilder.MakeBSpline(points);
+                            var temp2 = CurveBuilder.MakeBSpline(points);
                             if (temp2 != null)
                                 tg.Add(temp2);
                         }

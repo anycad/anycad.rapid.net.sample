@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_GeometryDynamic : TestCase
     {
+        public Graphics_GeometryDynamic()
+        {
+            Title = "动态波动水面";
+            Description = "逐帧更新顶点缓冲实现水面波动动画";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         uint worldWidth = 128;
         uint worldDepth = 128;
         BufferGeometry mGeometry;

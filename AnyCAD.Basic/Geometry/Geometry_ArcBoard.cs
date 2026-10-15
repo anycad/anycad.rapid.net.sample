@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_ArcBoard : TestCase
     {
+        public Geometry_ArcBoard()
+        {
+            Title = "弧形板造型";
+            Description = "通过多段截面轮廓扫掠生成弧形板实体。";
+            Tags.Add("几何");
+            Tags.Add("扫掠");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             //创建实体
@@ -48,14 +56,14 @@ namespace AnyCAD.Demo.Geometry
             GPnt p7 = GetValue(arcAngle, rOuter, -thickness / 2);
             GPnt p8 = GetValue(arcAngle / 2, rOuter, -thickness / 2);
 
-            var line1 = SketchBuilder.MakeLine(p11, p2);
-            var line2 = SketchBuilder.MakeLine(p2, p3);
-            var line3 = SketchBuilder.MakeLine(p3, p4);
-            var line4 = SketchBuilder.MakeArcOfCircle(p4, p6, p5);
-            var line5 = SketchBuilder.MakeLine(p6, p7);
-            var line6 = SketchBuilder.MakeArcOfCircle(p7, p9, p8);
-            var line7 = SketchBuilder.MakeLine(p9, p10);
-            var line8 = SketchBuilder.MakeLine(p10, p11);
+            var line1 = CurveBuilder.MakeLine(p11, p2);
+            var line2 = CurveBuilder.MakeLine(p2, p3);
+            var line3 = CurveBuilder.MakeLine(p3, p4);
+            var line4 = CurveBuilder.MakeArcOfCircle(p4, p6, p5);
+            var line5 = CurveBuilder.MakeLine(p6, p7);
+            var line6 = CurveBuilder.MakeArcOfCircle(p7, p9, p8);
+            var line7 = CurveBuilder.MakeLine(p9, p10);
+            var line8 = CurveBuilder.MakeLine(p10, p11);
 
             var shapeList = new TopoShapeList {
                 line1,
@@ -67,8 +75,8 @@ namespace AnyCAD.Demo.Geometry
                 line7,
                 line8
             };
-            var wires = SketchBuilder.MakeWire(shapeList);
-            var tt2 = SketchBuilder.MakePlanarFace(wires);
+            var wires = CurveBuilder.MakeWire(shapeList);
+            var tt2 = CurveBuilder.MakePlanarFace(wires);
             TopoShape tt3 = FeatureTool.Extrude(tt2, length, GP.DZ());
 
             foreach(var e  in shapeList)

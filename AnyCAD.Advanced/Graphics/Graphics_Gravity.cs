@@ -10,6 +10,14 @@ namespace AnyCAD.Demo.Graphics
     /// </summary>
     class Graphics_Gravity : TestCase
     {
+        public Graphics_Gravity()
+        {
+            Title = "重力弹跳球";
+            Description = "模拟多球自由落地弹性碰撞直至静止";
+            Tags.Add("显示");
+            Tags.Add("物理动画");
+            Level = 2;
+        }
         // 小球数据结构
         class Ball
         {

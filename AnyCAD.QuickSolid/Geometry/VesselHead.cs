@@ -206,13 +206,13 @@ namespace AnyCAD.Demo.Geometry
         {
 
             //XOZ平面创建内椭圆线
-            TopoShape EInner = SketchBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner / 2, this.HeightInner / 2, GP.DX(), GP.DZ());
+            TopoShape EInner = CurveBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner / 2, this.HeightInner / 2, GP.DX(), GP.DZ());
             //XOZ平面创建外椭圆线
-            //TopoShape EOuter = SketchBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner/ 2, this.HeightInner / 2,GP.DX(),GP.DZ());
+            //TopoShape EOuter = CurveBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner/ 2, this.HeightInner / 2,GP.DX(),GP.DZ());
             //GElips eI = new GElips(GP.ZOX(), this.HeightInner / 2, this.DiameterInner / 2);
             //GElips eO = new GElips(GP.ZOX(), this.HeightOuter / 2, this.DiameterOuter / 2);
-            //TopoShape eIArc = SketchBuilder.MakeArcOfEllipse(eI, 0.0, System.Math.PI/2);    //  1/4椭圆弧
-            //TopoShape eOArc = SketchBuilder.MakeArcOfEllipse(eO, 0.0, System.Math.PI/2);    //  1/4椭圆弧
+            //TopoShape eIArc = CurveBuilder.MakeArcOfEllipse(eI, 0.0, System.Math.PI/2);    //  1/4椭圆弧
+            //TopoShape eOArc = CurveBuilder.MakeArcOfEllipse(eO, 0.0, System.Math.PI/2);    //  1/4椭圆弧
             //TopoShape eITop = FeatureTool.Revolve(eIArc, GP.OZ(), System.Math.PI*2);
             //TopoShape eOTop = FeatureTool.Revolve(eOArc, GP.OZ(), System.Math.PI* 2);
             //TopoShape eIbase = ProjectionTool.ProjectOnPlane(eITop,GP.Origin(),new(0,0,1),new(0,0,-1));
@@ -228,20 +228,20 @@ namespace AnyCAD.Demo.Geometry
             double shortInside = this.DiameterInner / 4;   //椭圆短边 25
             double heightFlat = this.HeightFlat;       //封头直边长 10 = 35-25
             double heightInner = shortInside + heightFlat;
-            TopoShape w0 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
+            TopoShape w0 = CurveBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
             GAx2 XOZ = new(new GPnt(0, 0, heightFlat), new GDir(0, -1, 0), new(1, 0, 0));
             GElips temp1 = new GElips(XOZ, longInside, shortInside);
-            TopoShape w1 = SketchBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
-            TopoShape w2 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
-            TopoShape w3 = SketchBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
+            TopoShape w1 = CurveBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
+            TopoShape w2 = CurveBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
+            TopoShape w3 = CurveBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
             TopoShapeList wire = new TopoShapeList();
             wire.Add(w0);
             wire.Add(w1);
             wire.Add(w2);
             wire.Add(w3);
-            TopoShape wire1 = SketchBuilder.MakeWire(wire); //wire创建面体
-            //TopoShape wireReady = SketchBuilder.MakeClosedWire(wire1, true);//closedwire创建面体，不用也可以 ,9.3新版无效了
-            TopoShape faceReady = SketchBuilder.MakePlanarFace(wire1);
+            TopoShape wire1 = CurveBuilder.MakeWire(wire); //wire创建面体
+            //TopoShape wireReady = CurveBuilder.MakeClosedWire(wire1, true);//closedwire创建面体，不用也可以 ,9.3新版无效了
+            TopoShape faceReady = CurveBuilder.MakePlanarFace(wire1);
             TopoShape bodyIn = FeatureTool.Revolve(faceReady, GP.OZ(), Math.PI * 2);
             //TopoShapeList topoT = bodyout.GetChildren(EnumTopoShapeType.Topo_SOLID);
             //int aa = topoT.Count;
@@ -251,18 +251,18 @@ namespace AnyCAD.Demo.Geometry
             longInside += this.Delta; //椭圆长边半径 50
             shortInside += this.Delta;   //椭圆短边 25
             heightInner += this.Delta;     //
-            TopoShape w4 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
+            TopoShape w4 = CurveBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
             GElips temp2 = new GElips(XOZ, longInside, shortInside);
-            TopoShape w5 = SketchBuilder.MakeArcOfEllipse(temp2, 0, System.Math.PI / 2);
-            TopoShape w6 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
-            TopoShape w7 = SketchBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
+            TopoShape w5 = CurveBuilder.MakeArcOfEllipse(temp2, 0, System.Math.PI / 2);
+            TopoShape w6 = CurveBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
+            TopoShape w7 = CurveBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
             TopoShapeList wireOut = new TopoShapeList();
             wireOut.Add(w4);
             wireOut.Add(w5);
             wireOut.Add(w6);
             wireOut.Add(w7);
-            TopoShape wire2 = SketchBuilder.MakeWire(wireOut);
-            TopoShape faceOutReady = SketchBuilder.MakePlanarFace(wire2);//wire创建面体
+            TopoShape wire2 = CurveBuilder.MakeWire(wireOut);
+            TopoShape faceOutReady = CurveBuilder.MakePlanarFace(wire2);//wire创建面体
             TopoShape bodyOut = FeatureTool.Revolve(faceOutReady, GP.OZ(), Math.PI * 2);
             TopoShape outPart = BooleanTool.Cut(bodyOut, bodyIn);
             //MainWindow.Instance().MainVM.SetVesselTopo(vesselBody);
@@ -276,27 +276,27 @@ namespace AnyCAD.Demo.Geometry
         private TopoShape CreateHHA()
         {
             //参考EHAB，长短轴设定一致
-            TopoShape EInner = SketchBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner / 2, this.HeightInner / 2, GP.DX(), GP.DZ());
+            TopoShape EInner = CurveBuilder.MakeEllipse(new(0, 0, this.HeightFlat), this.DiameterInner / 2, this.HeightInner / 2, GP.DX(), GP.DZ());
             ///创建内实体
             //创建内实体轮廓线
             double longInside = this.DiameterInner / 2; //椭圆长边半径 50
             double shortInside = this.DiameterInner / 2;   //
             double heightFlat = this.HeightFlat;       //封头直边长 10 = 35-25
             double heightInner = shortInside + heightFlat;
-            TopoShape w0 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
+            TopoShape w0 = CurveBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
             GAx2 XOZ = new(new GPnt(0, 0, heightFlat), new GDir(0, -1, 0), new(1, 0, 0));
             GElips temp1 = new GElips(XOZ, longInside, shortInside);
-            TopoShape w1 = SketchBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
-            TopoShape w2 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
-            TopoShape w3 = SketchBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
+            TopoShape w1 = CurveBuilder.MakeArcOfEllipse(temp1, 0, System.Math.PI / 2);
+            TopoShape w2 = CurveBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
+            TopoShape w3 = CurveBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
             TopoShapeList wire = new TopoShapeList();
             wire.Add(w0);
             wire.Add(w1);
             wire.Add(w2);
             wire.Add(w3);
-            TopoShape wire1 = SketchBuilder.MakeWire(wire); //wire创建面体
-            //TopoShape wireReady = SketchBuilder.MakeClosedWire(wire1, true);//closedwire创建面体，不用也可以 ,9.3新版无效了
-            TopoShape faceReady = SketchBuilder.MakePlanarFace(wire1);
+            TopoShape wire1 = CurveBuilder.MakeWire(wire); //wire创建面体
+            //TopoShape wireReady = CurveBuilder.MakeClosedWire(wire1, true);//closedwire创建面体，不用也可以 ,9.3新版无效了
+            TopoShape faceReady = CurveBuilder.MakePlanarFace(wire1);
             TopoShape bodyIn = FeatureTool.Revolve(faceReady, GP.OZ(), Math.PI * 2);
             //TopoShapeList topoT = bodyout.GetChildren(EnumTopoShapeType.Topo_SOLID);
             //int aa = topoT.Count;
@@ -307,18 +307,18 @@ namespace AnyCAD.Demo.Geometry
             shortInside += this.Delta;
             heightInner += this.Delta;
             //使用内参数，不做更改
-            TopoShape w4 = SketchBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
+            TopoShape w4 = CurveBuilder.MakeLine(new(longInside, 0, 0), new(longInside, 0, heightFlat));
             GElips temp2 = new GElips(XOZ, longInside, shortInside);
-            TopoShape w5 = SketchBuilder.MakeArcOfEllipse(temp2, 0, System.Math.PI / 2);
-            TopoShape w6 = SketchBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
-            TopoShape w7 = SketchBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
+            TopoShape w5 = CurveBuilder.MakeArcOfEllipse(temp2, 0, System.Math.PI / 2);
+            TopoShape w6 = CurveBuilder.MakeLine(new(0, 0, heightInner), GP.Origin());
+            TopoShape w7 = CurveBuilder.MakeLine(GP.Origin(), new GPnt(longInside, 0, 0));
             TopoShapeList wireOut = new TopoShapeList();
             wireOut.Add(w4);
             wireOut.Add(w5);
             wireOut.Add(w6);
             wireOut.Add(w7);
-            TopoShape wire2 = SketchBuilder.MakeWire(wireOut);
-            TopoShape faceOutReady = SketchBuilder.MakePlanarFace(wire2);//wire创建面体
+            TopoShape wire2 = CurveBuilder.MakeWire(wireOut);
+            TopoShape faceOutReady = CurveBuilder.MakePlanarFace(wire2);//wire创建面体
             TopoShape bodyOut = FeatureTool.Revolve(faceOutReady, GP.OZ(), Math.PI * 2);
             TopoShape outPart = BooleanTool.Cut(bodyOut, bodyIn);
             //MainWindow.Instance().MainVM.SetVesselTopo(vesselBody);

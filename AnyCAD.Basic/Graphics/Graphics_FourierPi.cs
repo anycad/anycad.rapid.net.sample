@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_FourierPi : TestCase
     {
+        public Graphics_FourierPi()
+        {
+            Title = "傅里叶画心形";
+            Description = "用旋转圆链组成的傅里叶级数动态绘制心形曲线";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         BufferGeometry mPathGeometry;
         BufferGeometry mCirclesGeometry;
         float mTime = 0;

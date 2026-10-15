@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_OffsetSolid : TestCase
     {
+        public Geometry_OffsetSolid()
+        {
+            Title = "实体偏置";
+            Description = "对导入实体做等距偏置生成薄壁。";
+            Tags.Add("几何");
+            Tags.Add("偏置");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             //var solid = ShapeBuilder.MakeCylinder(new GAx2(), 10, 10, System.Math.PI/4 * 5);

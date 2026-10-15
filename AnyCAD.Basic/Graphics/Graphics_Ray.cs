@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Graphics_Ray : TestCase
     {
+        public Graphics_Ray()
+        {
+            Title = "射线球面求交";
+            Description = "射线与球求交并在交点放置坐标小部件";
+            Tags.Add("显示");
+            Tags.Add("射线");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             Sphere sp = new Sphere(Vector3d.Zero, 10);

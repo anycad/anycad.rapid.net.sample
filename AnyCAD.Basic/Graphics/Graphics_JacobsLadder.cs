@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_JacobsLadder : TestCase
     {
+        public Graphics_JacobsLadder()
+        {
+            Title = "傅里叶圆链";
+            Description = "六十个旋转圆组成的傅里叶级数逼近曲线";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         BufferGeometry mPathGeometry;
         BufferGeometry mCirclesGeometry;
         float mTime = 0;

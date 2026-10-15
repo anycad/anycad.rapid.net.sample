@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_SweepCable : TestCase
     {
+        public Geometry_SweepCable()
+        {
+            Title = "电缆扫掠";
+            Description = "沿自然路径扫掠生成电缆形状。";
+            Tags.Add("几何");
+            Tags.Add("扫掠");
+            Level = 1;
+        }
         void TestCase1(IRenderView render)
         {
             GPntList points = new GPntList();
@@ -29,7 +37,7 @@ namespace AnyCAD.Demo.Geometry
 
             }
 
-            var path = SketchBuilder.MakePolygon(points, false);
+            var path = CurveBuilder.MakePolygon(points, false);
             render.ShowSceneNode(BrepSceneNode.Create(path, ColorTable.Red, true));
 
             var curve = new ParametricCurve(path);
@@ -37,7 +45,7 @@ namespace AnyCAD.Demo.Geometry
 
             var position = rt.GetPoint();
             var dir = new GDir(rt.GetVectors()[0]);
-            var sketch = SketchBuilder.MakeCircle(position, 10, dir);
+            var sketch = CurveBuilder.MakeCircle(position, 10, dir);
             render.ShowSceneNode(BrepSceneNode.Create(sketch, new Vector3(0.8f), true));
             var pipe = FeatureTool.SweepByFrenet(sketch, path, EnumSweepTransitionMode.RoundCorner, false);
 

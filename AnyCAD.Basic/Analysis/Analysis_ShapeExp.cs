@@ -2,14 +2,22 @@
 
 namespace AnyCAD.Demo.Geometry
 {
-    class Analysis_Shape : TestCase
+    class Analysis_ShapeExp : TestCase
     {
+        public Analysis_ShapeExp()
+        {
+            Title = "拓扑遍历";
+            Description = "遍历拓扑，获取需要的曲线";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
-            var fullPath = DialogUtil.OpenFileDialog("选择模型文件", new StringList(new string[] { "CAD Files (.igs .iges .stp .step .brep)", "*.igs *.iges *.stp *.step *.brep" }));
-            if (fullPath.IsEmpty())
-                return;
-
+            //var fullPath = DialogUtil.OpenFileDialog("选择模型文件", ShapeIO.ReaderFilters());
+            //if (fullPath.IsEmpty())
+            //    return;
+            string fullPath = GetResourcePath("Holes.stp");
             var shape = ShapeIO.Open(fullPath);
             if (shape == null)
                 return;

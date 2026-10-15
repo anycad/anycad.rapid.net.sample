@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Collision2 : TestCase
     {
+        public Simulation_Collision2()
+        {
+            Title = "装配干涉检查";
+            Description = "导入装配体与圆柱运动并高亮干涉部件";
+            Tags.Add("仿真");
+            Tags.Add("干涉检查");
+            Level = 2;
+        }
         GroupSceneNode mObject1;
         BrepSceneNode mObject2;
         MaterialInstance mMaterial;

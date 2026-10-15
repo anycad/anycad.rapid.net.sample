@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Collision : TestCase
     {
+        public Simulation_Collision()
+        {
+            Title = "碰撞检测";
+            Description = "两几何体相对运动实时检测碰撞并变色提示";
+            Tags.Add("仿真");
+            Tags.Add("碰撞");
+            Level = 2;
+        }
         BrepSceneNode mObject1;
         BrepSceneNode mObject2;
         MaterialInstance mMaterial;

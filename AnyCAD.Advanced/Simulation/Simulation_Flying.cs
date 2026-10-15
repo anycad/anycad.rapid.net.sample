@@ -65,7 +65,7 @@ namespace AnyCAD.Demo.Graphics
             double a2 = 240.0 / 180.0 * Math.PI;
             points.Add(new GPnt(Math.Cos(a2), Math.Sin(a2), 0));
 
-            TopoShape shape = SketchBuilder.MakePolygonFace(points);
+            TopoShape shape = CurveBuilder.MakePolygonFace(points);
 
             List<Vector3> basePoints = new List<Vector3>();
             basePoints.Add(new Vector3(-1, -1, 0));
@@ -149,6 +149,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Simulation_Flying : TestCase
     {
+        public Simulation_Flying()
+        {
+            Title = "旋翼飞行动画";
+            Description = "两组旋翼装置旋转飞行的动画演示";
+            Tags.Add("仿真");
+            Tags.Add("飞行");
+            Level = 2;
+        }
 
         List<DeviceObjectGroup> mDeviceGroup = new List<DeviceObjectGroup>();
         public override void Run(IRenderView render)
@@ -172,9 +180,9 @@ namespace AnyCAD.Demo.Graphics
             }
 
             render.EnableAnimation(true);
-            //var p1 = SketchBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 1.2), GP.DZ()), -10, 20, -10, 20);
+            //var p1 = CurveBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 1.2), GP.DZ()), -10, 20, -10, 20);
             //render.ShowShape(p1, Vector3.LightGray);
-            //var p2 = SketchBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 1.5), GP.DZ()), -10, 20, -10, 20);
+            //var p2 = CurveBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 1.5), GP.DZ()), -10, 20, -10, 20);
             //render.ShowShape(p2, Vector3.LightGray);
 
             render.RequestDraw(EnumUpdateFlags.Scene);

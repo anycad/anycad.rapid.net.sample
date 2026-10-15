@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_TopoExplor : TestCase
     {
+        public Geometry_TopoExplor()
+        {
+            Title = "拓扑遍历";
+            Description = "遍历面边并按弧长均匀取点显示。";
+            Tags.Add("几何");
+            Tags.Add("拓扑");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
            var fileName = GetResourcePath("models/YONGSHENGDA_9998.igs");
@@ -14,7 +22,7 @@ namespace AnyCAD.Demo.Geometry
             var face = shape.FindChild(EnumTopoShapeType.Topo_FACE, 12);
             var edges = face.GetChildren(EnumTopoShapeType.Topo_EDGE);
 
-            var wire = SketchBuilder.MakeWire(edges);
+            var wire = CurveBuilder.MakeWire(edges);
             if (wire == null)
                 return;
 

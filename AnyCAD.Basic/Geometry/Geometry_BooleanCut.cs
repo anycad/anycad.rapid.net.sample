@@ -7,6 +7,14 @@ namespace AnyCAD.Basic.Geometry
 {
     internal class Geometry_BooleanCut : TestCase
     {
+        public Geometry_BooleanCut()
+        {
+            Title = "轮廓差集";
+            Description = "由多段圆弧轮廓构造平面并做差集。";
+            Tags.Add("几何");
+            Tags.Add("布尔");
+            Level = 1;
+        }
         private TopoShape CreateDiaphragm(IRenderView vewer, GPntList outPoints, List<int> arcBoolListOut, GPntList innerPoints, List<int> arcBoolListInner)
         {
 

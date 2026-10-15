@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.10.10.1221" />
+	  <PackageReference Include="AnyCAD.Rapid.Avalonia" Version="2026.10.15.2243" />
 	  <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
 	  <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

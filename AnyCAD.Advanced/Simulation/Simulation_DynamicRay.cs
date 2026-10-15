@@ -98,6 +98,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Simulation_DynamicRay : TestCase
     {
+        public Simulation_DynamicRay()
+        {
+            Title = "动态射线检测";
+            Description = "小球移动过程中动态发射射线命中地面";
+            Tags.Add("仿真");
+            Tags.Add("射线检测");
+            Level = 2;
+        }
 
         RigidAnimation mCome;
         RigidAnimation mGo;

@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_LissajousTable : TestCase
     {
+        public Graphics_LissajousTable()
+        {
+            Title = "利萨如曲线";
+            Description = "网格排列的利萨如曲线动态生长动画";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         const int GRID_SIZE = 7;
         const float CELL_SIZE = 60;
         const float CURVE_SIZE = 40;

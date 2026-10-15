@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_SplineToArcs : TestCase
     {
+        public Geometry_SplineToArcs()
+        {
+            Title = "样条转弧";
+            Description = "将B样条边缘离散为圆弧序列";
+            Tags.Add("几何");
+            Tags.Add("圆弧拟合");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var face = ShapeIO.Open(GetResourcePath("Split/face.brep"));

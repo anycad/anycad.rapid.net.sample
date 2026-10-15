@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_VesselHead : TestCase
     {
+        public Geometry_VesselHead()
+        {
+            Title = "封头开孔";
+            Description = "在椭圆封头上开孔并生成接管";
+            Tags.Add("几何");
+            Tags.Add("封头");
+            Level = 2;
+        }
         public VesselHead myVessel;
         public override void Run(IRenderView render)
         {
@@ -20,9 +28,9 @@ namespace AnyCAD.Demo.Geometry
             TopoShape nozzelInner = ShapeBuilder.MakeCylinder(center2, 30, 435, 0);
             TopoShape nozzelOuter = ShapeBuilder.MakeCylinder(center2, 40, 335, 0);
             TopoShape downWire = BooleanTool.Section(nozzelInner, myVessel.InnerFace);
-            downWire  = SketchBuilder.MakeBSplineByWire(downWire, 1, EnumConvertParameterisationType.RationalC1);
+            downWire  = CurveBuilder.MakeBSplineByWire(downWire, 1, EnumConvertParameterisationType.RationalC1);
             TopoShape upWire = BooleanTool.Section(nozzelOuter, myVessel.OuterFace);
-            upWire = SketchBuilder.MakeBSplineByWire(upWire, 1, EnumConvertParameterisationType.RationalC1);
+            upWire = CurveBuilder.MakeBSplineByWire(upWire, 1, EnumConvertParameterisationType.RationalC1);
             TopoShape cutFace = FeatureTool.Loft(downWire, upWire, false);
             render.ShowSceneNode(BrepSceneNode.Create(cutFace, ColorTable.SaddleBrown, true));
         }

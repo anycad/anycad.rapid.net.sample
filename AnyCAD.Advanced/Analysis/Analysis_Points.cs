@@ -9,6 +9,14 @@ namespace AnyCAD.Demo.Analysis
 {
     class Analysis_Points : TestCase
     {
+        public Analysis_Points()
+        {
+            Title = "三维云图曲面";
+            Description = "读取XYZ网格点数据绘制彩色云图曲面与调色板";
+            Tags.Add("分析");
+            Tags.Add("云图");
+            Level = 2;
+        }
         static Dictionary<uint, Dictionary<uint, float>> mData = null;
         static uint mMinX = uint.MaxValue;
         static uint mMaxX = uint.MinValue;

@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_KochCurve : TestCase
     {
+        public Graphics_KochCurve()
+        {
+            Title = "科赫雪花曲线";
+            Description = "递归生成科赫分形曲线并配合彩虹色条";
+            Tags.Add("显示");
+            Tags.Add("分形");
+            Level = 1;
+        }
         int mIterations = 5;
         float mSize = 200;
 

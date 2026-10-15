@@ -88,6 +88,9 @@
             statusStrip1 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             splitContainer2 = new SplitContainer();
+            panelSearch = new Panel();
+            tagFilterCombo = new ComboBox();
+            emptyHint = new Label();
             treeView1 = new TreeView();
             listBox1 = new ListBox();
             menuStrip1.SuspendLayout();
@@ -99,6 +102,7 @@
             splitContainer2.Panel1.SuspendLayout();
             splitContainer2.Panel2.SuspendLayout();
             splitContainer2.SuspendLayout();
+            panelSearch.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -523,15 +527,49 @@
             // 
             // splitContainer2.Panel1
             // 
+            splitContainer2.Panel1.Controls.Add(panelSearch);
+            splitContainer2.Panel1.Controls.Add(emptyHint);
             splitContainer2.Panel1.Controls.Add(treeView1);
             // 
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(listBox1);
             splitContainer2.Size = new Size(423, 1422);
-            splitContainer2.SplitterDistance = 1136;
+            splitContainer2.SplitterDistance = 1135;
             splitContainer2.SplitterWidth = 12;
             splitContainer2.TabIndex = 1;
+            // 
+            // panelSearch
+            // 
+            panelSearch.Controls.Add(tagFilterCombo);
+            panelSearch.Dock = DockStyle.Top;
+            panelSearch.Location = new Point(0, 0);
+            panelSearch.Name = "panelSearch";
+            panelSearch.Padding = new Padding(6, 4, 6, 2);
+            panelSearch.Size = new Size(423, 50);
+            panelSearch.TabIndex = 0;
+            // 
+            // tagFilterCombo
+            // 
+            tagFilterCombo.Dock = DockStyle.Top;
+            tagFilterCombo.DropDownStyle = ComboBoxStyle.DropDownList;
+            tagFilterCombo.Location = new Point(6, 4);
+            tagFilterCombo.Name = "tagFilterCombo";
+            tagFilterCombo.Size = new Size(411, 43);
+            tagFilterCombo.TabIndex = 1;
+            tagFilterCombo.SelectedIndexChanged += tagFilterCombo_SelectedIndexChanged;
+            // 
+            // emptyHint
+            // 
+            emptyHint.Dock = DockStyle.Bottom;
+            emptyHint.ForeColor = Color.Gray;
+            emptyHint.Location = new Point(0, 1105);
+            emptyHint.Name = "emptyHint";
+            emptyHint.Size = new Size(423, 30);
+            emptyHint.TabIndex = 1;
+            emptyHint.Text = "没有匹配的示例";
+            emptyHint.TextAlign = ContentAlignment.MiddleCenter;
+            emptyHint.Visible = false;
             // 
             // treeView1
             // 
@@ -539,7 +577,8 @@
             treeView1.Location = new Point(0, 0);
             treeView1.Margin = new Padding(7, 8, 7, 8);
             treeView1.Name = "treeView1";
-            treeView1.Size = new Size(423, 1136);
+            treeView1.ShowNodeToolTips = true;
+            treeView1.Size = new Size(423, 1135);
             treeView1.TabIndex = 0;
             treeView1.AfterSelect += treeView1_AfterSelect;
             // 
@@ -547,11 +586,10 @@
             // 
             listBox1.Dock = DockStyle.Fill;
             listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 35;
             listBox1.Location = new Point(0, 0);
             listBox1.Margin = new Padding(7, 8, 7, 8);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(423, 274);
+            listBox1.Size = new Size(423, 275);
             listBox1.TabIndex = 0;
             // 
             // MainForm
@@ -579,6 +617,7 @@
             splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
             splitContainer2.ResumeLayout(false);
+            panelSearch.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -647,6 +686,9 @@
         private ToolStripMenuItem filterResetToolStripMenuItem;
         private ToolStripMenuItem openAdvToolStripMenuItem;
         private ToolStripMenuItem saveToolStripMenuItem;
+        private Panel panelSearch;
+        private ComboBox tagFilterCombo;
+        private Label emptyHint;
     }
 }
 

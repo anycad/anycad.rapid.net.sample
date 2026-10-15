@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_100000Sphere : TestCase
     {
+        public Graphics_100000Sphere()
+        {
+            Title = "十万球体渲染";
+            Description = "批量渲染十万个随机着色球体验证渲染性能";
+            Tags.Add("显示");
+            Tags.Add("性能");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             var shape = GeometryBuilder.CreateSphere(1);

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_TextOutline : TestCase
     {
+        public Geometry_TextOutline()
+        {
+            Title = "文字轮廓";
+            Description = "生成文字轮廓线并沿曲线放置坐标系";
+            Tags.Add("几何");
+            Tags.Add("文字");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var wires = AdvCurveBuilder.MakeText("招财进宝", "");

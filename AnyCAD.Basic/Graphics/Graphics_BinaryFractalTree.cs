@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_BinaryFractalTree : TestCase
     {
+        public Graphics_BinaryFractalTree()
+        {
+            Title = "二叉分形树";
+            Description = "递归生成二叉分形树并随动画调整分支角度";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         int mDepth = 8;
         float mInitialLength = 50;
         float mScale = 0.7f;

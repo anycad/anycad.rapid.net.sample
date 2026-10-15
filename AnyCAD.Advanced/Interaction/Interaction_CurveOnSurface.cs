@@ -19,7 +19,7 @@ namespace AnyCAD.Demo.Graphics
             mLineMaterial = BasicMaterial.Create("temp.line");
             mLineMaterial.SetColor(ColorTable.Green);
          
-            var shape = SketchBuilder.MakeLine(new GPnt(), new GPnt(1, 1, 1));
+            var shape = CurveBuilder.MakeLine(new GPnt(), new GPnt(1, 1, 1));
             mNode = BrepSceneNode.Create(shape, null, mLineMaterial);
 
             mNode.SetVisible(false);
@@ -65,7 +65,7 @@ namespace AnyCAD.Demo.Graphics
             if (shape == null)
                 return;
 
-            var curve = SketchBuilder.MakeCurveOnSurface(shape, _Surface);
+            var curve = CurveBuilder.MakeCurveOnSurface(shape, _Surface);
             if(curve == null)
                 return;
 
@@ -161,6 +161,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Interaction_CurveOnSurface : TestCase
     {
+        public Interaction_CurveOnSurface()
+        {
+            Title = "曲面绘线";
+            Description = "用鼠标在模型表面上绘制自由曲线";
+            Tags.Add("交互");
+            Tags.Add("曲面绘线");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             // 设置自定义的编辑器

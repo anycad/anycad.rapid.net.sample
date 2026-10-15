@@ -22,6 +22,14 @@ namespace AnyCAD.Demo.Graphics
     /// </summary>
     class Graphics_HumanAtlas : TestCase
     {
+        public Graphics_HumanAtlas()
+        {
+            Title = "人体解剖模型";
+            Description = "加载人体解剖数据按系统着色并透明显示";
+            Tags.Add("显示");
+            Tags.Add("解剖模型");
+            Level = 2;
+        }
         #region 数据模型（对应 atlas.json 结构）
         class AtlasPart
         {

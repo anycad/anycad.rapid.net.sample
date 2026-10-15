@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_MotionTrail : TestCase
     {
+        public Simulation_MotionTrail()
+        {
+            Title = "运动轨迹";
+            Description = "演示刚体运动并用粒子记录运动轨迹";
+            Tags.Add("仿真");
+            Tags.Add("轨迹");
+            Level = 2;
+        }
         BrepSceneNode mWorkpiece = null;
         ParticleSceneNode mMotionTrail = new ParticleSceneNode(1000, ColorTable.Red, 3.0f);
         RigidAnimation mAnimation;

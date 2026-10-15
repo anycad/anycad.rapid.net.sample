@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_RosslerAttractor : TestCase
     {
+        public Graphics_RosslerAttractor()
+        {
+            Title = "罗斯勒吸引子";
+            Description = "数值求解罗斯勒方程绘制混沌吸引子轨迹";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         BufferGeometry mGeometry;
         float mTime = 0;
         float mProgress = 0;

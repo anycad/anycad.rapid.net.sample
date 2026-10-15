@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
     /// </summary>
     class Graphics_CutStl : TestCase
     {
+        public Graphics_CutStl()
+        {
+            Title = "STL剖切";
+            Description = "打开STL网格用平面快速剖切并加粗显示截面";
+            Tags.Add("显示");
+            Tags.Add("剖切");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var fullPath = DialogUtil.OpenFileDialog("STL", new StringList(new string[] { "3D Files (.stl .stb)", "*.stl *.stb" }));

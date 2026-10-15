@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Polygon : TestCase
     {
+        public Geometry_Polygon()
+        {
+            Title = "三维多边形";
+            Description = "由三维顶点构造空间多边形面。";
+            Tags.Add("几何");
+            Tags.Add("多边形");
+            Level = 1;
+        }
         BrepSceneNode polygon;
         public override void Run(IRenderView render)
         {
@@ -36,7 +44,7 @@ namespace AnyCAD.Demo.Geometry
                 float z = float.Parse(coord[2]);
                 verts.Add(new GPnt(x, y, z));
             }
-            return SketchBuilder.MakePolygonFace(verts);
+            return CurveBuilder.MakePolygonFace(verts);
         }
 
         public override void OnRunCommnad(IRenderView render)

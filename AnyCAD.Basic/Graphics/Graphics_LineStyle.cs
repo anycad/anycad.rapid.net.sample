@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_LineStyle : TestCase
     {
+        public Graphics_LineStyle()
+        {
+            Title = "自定义线型";
+            Description = "用点划组合构建自定义虚线线型材质";
+            Tags.Add("显示");
+            Tags.Add("线条");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             Random random = new Random();

@@ -11,6 +11,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_SceneIterator : AnyCAD.Demo.Geometry.Geometry_Boolean
     {
+        public Graphics_SceneIterator()
+        {
+            Title = "场景节点遍历";
+            Description = "遍历场景节点并将几何体导出为压缩包";
+            Tags.Add("显示");
+            Tags.Add("场景");
+            Level = 1;
+        }
    
         public override void Run(IRenderView render)
         {

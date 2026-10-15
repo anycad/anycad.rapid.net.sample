@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Boolean : TestCase
     {
+        public Geometry_Boolean()
+        {
+            Title = "布尔运算";
+            Description = "演示盒体与球体的交、并、差布尔运算。";
+            Tags.Add("几何");
+            Tags.Add("布尔");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var box = ShapeBuilder.MakeBox(GP.XOY(), 10, 10, 10);

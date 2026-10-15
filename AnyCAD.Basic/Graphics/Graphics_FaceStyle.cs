@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_FaceStyle : TestCase
     {
+        public Graphics_FaceStyle()
+        {
+            Title = "填充图案样式";
+            Description = "枚举展示各类面填充图案与边框效果";
+            Tags.Add("显示");
+            Tags.Add("材质");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             for(EnumFillPatternStyle i = 0; i <= EnumFillPatternStyle.SlopeCrossLines; i++)

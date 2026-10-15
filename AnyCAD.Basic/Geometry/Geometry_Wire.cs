@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Wire : TestCase
     {
+        public Geometry_Wire()
+        {
+            Title = "提取线框";
+            Description = "从封头STEP模型中提取指定边成线框。";
+            Tags.Add("几何");
+            Tags.Add("线框");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             string fileName = GetResourcePath("wire/封头1.STEP");
@@ -21,7 +29,7 @@ namespace AnyCAD.Demo.Geometry
                 edges.Add(edge);
             }
            
-            var wire = SketchBuilder.MakeWire(edges);
+            var wire = CurveBuilder.MakeWire(edges);
 
             var wireNode = BrepSceneNode.Create(wire, ColorTable.Red, true);
             render.ShowSceneNode(wireNode);

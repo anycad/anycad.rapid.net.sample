@@ -7,6 +7,14 @@ namespace AnyCAD.QuickSolid.Geometry
 {
     class Geometry_ShipHullFromGrid : TestCase
     {
+        public Geometry_ShipHullFromGrid()
+        {
+            Title = "网格船体曲面";
+            Description = "由型值网格点构造Gordon船体曲面";
+            Tags.Add("几何");
+            Tags.Add("船体");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             double[] xStations = { -10, -5, 0, 5, 10 };

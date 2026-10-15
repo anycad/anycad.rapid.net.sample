@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Matlab : TestCase
     {
+        public Graphics_Matlab()
+        {
+            Title = "函数曲面绘制";
+            Description = "用Matplot绘制二元函数彩色曲面";
+            Tags.Add("显示");
+            Tags.Add("函数曲面");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var matplot = Matplot.Create("MyMatlab");

@@ -10,6 +10,14 @@ namespace AnyCAD.QuickSolid.Geometry
 {
     internal class Geometry_ShipShell : TestCase
     {
+        public Geometry_ShipShell()
+        {
+            Title = "船体放样";
+            Description = "放样横剖曲线缝合船体并生成实体";
+            Tags.Add("几何");
+            Tags.Add("船体");
+            Level = 2;
+        }
         public override void Run(IRenderView mRenderControl)
         {
 

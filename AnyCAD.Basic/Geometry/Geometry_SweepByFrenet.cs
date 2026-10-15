@@ -6,11 +6,19 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_SweepByFrenet : TestCase
     {
+        public Geometry_SweepByFrenet()
+        {
+            Title = "Frenet扫掠";
+            Description = "基于Frenet标架沿路径扫掠截面。";
+            Tags.Add("几何");
+            Tags.Add("扫掠");
+            Level = 1;
+        }
         public void Sweep(IRenderView render)
         {
             var path2 = ShapeIO.Open(GetResourcePath("sweep/path_pl.igs"));
             render.ShowSceneNode(BrepSceneNode.Create(path2, ColorTable.Red, true));
-            var rectShp = SketchBuilder.MakeRectangle(GP.YOZ(), 0.2, 0.1, 0, false);
+            var rectShp = CurveBuilder.MakeRectangle(GP.YOZ(), 0.2, 0.1, 0, false);
             rectShp = TransformTool.Translate(rectShp, new GVec(0.0, 5.0, 0.0));
             render.ShowSceneNode(BrepSceneNode.Create(rectShp, ColorTable.Blue, true));
             //var topshp3 = FeatureTool.SweepByFrenet(rectShp, path2, EnumSweepTransitionMode.RoundCorner, true, false, false);

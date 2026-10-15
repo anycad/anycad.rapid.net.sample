@@ -8,6 +8,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_LSystem : TestCase
     {
+        public Graphics_LSystem()
+        {
+            Title = "L系统分形";
+            Description = "L文法生成植物、龙形等分形并自动切换";
+            Tags.Add("显示");
+            Tags.Add("分形");
+            Level = 1;
+        }
         // L系统参数
         string mAxiom = "F";           // 起始符号
         Dictionary<char, string> mRules = new Dictionary<char, string>(); // 产生式规则

@@ -13,6 +13,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Graphics_PointCloudWithNormal : TestCase
     {
+        public Graphics_PointCloudWithNormal()
+        {
+            Title = "点云法向显示";
+            Description = "加载带法向的点云数据并渲染着色";
+            Tags.Add("显示");
+            Tags.Add("点云");
+            Level = 2;
+        }
         PointDataNormalColor ReadData(string fileName, Vector3 color)
         {
             using (StreamReader reader = File.OpenText(fileName))

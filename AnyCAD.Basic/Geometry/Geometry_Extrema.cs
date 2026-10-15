@@ -5,16 +5,24 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Extrema : TestCase
     {
+        public Geometry_Extrema()
+        {
+            Title = "曲线极值";
+            Description = "计算两曲线间的最近点与极值。";
+            Tags.Add("几何");
+            Tags.Add("极值");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
-            var arc = SketchBuilder.MakeArcOfCircle(new GCirc(GP.XOY(), 10), 0, Math.PI);
+            var arc = CurveBuilder.MakeArcOfCircle(new GCirc(GP.XOY(), 10), 0, Math.PI);
             var points = new GPntList
             {
                 new GPnt(0,0,0),
                 new GPnt(2,5,0),
                 new GPnt(15,15,0)
             };
-            var line = SketchBuilder.MakeBSpline(points);
+            var line = CurveBuilder.MakeBSpline(points);
 
             var extrema = new ExtremaCurveCurve();
             extrema.Initialize(arc, line);

@@ -5,9 +5,17 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Curve : TestCase
     {
+        public Analysis_Curve()
+        {
+            Title = "曲线分析";
+            Description = "曲线离散、切线可视化";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
-            var ellipse = SketchBuilder.MakeEllipse(GP.Origin(), 10, 5, GP.DX(), GP.DZ());
+            var ellipse = CurveBuilder.MakeEllipse(GP.Origin(), 10, 5, GP.DX(), GP.DZ());
             renderer.ShowSceneNode(BrepSceneNode.Create(ellipse, ColorTable.Blue, true));
 
             ParametricCurve pc = new ParametricCurve(ellipse);

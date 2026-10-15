@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_BiArcsBasic : TestCase
     {
+        public Geometry_BiArcsBasic()
+        {
+            Title = "样条转圆弧";
+            Description = "用双圆弧逼近B样条边缘曲线";
+            Tags.Add("几何");
+            Tags.Add("圆弧拟合");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var face = ShapeIO.Open(GetResourcePath("Split/face.brep"));

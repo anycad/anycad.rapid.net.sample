@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Additive : TestCase
     {
+        public Simulation_Additive()
+        {
+            Title = "3D打印仿真";
+            Description = "读取GCode播放打印头沉积动画并支持播放控制";
+            Tags.Add("仿真");
+            Tags.Add("3D打印");
+            Level = 2;
+        }
         AdditiveSimulationSession mSimulation;
 
         public override void Run(IRenderView render)

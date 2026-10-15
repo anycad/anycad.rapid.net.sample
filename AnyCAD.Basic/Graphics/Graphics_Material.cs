@@ -3,7 +3,15 @@
 namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Material : TestCase
-    {       
+    {
+        public Graphics_Material()
+        {
+            Title = "镜像法线修正";
+            Description = "对比镜像几何体法线反向与双面材质修正";
+            Tags.Add("显示");
+            Tags.Add("材质");
+            Level = 1;
+        }       
         public void WrongNormal(IRenderView render)
         {
             var shape = ShapeBuilder.MakeCylinder(GP.XOY(), 4, 4, 0);

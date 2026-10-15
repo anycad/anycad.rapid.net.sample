@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Surface : TestCase
     {
+        public Analysis_Surface()
+        {
+            Title = "带空面分析";
+            Description = "遍历实体上带孔的面";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             string fileName = GetResourcePath("Holes.stp");

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_PointsHit : TestCase
     {
+        public Graphics_PointsHit()
+        {
+            Title = "点对象拾取";
+            Description = "演示点对象的包围盒与拾取命中";
+            Tags.Add("显示");
+            Tags.Add("拾取");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var pos = new Vector3d(1);

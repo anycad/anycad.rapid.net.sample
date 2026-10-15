@@ -4,6 +4,14 @@ namespace AnyCAD.Test
 {
     class Interaction_PointOnSurface : TestCase
     {
+        public Interaction_PointOnSurface()
+        {
+            Title = "曲面点法向";
+            Description = "拾取圆柱面并显示点击处的法向箭头";
+            Tags.Add("交互");
+            Tags.Add("曲面拾取");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var cylinder = ShapeBuilder.MakeCylinder(GP.XOY(), 10, 10, 0);

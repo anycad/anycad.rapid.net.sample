@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_PointsGroup : TestCase
     {
+        public Graphics_PointsGroup()
+        {
+            Title = "点组与选择";
+            Description = "将多个点加入场景组并演示选中项";
+            Tags.Add("显示");
+            Tags.Add("拾取");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             

@@ -7,6 +7,14 @@ using System.Linq;
 
 class Geometry_SweepBySections : TestCase
 {
+    public Geometry_SweepBySections()
+    {
+        Title = "多段扫掠";
+        Description = "对比三种过渡模式的多段扫掠效果。";
+        Tags.Add("几何");
+        Tags.Add("扫掠");
+        Level = 1;
+    }
     public override void Run(IRenderView render)
     {
         getPath2();
@@ -24,9 +32,9 @@ class Geometry_SweepBySections : TestCase
 
     void Sweep(IRenderView render, GPntList points, EnumSweepTransitionMode mode, float offset, Vector3 color)
     {
-        var path = SketchBuilder.MakePolygon(points, false);
+        var path = CurveBuilder.MakePolygon(points, false);
 
-        var sketch =  SketchBuilder.MakeCircle(GP.XOY(), 0.1);
+        var sketch =  CurveBuilder.MakeCircle(GP.XOY(), 0.1);
 
         var shape = FeatureTool.SweepByFrenet(sketch, path, mode, true);
 
@@ -37,7 +45,7 @@ class Geometry_SweepBySections : TestCase
 
     private void createFont(IRenderView mRenderView, GPntList gPnts)
     {
-        var path = SketchBuilder.MakeBSpline(gPnts);
+        var path = CurveBuilder.MakeBSpline(gPnts);
 
 
         // Get the sketch position and direction
@@ -47,7 +55,7 @@ class Geometry_SweepBySections : TestCase
 
         var position = rt.GetPoint();
         var dir = new GDir(rt.GetVectors()[0]);
-        var sketch1 = SketchBuilder.MakeCircle(position, 0.1, dir);
+        var sketch1 = CurveBuilder.MakeCircle(position, 0.1, dir);
 
 
         var rt2 = curve.D1(curve.LastParameter());
@@ -55,7 +63,7 @@ class Geometry_SweepBySections : TestCase
         var position2 = rt2.GetPoint();
         var aaa = rt2.GetVectors();
         var dir2 = new GDir(rt2.GetVectors()[0]);
-        var sketch2 = SketchBuilder.MakeCircle(position2, 0.1, dir2);
+        var sketch2 = CurveBuilder.MakeCircle(position2, 0.1, dir2);
 
 
 

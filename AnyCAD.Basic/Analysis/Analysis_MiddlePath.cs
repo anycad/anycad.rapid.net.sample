@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_MiddlePath : TestCase
     {
+        public Analysis_MiddlePath()
+        {
+            Title = "曲线曲面分析";
+            Description = "遍历拓扑，分析几何类型";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             var steelLine = ShapeIO.Open(GetResourcePath("models/SteelLine.STEP"));

@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
     /// </summary>
     class Graphics_RenderOrder : TestCase
     {
+        public Graphics_RenderOrder()
+        {
+            Title = "透明绘制顺序";
+            Description = "演示透明物体按深度排序正确叠加";
+            Tags.Add("显示");
+            Tags.Add("材质");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var materialCore = MeshStandardMaterial.Create("op");

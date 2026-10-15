@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_RayHit : TestCase
     {
+        public Simulation_RayHit()
+        {
+            Title = "射线命中";
+            Description = "扫描射线投射到圆柱并显示命中点";
+            Tags.Add("仿真");
+            Tags.Add("射线检测");
+            Level = 2;
+        }
 
         Raycaster mCaster;
         SceneNode mTargetNode;

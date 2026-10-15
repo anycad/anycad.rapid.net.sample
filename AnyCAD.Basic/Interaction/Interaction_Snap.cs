@@ -67,6 +67,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Interaction_Snap : TestCase
     {
+        public Interaction_Snap()
+        {
+            Title = "顶点捕捉";
+            Description = "演示捕捉编辑器吸附拾取顶点";
+            Tags.Add("交互");
+            Tags.Add("捕捉");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
 

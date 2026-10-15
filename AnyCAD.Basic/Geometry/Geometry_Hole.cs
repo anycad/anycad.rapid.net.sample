@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Hole : TestCase
     {
+        public Geometry_Hole()
+        {
+            Title = "孔洞识别";
+            Description = "识别面内孔并提取内边界线。";
+            Tags.Add("几何");
+            Tags.Add("孔洞");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             string fileName = GetResourcePath("models/hole.STEP");

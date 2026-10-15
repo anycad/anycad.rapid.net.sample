@@ -18,6 +18,11 @@ namespace AnyCAD.Demo.Graphics
         double mAngularSpeed = Math.PI * 0.5; // rad/s
         public Graphics_Light()
         {
+            Title = "灯光与阴影";
+            Description = "演示点光源、聚光灯及实时阴影投射";
+            Tags.Add("显示");
+            Tags.Add("光照");
+            Level = 1;
             mPointLight = new PointLight();
             mPointLight.SetPosition(new Vector3(-10, -10, 10));
             mPointLight.SetColor(ColorTable.White);
@@ -38,6 +43,14 @@ namespace AnyCAD.Demo.Graphics
             lightMgr.SetAmbientLightColor(new Vector3(0.12f));
             lightMgr.AddLight(mPointLight);
             lightMgr.AddLight(mSpotLight);
+
+ 
+            var dirLight = new DirectionalLight();
+            dirLight.SetPosition(new Vector3(0, 200, 100));
+            dirLight.SetTarget(new Vector3(0));
+            dirLight.SetCastShadow(true);
+            lightMgr.AddLight(dirLight);
+
 
             mLightNode = new LightSceneNode();
             mPointLight.SetPosition(new Vector3(-10, -10, 10));
@@ -65,6 +78,16 @@ namespace AnyCAD.Demo.Graphics
             sphereNode.SetTransform(Matrix4d.makeTranslation(new Vector3d(0, 0, 5)));
 
             render.ShowSceneNode(sphereNode);
+
+
+            var mMaterial2 = MeshStandardMaterial.Create("std.texture");
+            var cylinder = GeometryBuilder.CreateCylinder(5, 10, 50);
+            var cylinderNode = new PrimitiveSceneNode(cylinder, mMaterial2);
+            cylinderNode.SetTransform(Matrix4d.makeTranslation(new Vector3d(20, 30, 25)));
+            render.ShowSceneNode(cylinderNode);
+
+
+
 
             render.Viewer.GetRenderSettings().SetShadowMapEnabled(true);
             mBackground = render.Viewer.GetBackground();
@@ -100,8 +123,8 @@ namespace AnyCAD.Demo.Graphics
         public override void Exit(IRenderView render)
         {
             var lightMgr = render.SceneManager.GetLightManager();
-            lightMgr.RemoveLight(mPointLight);
-            lightMgr.RemoveLight(mSpotLight);
+            lightMgr.ClearLights();
+
             render.Viewer.GetRenderSettings().SetShadowMapEnabled(false);
             render.Viewer.SetBackground(mBackground); 
             render.EnableAnimation(false);

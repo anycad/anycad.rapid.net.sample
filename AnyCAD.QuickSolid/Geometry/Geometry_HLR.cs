@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_HLR : TestCase
     {
+        public Geometry_HLR()
+        {
+            Title = "消隐轮廓";
+            Description = "计算模型在三向投影视图下的可见轮廓";
+            Tags.Add("几何");
+            Tags.Add("消隐");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var fileName = GetResourcePath("ST038.stp");

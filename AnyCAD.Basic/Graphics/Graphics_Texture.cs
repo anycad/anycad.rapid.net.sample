@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Texture : TestCase
     {
+        public Graphics_Texture()
+        {
+            Title = "纹理贴图";
+            Description = "演示纹理重复映射及逐面材质切换动画";
+            Tags.Add("显示");
+            Tags.Add("纹理");
+            Level = 1;
+        }
         MeshPhongMaterial mMaterial1;
         MeshPhongMaterial mMaterial2;
         BrepSceneNode mNode;

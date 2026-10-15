@@ -4,8 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Pyramid : TestCase
     {
-
-        Background mBackgound;
+        public Geometry_Pyramid()
+        {
+            Title = "棱锥阵列";
+            Description = "生成不同边数的棱锥。";
+            Tags.Add("几何");
+            Tags.Add("棱锥");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var material = MeshNormalMaterial.Create("contact.normal");
@@ -16,24 +22,6 @@ namespace AnyCAD.Demo.Geometry
                 var node = BrepSceneNode.Create(shape, material, null);
                 render.ShowSceneNode(node);
             }
-
-            mBackgound = render.Viewer.GetBackground();
-            render.Viewer.SetBackgroundColor(new Vector4(1, 1, 1, 1));
-
-            var settings = render.Viewer.GetRenderSettings();
-            settings.SetContactShadow(true);
-            settings.SetContactShadowBlur(3.5f);
-            var lightMgr = render.SceneManager.GetLightManager();
-            lightMgr.SetAmbientLightColor(new Vector3(0));
-            render.Camera.SetProjectionType(EnumProjectionType.Perspective);
-            render.ShowCoordinateGrid(false);
-        }
-
-        public override void Exit(IRenderView render)
-        {
-            var settings = render.Viewer.GetRenderSettings();
-            settings.SetContactShadow(false);
-            render.Viewer.SetBackground(mBackgound);
         }
     }
 }

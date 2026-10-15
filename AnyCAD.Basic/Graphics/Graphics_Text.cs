@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Text : TestCase
     {
+        public Graphics_Text()
+        {
+            Title = "多形式文字渲染";
+            Description = "演示字体纹理、公告牌与标签等文字显示";
+            Tags.Add("显示");
+            Tags.Add("文字");
+            Level = 1;
+        }
         static bool mLoaded = false;
         public override void Run(IRenderView render)
         {

@@ -33,7 +33,7 @@ namespace AnyCAD.Drawing
                         pts.Add(new GPnt(Data[ii*2], Data[ii*2+1], 0));
                     }
                     pts.Add(new GPnt(Data[0], Data[1], 0));
-                    var shape = SketchBuilder.MakePolyline(pts);
+                    var shape = CurveBuilder.MakePolyline(pts);
                     var node = BrepSceneNode.Create(shape, material, material);
                     render.ShowSceneNode(node);
                 }

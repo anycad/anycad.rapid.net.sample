@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Tube : TestCase
     {
+        public Geometry_Tube()
+        {
+            Title = "管件造型";
+            Description = "创建圆管、矩形管与腰型管";
+            Tags.Add("几何");
+            Tags.Add("管件");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             // 圆管

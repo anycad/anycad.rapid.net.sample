@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_BoolenCommon : TestCase
     {
+        public Geometry_BoolenCommon()
+        {
+            Title = "面片合并";
+            Description = "将多个空间平面片合并为整体面。";
+            Tags.Add("几何");
+            Tags.Add("布尔");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             TopoShapeList Group = new TopoShapeList();
@@ -12,7 +20,7 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(19000, 30500, 8700));
             ST_P_Info.Add(new GPnt(21950, 30500, 8700));
             ST_P_Info.Add(new GPnt(21950, 28700, 8700));
-            var face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            var face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
 
             ST_P_Info = new GPntList();
@@ -20,7 +28,7 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(19000, 30500, 8700));
             ST_P_Info.Add(new GPnt(19000, 30500, 8600));
             ST_P_Info.Add(new GPnt(19000, 28700, 8600));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
 
             ST_P_Info = new GPntList();
@@ -28,21 +36,21 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(21950, 30500, 8700));
             ST_P_Info.Add(new GPnt(21950, 30500, 8600));
             ST_P_Info.Add(new GPnt(19000, 30500, 8600));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
             ST_P_Info = new GPntList();
             ST_P_Info.Add(new GPnt(21950, 30500, 8700));
             ST_P_Info.Add(new GPnt(21950, 28700, 8700));
             ST_P_Info.Add(new GPnt(21950, 28700, 8600));
             ST_P_Info.Add(new GPnt(21950, 30500, 8600));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
             ST_P_Info = new GPntList();
             ST_P_Info.Add(new GPnt(21950, 28700, 8700));
             ST_P_Info.Add(new GPnt(19000, 28700, 8700));
             ST_P_Info.Add(new GPnt(19000, 28700, 8600));
             ST_P_Info.Add(new GPnt(21950, 28700, 8600));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
 
             ST_P_Info = new GPntList();
@@ -50,7 +58,7 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(19000, 30500, 8600));
             ST_P_Info.Add(new GPnt(21950, 30500, 8600));
             ST_P_Info.Add(new GPnt(21950, 28700, 8600));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group.Add(face);
 
 
@@ -63,14 +71,14 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(18900, 30100, 8700));
             ST_P_Info.Add(new GPnt(18900, 29000, 8700));
             ST_P_Info.Add(new GPnt(19100, 29000, 8700));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
             ST_P_Info = new GPntList();
             ST_P_Info.Add(new GPnt(19100, 30100, 8700));
             ST_P_Info.Add(new GPnt(18900, 30100, 8700));
             ST_P_Info.Add(new GPnt(18900, 30100, 5800));
             ST_P_Info.Add(new GPnt(19100, 30100, 5800));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
 
             ST_P_Info = new GPntList();
@@ -78,21 +86,21 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(18900, 29000, 8700));
             ST_P_Info.Add(new GPnt(18900, 29000, 5800));
             ST_P_Info.Add(new GPnt(18900, 30100, 5800));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
             ST_P_Info = new GPntList();
             ST_P_Info.Add(new GPnt(18900, 29000, 8700));
             ST_P_Info.Add(new GPnt(19100, 29000, 8700));
             ST_P_Info.Add(new GPnt(19100, 29000, 5800));
             ST_P_Info.Add(new GPnt(18900, 29000, 5800));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
             ST_P_Info = new GPntList();
             ST_P_Info.Add(new GPnt(19100, 29000, 8700));
             ST_P_Info.Add(new GPnt(19100, 30100, 8700));
             ST_P_Info.Add(new GPnt(19100, 30100, 5800));
             ST_P_Info.Add(new GPnt(19100, 29000, 5800));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
 
             ST_P_Info = new GPntList();
@@ -100,7 +108,7 @@ namespace AnyCAD.Demo.Geometry
             ST_P_Info.Add(new GPnt(18900, 30100, 5800));
             ST_P_Info.Add(new GPnt(18900, 29000, 5800));
             ST_P_Info.Add(new GPnt(19100, 29000, 5800));
-            face = SketchBuilder.MakePlanarFace(SketchBuilder.MakePolygon(ST_P_Info, true));
+            face = CurveBuilder.MakePlanarFace(CurveBuilder.MakePolygon(ST_P_Info, true));
             Group2.Add(face);
 
             TopoShape extrude = ShapeBuilder.MakeSolid(ShapeBuilder.MakeCompound(Group2));

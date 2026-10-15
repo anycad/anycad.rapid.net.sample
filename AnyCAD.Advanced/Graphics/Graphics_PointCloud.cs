@@ -8,6 +8,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_PointCloud : TestCase
     {
+        public Graphics_PointCloud()
+        {
+            Title = "点云显示";
+            Description = "读取带颜色的XYZ点云文件并显示";
+            Tags.Add("显示");
+            Tags.Add("点云");
+            Level = 2;
+        }
         static Float32Buffer mPositions;
         static Float32Buffer mColors;
         bool ReadData()

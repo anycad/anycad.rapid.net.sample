@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Delete : TestCase
     {
+        public Graphics_Delete()
+        {
+            Title = "删除场景节点";
+            Description = "演示从场景组中按ID移除子节点";
+            Tags.Add("显示");
+            Tags.Add("场景");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             // Create material

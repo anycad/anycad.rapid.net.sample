@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_ModMultiplication : TestCase
     {
+        public Graphics_ModMultiplication()
+        {
+            Title = "模乘花结";
+            Description = "圆周点模乘连线随参数演变心形图案";
+            Tags.Add("显示");
+            Tags.Add("动画");
+            Level = 1;
+        }
         BufferGeometry mGeometry;
         float mTime = 0;
         const int numPoints = 200;

@@ -8,6 +8,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_CAE : TestCase
     {
+        public Graphics_CAE()
+        {
+            Title = "CAE压力云图";
+            Description = "读取压力JSON数据按顶点色绘制三角网格云图";
+            Tags.Add("显示");
+            Tags.Add("云图");
+            Level = 2;
+        }
         static Float32Buffer mPositions;
         static Float32Buffer mPressures;
         static Float32Buffer mColors;

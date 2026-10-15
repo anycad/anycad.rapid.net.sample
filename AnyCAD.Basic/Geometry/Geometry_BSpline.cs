@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Geometry_BSpline : TestCase
     {
+        public Geometry_BSpline()
+        {
+            Title = "B样条曲线";
+            Description = "创建并显示B样条曲线与曲面造型。";
+            Tags.Add("几何");
+            Tags.Add("曲线");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var material = MeshPhongMaterial.Create("phong.bspline");
@@ -34,8 +42,8 @@ namespace AnyCAD.Demo.Graphics
             GDir dir = new GDir();
             dir.SetXYZ(aa.Subtracted(bb).XYZ());
 
-            TopoShape section = SketchBuilder.MakeCircle(v3list[0], 0.1, dir);
-            TopoShape line9 = SketchBuilder.MakeBSpline(v3list);
+            TopoShape section = CurveBuilder.MakeCircle(v3list[0], 0.1, dir);
+            TopoShape line9 = CurveBuilder.MakeBSpline(v3list);
 
             return FeatureTool.Sweep(section, line9, EnumGeomFillTrihedron.CorrectedFrenet);
         }

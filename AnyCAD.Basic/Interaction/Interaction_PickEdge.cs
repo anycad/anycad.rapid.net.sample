@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Interaction_PickEdge : TestCase
     {
+        public Interaction_PickEdge()
+        {
+            Title = "拾取边线";
+            Description = "拾取模型边线并离散显示其上的曲线点";
+            Tags.Add("交互");
+            Tags.Add("拾取边");
+            Level = 1;
+        }
         EnumShapeFilter _PickFilter = 0;
         public override void Run(IRenderView render)
         {

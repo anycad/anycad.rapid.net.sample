@@ -10,6 +10,14 @@ namespace AnyCAD.Demo.Graphics
     /// </summary>
     class Graphics_ForceDiagram : TestCase
     {
+        public Graphics_ForceDiagram()
+        {
+            Title = "力导向图布局";
+            Description = "用弹簧斥力物理模拟实现图节点自动布局动画";
+            Tags.Add("显示");
+            Tags.Add("力导向图");
+            Level = 2;
+        }
         // 节点数据结构
         class ForceNode
         {

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Holes : TestCase
     {
+        public Analysis_Holes()
+        {
+            Title = "孔洞检测";
+            Description = "自动识别实体外孔并高亮孔边界线";
+            Tags.Add("分析");
+            Tags.Add("孔洞");
+            Level = 2;
+        }
         public override void Run(IRenderView renderer)
         {
             var shape = ShapeIO.Open(OpenModelFile());

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_BiArcs : TestCase
     {
+        public Geometry_BiArcs()
+        {
+            Title = "双圆弧拟合";
+            Description = "将面边缘曲线与双圆弧拟合结果对比显示";
+            Tags.Add("几何");
+            Tags.Add("圆弧拟合");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             QuickSolidEngineManager.Instance().Initialize();

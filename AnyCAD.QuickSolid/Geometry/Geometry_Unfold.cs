@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Unfold : TestCase
     {
+        public Geometry_Unfold()
+        {
+            Title = "钣金展开";
+            Description = "将钣金件展开为平面";
+            Tags.Add("几何");
+            Tags.Add("展开");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var solid = ShapeIO.Open(GetResourcePath("adv/sheet.STEP"));

@@ -18,6 +18,9 @@ namespace AnyCAD.Demo
             mRenderView = new RenderControl(this.splitContainer1.Panel2);
             TestCaseLoader.Register(this.treeView1);
 
+            tagFilterCombo.Items.AddRange(TestCaseLoader.AllTags.ToArray());
+            tagFilterCombo.SelectedIndex = 0;
+
             mLineDashedMaterial = LineDashedMaterial.Create("xyz");
             mLineDashedMaterial.SetColor(ColorTable.Red);
         }
@@ -129,6 +132,18 @@ namespace AnyCAD.Demo
             if (node == null)
                 return;
             TestCase.CreateTest(node.Tag, mRenderView);
+        }
+
+        private void tagFilterCombo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ApplySampleFilter();
+        }
+
+        void ApplySampleFilter()
+        {
+            string tag = tagFilterCombo.SelectedItem as string ?? "全部";
+            TestCaseLoader.PopulateTree(treeView1, tag);
+            emptyHint.Visible = treeView1.Nodes.Count == 0;
         }
 
         private void zoomAllToolStripMenuItem_Click(object sender, EventArgs e)
@@ -344,12 +359,10 @@ namespace AnyCAD.Demo
 
         private void openFastToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Models (*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc;*.sat)|*.igs;*.iges;*.stp;*.step;*.brep;*.stl;*.ifc;*.sat" ;
-            if (dialog.ShowDialog() != DialogResult.OK)
+            var fileName = DialogUtil.OpenFileDialog("Models", ShapeIO.ReaderFilters());
+            if (fileName.IsEmpty())
                 return;
-
-            var shape = ShapeIO.Open(dialog.FileName);
+            var shape = ShapeIO.Open(fileName);
             if (shape == null)
                 return;
 

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_OffsetWire : TestCase
     {
+        public Geometry_OffsetWire()
+        {
+            Title = "曲线偏置";
+            Description = "对圆弧与轮廓线做等距偏置。";
+            Tags.Add("几何");
+            Tags.Add("偏置");
+            Level = 1;
+        }
         public TopoShape Test(double dBTop)
         {
             double dC = 1.4;
@@ -27,15 +35,15 @@ namespace AnyCAD.Demo.Geometry
             polyPts.Add(polyPt5);
             polyPts.Add(polyPt6);
 
-            var polyWire = SketchBuilder.MakePolygon(polyPts, false);
+            var polyWire = CurveBuilder.MakePolygon(polyPts, false);
 
             var topLst = new TopoShapeList();
-            //topLst.Add(SketchBuilder.MakeLine(polyPt1, polyPt2));
-            //topLst.Add(SketchBuilder.MakeLine(polyPt2, polyPt3));
-            //topLst.Add(SketchBuilder.MakeLine(polyPt3, polyPt4));
-            //topLst.Add(SketchBuilder.MakeLine(polyPt4, polyPt5));
-            //topLst.Add(SketchBuilder.MakeLine(polyPt5, polyPt6));
-            //var polyWire = SketchBuilder.MakeWire(topLst);
+            //topLst.Add(CurveBuilder.MakeLine(polyPt1, polyPt2));
+            //topLst.Add(CurveBuilder.MakeLine(polyPt2, polyPt3));
+            //topLst.Add(CurveBuilder.MakeLine(polyPt3, polyPt4));
+            //topLst.Add(CurveBuilder.MakeLine(polyPt4, polyPt5));
+            //topLst.Add(CurveBuilder.MakeLine(polyPt5, polyPt6));
+            //var polyWire = CurveBuilder.MakeWire(topLst);
 
             var midProf = FeatureTool.OffsetWire(polyWire, -dFltSize, dFltSize, EnumGeomJoinType.Tangent, true);
             topLst.Clear();
@@ -49,7 +57,7 @@ namespace AnyCAD.Demo.Geometry
 
         public void OffsetArc(IRenderView render)
         {
-            var arc = SketchBuilder.MakeArcOfCircle(new GCirc(GP.XOY(), 10), System.Math.PI * 0.25, System.Math.PI*0.75);
+            var arc = CurveBuilder.MakeArcOfCircle(new GCirc(GP.XOY(), 10), System.Math.PI * 0.25, System.Math.PI*0.75);
 
             var arc2 = FeatureTool.OffsetWire(arc, 1, 0, EnumGeomJoinType.Arc, true);
 
@@ -59,7 +67,7 @@ namespace AnyCAD.Demo.Geometry
 
         public override void Run(IRenderView render)
         {
-            //var sketch = SketchBuilder.MakeRectangle(GP.XOY(), 100, 50, 5, false);
+            //var sketch = CurveBuilder.MakeRectangle(GP.XOY(), 100, 50, 5, false);
             //render.ShowShape(sketch, ColorTable.Blue);
 
             //var types = new EnumGeomJoinType[]{ EnumGeomJoinType.Arc, EnumGeomJoinType.Intersection, EnumGeomJoinType.Tangent };

@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Distance : TestCase
     {
+        public Analysis_Distance()
+        {
+            Title = "距离计算";
+            Description = "计算两个几何对象的距离";
+            Tags.Add("拓扑");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             string fileName = GetResourcePath("Holes.stp");
@@ -24,7 +32,7 @@ namespace AnyCAD.Demo.Geometry
             var pt1 = ess.GetPointOnShape1(0);
             var pt2 = ess.GetPointOnShape2(0);
 
-            var line = SketchBuilder.MakeLine(pt1, pt2);
+            var line = CurveBuilder.MakeLine(pt1, pt2);
 
             
             renderer.ShowSceneNode(BrepSceneNode.Create(line, ColorTable.Red, true));

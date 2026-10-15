@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Unwrap : TestCase
     {
+        public Geometry_Unwrap()
+        {
+            Title = "曲面展开";
+            Description = "将模型各面展开平铺到平面";
+            Tags.Add("几何");
+            Tags.Add("展开");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var fileName = OpenModelFile();
@@ -22,7 +30,7 @@ namespace AnyCAD.Demo.Geometry
             foreach (var face in faceList)
             {
                 var wires = AdvFeatureTool.Unwrap(face);
-                var plane = SketchBuilder.MakePolygonFace(wires);
+                var plane = CurveBuilder.MakePolygonFace(wires);
                 if (plane != null)
                 {
                     var node = BrepSceneNode.Create(plane, ColorTable.GreenYellow, true);

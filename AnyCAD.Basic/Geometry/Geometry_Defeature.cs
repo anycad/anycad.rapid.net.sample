@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_PosAxis : TestCase
     {
+        public Geometry_PosAxis()
+        {
+            Title = "修复内部线";
+            Description = "移除面内部多余边界线并修复面。";
+            Tags.Add("几何");
+            Tags.Add("修复");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             string fileName = GetResourcePath("feature/底封板.stp");

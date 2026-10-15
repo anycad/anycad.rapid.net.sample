@@ -54,6 +54,7 @@ namespace AnyCAD.WPF
             forEach((type, name, group) =>
             {
                 string groupUi = GetGroupDisplayName(group);
+                var meta = ReadMetadata(type, name);
                 sink.Add(new SampleInfo
                 {
                     SampleType = type,
@@ -62,9 +63,37 @@ namespace AnyCAD.WPF
                     Bundle = bundle,
                     BundleBadge = badge,
                     GroupDisplayName = groupUi,
-                    Thumbnail = ShowcaseLocator.TryLoadThumbnail(group, name),
+                    // 缩略图改为异步加载：见 MainViewModel.LoadThumbnailsAsync，
+                    // 避免在 UI 线程同步解码 120 张 PNG 拖慢启动。
+                    Title = meta.Title,
+                    Description = meta.Description,
+                    Tags = meta.Tags,
+                    Level = meta.Level,
                 });
             });
+        }
+
+        /// <summary>实例化用例类型读取中文元数据（Title/Description/Tags/Level）。
+        /// 任何异常都兜底为 Title=name、Tags=空列表、Level=0、Description=空串，
+        /// 单实例失败不得中断整体加载。</summary>
+        static (string Title, string Description, List<string> Tags, int Level) ReadMetadata(Type type, string fallbackName)
+        {
+            try
+            {
+                var instance = (AnyCAD.Demo.TestCase)Activator.CreateInstance(type)!;
+                var tags = instance.Tags == null
+                    ? new List<string>()
+                    : new List<string>(instance.Tags);
+                return (
+                    string.IsNullOrEmpty(instance.Title) ? fallbackName : instance.Title,
+                    instance.Description ?? "",
+                    tags,
+                    instance.Level);
+            }
+            catch
+            {
+                return (fallbackName, "", new List<string>(), 0);
+            }
         }
 
         static string GetGroupDisplayName(string group)

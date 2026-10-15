@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_DashedLines : TestCase
     {
+        public Graphics_DashedLines()
+        {
+            Title = "虚线样式";
+            Description = "使用虚线材质绘制大量随机彩色线段";
+            Tags.Add("显示");
+            Tags.Add("线条");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             // prepare lines data

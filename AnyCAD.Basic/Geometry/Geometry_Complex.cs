@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Complex : TestCase
     {
+        public Geometry_Complex()
+        {
+            Title = "复杂曲线造型";
+            Description = "导入多组样条曲线构造复杂曲面。";
+            Tags.Add("几何");
+            Tags.Add("曲线");
+            Level = 1;
+        }
 
         TopoShape CreateSpline(string fileName)
         {
@@ -20,7 +28,7 @@ namespace AnyCAD.Demo.Geometry
                 }
                 if (points.Count > 1)
                 {
-                    return SketchBuilder.MakeBSpline(points);
+                    return CurveBuilder.MakeBSpline(points);
                 }
             }
 

@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Shape2D : TestCase
     {
+        public Graphics_Shape2D()
+        {
+            Title = "二维窗口图形";
+            Description = "在屏幕叠加层显示弧线与文字的2D窗口";
+            Tags.Add("显示");
+            Tags.Add("文字");
+            Level = 1;
+        }
 
         public override void Run(IRenderView render)
         {

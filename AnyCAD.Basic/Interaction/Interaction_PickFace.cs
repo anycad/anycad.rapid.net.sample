@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Interaction_PickFace : TestCase
     {
+        public Interaction_PickFace()
+        {
+            Title = "拾取面法向";
+            Description = "拾取立方体表面并显示点击处的法向箭头";
+            Tags.Add("交互");
+            Tags.Add("拾取面");
+            Level = 1;
+        }
         ArrowWidget mArrow;
         EnumShapeFilter _PickFilter = 0;
         public override void Run(IRenderView render)

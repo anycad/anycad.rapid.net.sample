@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Mirror : TestCase
     {
+        public Geometry_Mirror()
+        {
+            Title = "镜像封头";
+            Description = "用镜像与布尔运算生成对称封头截面";
+            Tags.Add("几何");
+            Tags.Add("镜像");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             double TCD = 30;
@@ -21,16 +29,16 @@ namespace AnyCAD.Demo.Geometry
             double Z = 0;
             GetCircleParam(x1, 0, x2, y2, x3, y3, out a, out b, out R);
             GPnt centerR = new GPnt(a, 0, b + Z);
-            var bowCR = SketchBuilder.MakeCircle(centerR, R, GP.DY());
-            bowCR = SketchBuilder.MakePlanarFace(bowCR);
+            var bowCR = CurveBuilder.MakeCircle(centerR, R, GP.DY());
+            bowCR = CurveBuilder.MakePlanarFace(bowCR);
 
             GPntList pntsT = new GPntList();
             pntsT.Add(new GPnt(TCD / 2.0, 0, Z + Ht));
             pntsT.Add(new GPnt(-TCD / 2.0, 0, Z + Ht));
             pntsT.Add(new GPnt(-BCD / 2.0, 0, Z));
             pntsT.Add(new GPnt(BCD / 2.0, 0, Z));
-            var tra = SketchBuilder.MakePolygon(pntsT, true);
-            tra = SketchBuilder.MakePlanarFace(tra);
+            var tra = CurveBuilder.MakePolygon(pntsT, true);
+            tra = CurveBuilder.MakePlanarFace(tra);
             if (Bow < 0)
             {
                 var bowCL = TransformTool.Mirror(bowCR, new GAx1(new GPnt(0, 0, Z + Ht), GP.DZ()));
@@ -44,8 +52,8 @@ namespace AnyCAD.Demo.Geometry
                 pntRT.Add(new GPnt(TCD / 2.0 + BCD, 0, Z + Ht));
                 pntRT.Add(new GPnt(BCD / 2.0 + TCD, 0, Z));
                 pntRT.Add(new GPnt(BCD / 2.0, 0, Z));
-                var traR = SketchBuilder.MakePolygon(pntRT, true);
-                traR = SketchBuilder.MakePlanarFace(traR);
+                var traR = CurveBuilder.MakePolygon(pntRT, true);
+                traR = CurveBuilder.MakePlanarFace(traR);
                 bowCR = BooleanTool.Common(traR, bowCR);
                 var bowCL = TransformTool.Mirror(bowCR, new GAx1(new GPnt(0, 0, Z + Ht), GP.DZ()));
 

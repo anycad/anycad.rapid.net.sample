@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_LoftM : TestCase
     {
+        public Geometry_LoftM()
+        {
+            Title = "多截面放样";
+            Description = "读取多组轮廓曲线放样转子叶片。";
+            Tags.Add("几何");
+            Tags.Add("放样");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             TopoShapeList tg = new TopoShapeList();
@@ -19,7 +27,7 @@ namespace AnyCAD.Demo.Geometry
                     {
                         if(points.Count > 0)
                         {
-                            var temp2 = SketchBuilder.MakeBSpline(points);
+                            var temp2 = CurveBuilder.MakeBSpline(points);
                             if (temp2 != null)
                                 tg.Add(temp2);
                         }

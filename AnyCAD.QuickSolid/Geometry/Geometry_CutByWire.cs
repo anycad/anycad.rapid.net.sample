@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_CutByWires : TestCase
     {
+        public Geometry_CutByWires()
+        {
+            Title = "线框切孔";
+            Description = "用边界线在曲面上开孔并补面";
+            Tags.Add("几何");
+            Tags.Add("切孔");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var faces = ShapeIO.Open(GetResourcePath("CutByWire/face.brep"));

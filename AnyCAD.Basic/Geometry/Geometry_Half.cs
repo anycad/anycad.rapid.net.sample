@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_HalfSpace : TestCase
     {
+        public Geometry_HalfSpace()
+        {
+            Title = "半空间裁剪";
+            Description = "用半空间平面裁剪B样条曲面。";
+            Tags.Add("几何");
+            Tags.Add("裁剪");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             GPntList points = new GPntList();

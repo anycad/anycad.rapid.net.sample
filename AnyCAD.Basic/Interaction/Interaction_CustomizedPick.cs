@@ -46,6 +46,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Interaction_CustomizedPick : TestCase
     {
+        public Interaction_CustomizedPick()
+        {
+            Title = "自定义拾取";
+            Description = "演示自定义拾取编辑器，先选整体再选子形状";
+            Tags.Add("交互");
+            Tags.Add("拾取");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             string fileName = GetResourcePath("ST038.stp");

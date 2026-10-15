@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Clip : TestCase
     {
+        public Graphics_Clip()
+        {
+            Title = "剖切平面";
+            Description = "拖动剖切平面交互式裁剪三维几何体";
+            Tags.Add("显示");
+            Tags.Add("剖切");
+            Level = 1;
+        }
 
         ClipPlaneView mClipView = new ClipPlaneView();
         public override void Run(IRenderView render)

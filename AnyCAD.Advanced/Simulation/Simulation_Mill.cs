@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Simulation_Mill : TestCase
     {
+        public Simulation_Mill()
+        {
+            Title = "铣削加工仿真";
+            Description = "模拟铣刀按刀路切削毛坯并播放动画";
+            Tags.Add("仿真");
+            Tags.Add("铣削");
+            Level = 2;
+        }
         MillSimulationSession mSimulation;
 
         public override void Run(IRenderView render)

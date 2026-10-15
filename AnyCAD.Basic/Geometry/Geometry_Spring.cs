@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Spring : TestCase
     {
+        public Geometry_Spring()
+        {
+            Title = "螺旋弹簧";
+            Description = "沿螺旋路径扫掠圆截面生成弹簧。";
+            Tags.Add("几何");
+            Tags.Add("弹簧");
+            Level = 1;
+        }
         GPnt getOutterMultiSpingCoord(double t, double dS, double dR, double dr, double da1, double dw0, double dw1, double dPh)
         {
             var x = dR * Math.Cos(dw0 * t) + dr * Math.Cos(dw1 * t + dPh) * Math.Cos(dw0 * t) + dr * Math.Sin(da1) * Math.Sin(dw1 * t + dPh) * Math.Sin(dw0 * t);
@@ -41,7 +49,7 @@ namespace AnyCAD.Demo.Geometry
                 {
                     pts.Add(getIntterMultiSpingCoord(t, dS, dR, dw0));
                 }
-                var path = SketchBuilder.MakeBSpline(pts);
+                var path = CurveBuilder.MakeBSpline(pts);
 
                 // Get the sketch position and direction
                 var curve = new ParametricCurve(path);
@@ -49,7 +57,7 @@ namespace AnyCAD.Demo.Geometry
 
                 var position = rt.GetPoint();
                 var dir = new GDir(rt.GetVectors()[0]);
-                var sketch = SketchBuilder.MakeCircle(position, dr1, dir);
+                var sketch = CurveBuilder.MakeCircle(position, dr1, dir);
 
                 // Create pipe
                 var pipe = FeatureTool.Sweep(sketch, path, EnumGeomFillTrihedron.CorrectedFrenet);
@@ -74,7 +82,7 @@ namespace AnyCAD.Demo.Geometry
                     pts.Add(getOutterMultiSpingCoord(t, dS, dR, dr, da1, dw0, dw1, i * 2 * Math.PI / nOutterCount));
   
                 }
-                var path = SketchBuilder.MakeBSpline(pts);
+                var path = CurveBuilder.MakeBSpline(pts);
 
                 // Get the sketch position and direction
                 var curve = new ParametricCurve(path);
@@ -83,7 +91,7 @@ namespace AnyCAD.Demo.Geometry
                 var position = rt.GetPoint();
                 var dir = new GDir(rt.GetVectors()[0]);
 
-                var sketch = SketchBuilder.MakeCircle(position, dr2, dir);
+                var sketch = CurveBuilder.MakeCircle(position, dr2, dir);
 
                 // Create pipe
                 var pipe = FeatureTool.Sweep(sketch, path, EnumGeomFillTrihedron.CorrectedFrenet);

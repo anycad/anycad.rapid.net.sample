@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_SierpinskiTriangle : TestCase
     {
+        public Graphics_SierpinskiTriangle()
+        {
+            Title = "谢尔宾斯基三角";
+            Description = "递归生成谢尔宾斯基三角形分形线框";
+            Tags.Add("显示");
+            Tags.Add("分形");
+            Level = 1;
+        }
         int mIterations = 6;
         float mSize = 200;
 

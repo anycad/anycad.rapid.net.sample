@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Points : TestCase
     {
+        public Graphics_Points()
+        {
+            Title = "雪花点粒子";
+            Description = "用雪花纹理渲染数千个彩色点粒子";
+            Tags.Add("显示");
+            Tags.Add("粒子");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             

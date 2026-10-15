@@ -5,9 +5,17 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Window : TestCase
     {
+        public Geometry_Window()
+        {
+            Title = "窗套玻璃";
+            Description = "绘制窗框并嵌入玻璃与尺寸标注。";
+            Tags.Add("几何");
+            Tags.Add("装配");
+            Level = 1;
+        }
         TopoShape CreateSketch(double width, double deep)
         {
-            return SketchBuilder.MakeRectangle(GP.XOY(), width, deep, 0, false);
+            return CurveBuilder.MakeRectangle(GP.XOY(), width, deep, 0, false);
         }
 
         TopoShape Project(TopoShape baseShape, GPnt postion, GDir dir, GDir projDir)

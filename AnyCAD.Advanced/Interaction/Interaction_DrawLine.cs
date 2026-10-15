@@ -17,7 +17,7 @@ namespace AnyCAD.Demo.Graphics
             mLineMaterial = BasicMaterial.Create("temp.line");
             mLineMaterial.SetColor(ColorTable.Green);
          
-            var shape = SketchBuilder.MakeLine(new GPnt(), new GPnt(1, 1, 1));
+            var shape = CurveBuilder.MakeLine(new GPnt(), new GPnt(1, 1, 1));
             mNode = BrepSceneNode.Create(shape, null, mLineMaterial);
 
             mNode.SetVisible(false);
@@ -32,7 +32,7 @@ namespace AnyCAD.Demo.Graphics
             if (start.Distance(end) < 0.0001)
                 return;
 
-            var shape = SketchBuilder.MakeLine(start, end);
+            var shape = CurveBuilder.MakeLine(start, end);
             var bs = GRepShape.Create(shape, null, mLineMaterial, 0, false);
             bs.Build();
 
@@ -60,7 +60,7 @@ namespace AnyCAD.Demo.Graphics
             {
                 // 创建好了
                 mNode.SetEdgeMaterial(null);
-
+                mNode.SetColor(ColorTable.LightBlue);
 
                 //重新创建个临时对象
                 mNode = BrepSceneNode.Create(mNode.GetTopoShape(), null, mLineMaterial);
@@ -94,6 +94,14 @@ namespace AnyCAD.Demo.Graphics
 
     class Interaction_DrawLine : TestCase
     {
+        public Interaction_DrawLine()
+        {
+            Title = "绘制直线";
+            Description = "使用自定义编辑器在空间中点击绘制直线";
+            Tags.Add("交互");
+            Tags.Add("绘线");
+            Level = 2;
+        }
         public override void Run(IRenderView render)
         {
             var mEditor = new DrawLineEditor();

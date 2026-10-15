@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_SweepGear : TestCase
     {
+        public Geometry_SweepGear()
+        {
+            Title = "齿轮扫掠";
+            Description = "沿螺旋路径扫掠齿轮截面。";
+            Tags.Add("几何");
+            Tags.Add("扫掠");
+            Level = 1;
+        }
 
         void Run1(IRenderView render)
         {
@@ -51,16 +59,16 @@ namespace AnyCAD.Demo.Geometry
             GPnt p3 = pc.GetEndPoint();
             GPnt p2 = p3.Translated(new GVec(0, 10, 0));
 
-            TopoShape line0 = SketchBuilder.MakeLine(p1, p0);
-            TopoShape line1 = SketchBuilder.MakeLine(p2, p1);
-            TopoShape line2 = SketchBuilder.MakeLine(p3, p2);
+            TopoShape line0 = CurveBuilder.MakeLine(p1, p0);
+            TopoShape line1 = CurveBuilder.MakeLine(p2, p1);
+            TopoShape line2 = CurveBuilder.MakeLine(p3, p2);
 
             TopoShapeList listlines = new TopoShapeList();
             listlines.Add(wire);
             listlines.Add(line0);
             listlines.Add(line1);
             listlines.Add(line2);
-            var FaceTeeth = SketchBuilder.MakeWire(listlines);
+            var FaceTeeth = CurveBuilder.MakeWire(listlines);
 
             render.ShowSceneNode(BrepSceneNode.Create(FaceTeeth, ColorTable.Red, true));
 

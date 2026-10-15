@@ -12,6 +12,7 @@
         StateChanged="Window_StateChanged"
         Background="#17171A">
     <Window.Resources>
+        <local:StringIsNonEmptyConverter x:Key="StringIsNonEmptyConverter"/>
         <!-- 分类 chips：豆包深色：未选 #2E2E33 / 选中 #3370FF -->
         <Style x:Key="ChipRadioItem" TargetType="ListBoxItem">
             <Setter Property="Margin" Value="3,2"/>
@@ -129,6 +130,10 @@
                             <Style x:Key="IconPick" TargetType="Path" BasedOn="{StaticResource VecIcon}">
                                 <Setter Property="Data" Value="M3.6,2.2 L3.6,12.6 L6.6,9.9 L8.8,14.2 L10.9,13.2 L8.7,9.1 L12.6,8.9 Z"/>
                             </Style>
+                            <!-- 透视投影：视锥（矩形左边两角汇聚到右边一点） -->
+                            <Style x:Key="IconPerspective" TargetType="Path" BasedOn="{StaticResource VecIcon}">
+                                <Setter Property="Data" Value="M1.5,2.5 L14.5,2.5 L14.5,13.5 L1.5,13.5 Z M1.5,2.5 L11,8 M1.5,13.5 L11,8"/>
+                            </Style>
                             <Style x:Key="FloatToolButton" TargetType="Button">
                                 <Setter Property="Width" Value="30"/>
                                 <Setter Property="Height" Value="28"/>
@@ -206,8 +211,15 @@
                         <ToggleButton Style="{StaticResource FloatToolToggle}" Tag="ClipPlane" ToolTip="剖切平面" Click="ToolbarCommand_Click">
                             <Path Style="{StaticResource IconClipPlane}"/>
                         </ToggleButton>
-                        <ToggleButton Style="{StaticResource FloatToolToggle}" Tag="Pick" ToolTip="拾取" Click="ToolbarCommand_Click">
+                        <ToggleButton x:Name="PickToggle" Style="{StaticResource FloatToolToggle}" Tag="Pick" ToolTip="拾取" Click="ToolbarCommand_Click">
                             <Path Style="{StaticResource IconPick}"/>
+                        </ToggleButton>
+                        <!-- 分隔 -->
+                        <Border Width="1" Margin="6,4" Background="#45454C"/>
+                        <ToggleButton x:Name="PerspectiveToggle" Style="{StaticResource FloatToolToggle}"
+                                      ToolTip="透视 / 正交投影切换"
+                                      Click="ProjectionToggle_Click">
+                            <Path Style="{StaticResource IconPerspective}"/>
                         </ToggleButton>
                     </StackPanel>
                 </Border>
@@ -235,6 +247,7 @@
                         <Grid>
                             <TextBox x:Name="SearchBox"
                                      Margin="8,5"
+                                     Padding="0,0,26,0"
                                      BorderThickness="0"
                                      Background="Transparent"
                                      Foreground="#E8E8EA"
@@ -243,7 +256,7 @@
                             <TextBlock IsHitTestVisible="False"
                                        Margin="10,7,0,0"
                                        HorizontalAlignment="Left" VerticalAlignment="Top"
-                                       Foreground="#6B6B73" Text="🔍 输入名称或分类过滤...">
+                                       Foreground="#6B6B73" Text="🔍 搜索标题/描述/标签/文件名...">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -255,13 +268,39 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
+                            <!-- 清空搜索：仅当搜索框有内容时显示；点击清空并回焦 -->
+                            <Button x:Name="ClearSearchButton"
+                                    Content="✕"
+                                    FontSize="12"
+                                    Margin="0,0,8,0"
+                                    Padding="4,1"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="ClearSearch_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Foreground" Value="#6B6B73"/>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="#C8C8CE"/>
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </Grid>
                     </Border>
 
-                    <!-- 分类 chips（ListBox 充当单选 chip 组，SelectedItem 直接绑 SelectedCategory） -->
+                    <!-- 标签 chips（按 Tags 过滤） -->
                     <ListBox DockPanel.Dock="Top"
-                             ItemsSource="{Binding Categories}"
-                             SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                             ItemsSource="{Binding AllTags}"
+                             SelectedItem="{Binding SelectedTag, Mode=TwoWay}"
                              Background="Transparent" BorderThickness="0"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              Margin="12,0,12,8">
@@ -275,7 +314,8 @@
                         </ListBox.ItemContainerStyle>
                     </ListBox>
 
-                    <!-- 卡片网格 -->
+                    <!-- 卡片网格（空态：无匹配时居中提示） -->
+                    <Grid>
                     <ListBox ItemsSource="{Binding FilteredSamples}"
                              SelectedItem="{Binding SelectedSample}"
                              SelectionChanged="SampleGrid_SelectionChanged"
@@ -292,6 +332,25 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate DataType="local:SampleInfo">
                                 <Border Width="170">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <!-- 默认无 tooltip；Description 非空时才挂深色气泡 -->
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Description, Converter={StaticResource StringIsNonEmptyConverter}}" Value="True">
+                                                    <Setter Property="ToolTip">
+                                                        <Setter.Value>
+                                                            <ToolTip Background="#2A2A2E" Foreground="#E8E8EA"
+                                                                     BorderBrush="#3A3A40" Padding="8,6">
+                                                                <TextBlock Text="{Binding Description}"
+                                                                           MaxWidth="280" TextWrapping="Wrap"
+                                                                           LineHeight="18"/>
+                                                            </ToolTip>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
                                     <StackPanel>
                                         <!-- 缩略图区 -->
                                         <Grid Height="110" Background="#2E2E33">
@@ -317,10 +376,13 @@
                                                 <TextBlock Text="{Binding BundleBadge}" Foreground="#C8C8CE" FontSize="10"/>
                                             </Border>
                                         </Grid>
-                                        <!-- 标题区 -->
+                                        <!-- 标题区：中文 Title 主显，英文 Name 辅助小字 -->
                                         <StackPanel Margin="8,6,8,8">
-                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
                                                        FontSize="12" Foreground="#E8E8EA"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Name}"
+                                                       Foreground="#7A7A82" FontSize="10" Margin="0,1,0,0"
                                                        TextTrimming="CharacterEllipsis"/>
                                             <TextBlock Text="{Binding GroupDisplayName}"
                                                        Foreground="#9999A0" FontSize="11" Margin="0,2,0,0"/>
@@ -330,12 +392,24 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
+                    <!-- 空态：FilteredSamples 为 0 时居中提示 -->
+                    <TextBlock Text="没有匹配的示例"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="#6B6B73" FontSize="13">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FilteredSamples.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    </Grid>
                 </DockPanel>
             </Border>
-
-            <Popup PlacementTarget="{Binding ElementName=mRenderCtrl}" Placement="Relative" StaysOpen="True" IsOpen="True" AllowsTransparency="True">
-                <Label Content="{Binding SelectionInfo}" Background="#1E1E22" Foreground="#E8E8EA" BorderBrush="#3A3A40" BorderThickness="1" Padding="8"/>
-            </Popup>
         </Grid>
         <StatusBar Grid.Row="1" Background="#17171A" Foreground="#9999A0" BorderBrush="#2E2E33">
             <StatusBarItem Width="200" Content="{Binding MousePosition}"/>

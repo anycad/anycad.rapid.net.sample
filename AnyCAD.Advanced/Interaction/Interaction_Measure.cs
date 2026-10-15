@@ -19,9 +19,17 @@ namespace AnyCAD.Demo.Graphics
 
     class Interaction_Measure : TestCase
     {
-        public override void Run(IRenderView render)
+        public Interaction_Measure()
         {
-            var shape = ShapeIO.Open(OpenModelFile());
+            Title = "距离测量";
+            Description = "加载模型并用测量编辑器拾取两点测距";
+            Tags.Add("交互");
+            Tags.Add("测量");
+            Level = 2;
+        }
+        public override void Run(IRenderView render)
+        {             
+            var shape = ShapeIO.Open(GetResourcePath("HP004-FS.stp"));
             if (shape == null)
                 return;
             render.ShowSceneNode(BrepSceneNode.Create(shape, ColorTable.AliceBlue, true));

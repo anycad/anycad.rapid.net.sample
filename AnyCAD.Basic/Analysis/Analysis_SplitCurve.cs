@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Analysis
 {
     internal class Analysis_SplitCurve : TestCase
     {
+        public Analysis_SplitCurve()
+        {
+            Title = "样条曲线离散";
+            Description = "离散样条曲线";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             {
@@ -15,7 +23,7 @@ namespace AnyCAD.Demo.Analysis
                 points.Add(new GPnt(50, -10, 0));
 
 
-                var edge = SketchBuilder.MakeBSpline(points);
+                var edge = CurveBuilder.MakeBSpline(points);
 
                 var curve = new ParametricCurve(edge);
                 var paramsList = curve.SplitByUniformLength(1, GP.Resolution());
@@ -46,7 +54,7 @@ namespace AnyCAD.Demo.Analysis
             //    points.Add(new GPnt(50, -10, 10));
 
 
-            //    var edge = SketchBuilder.MakeBSpline(points);
+            //    var edge = CurveBuilder.MakeBSpline(points);
             //    var curve = new ParametricCurve(edge);
             //    var paramsList = curve.SplitByTangential(0.09, 0.01);
             //    var node = new ParticleSceneNode((uint)paramsList.Count, ColorTable.RosyBrown, 5);

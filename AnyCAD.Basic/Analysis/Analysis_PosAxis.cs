@@ -6,6 +6,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_PosAxis : TestCase
     {
+        public Analysis_PosAxis()
+        {
+            Title = "截面分析";
+            Description = "计算平面与实体截面；截面曲线信息提取";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             var origonNode = AxisWidget.Create(0.1f, new Vector3(1));
@@ -29,10 +37,10 @@ namespace AnyCAD.Demo.Geometry
             renderer.ShowSceneNode(origonNode2);
 
             var box = ShapeBuilder.MakeBox(GP.XOY(), 5, 10, 10);
-            var plane = SketchBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 2), GP.DZ()), -5, 20, -5, 20);
+            var plane = CurveBuilder.MakePlanarFace(new GPln(new GPnt(0, 0, 2), GP.DZ()), -5, 20, -5, 20);
             var section = BooleanTool.Section(box, plane);
             var edges = section.GetChildren(EnumTopoShapeType.Topo_EDGE);
-            var wire = SketchBuilder.MakeWire(edges);
+            var wire = CurveBuilder.MakeWire(edges);
 
             var material = MeshPhongMaterial.Create("solid");
             material.SetTransparent(true);

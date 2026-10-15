@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Graphics
 {
 	class Graphics_ShaderBlackHole : TestCase
     {
+        public Graphics_ShaderBlackHole()
+        {
+            Title = "黑洞自定义着色";
+            Description = "自定义片元着色器实现黑洞扭曲视觉";
+            Tags.Add("显示");
+            Tags.Add("着色器");
+            Level = 1;
+        }
 		String shaderName = "blackHole_shader";
 		void CreateShader()
 		{

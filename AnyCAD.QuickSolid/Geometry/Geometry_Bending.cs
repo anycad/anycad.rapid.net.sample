@@ -30,6 +30,14 @@ namespace AnyCAD.Demo.Geometry
 
     class Geometry_Bending : TestCase
     {
+        public Geometry_Bending()
+        {
+            Title = "折弯动画";
+            Description = "演示管件折弯形变与分段联动动画";
+            Tags.Add("几何");
+            Tags.Add("折弯");
+            Level = 2;
+        }
         double mHeight = 5; //构件的高度
         GCirc mCircle = new GCirc(GP.XOY(), 10); //折弯内圆
         GCirc mCircle2 = new GCirc(GP.XOY(), 14);// 折弯外圆
@@ -60,8 +68,8 @@ namespace AnyCAD.Demo.Geometry
             var startAngle = mMiddleAngle - mAngleOffset;
             var endAngle = mMiddleAngle + mAngleOffset;
 
-            var arc = SketchBuilder.MakeArcOfCircle(mCircle, startAngle, endAngle);
-            var arc2 = SketchBuilder.MakeArcOfCircle(mCircle2, startAngle, endAngle);
+            var arc = CurveBuilder.MakeArcOfCircle(mCircle, startAngle, endAngle);
+            var arc2 = CurveBuilder.MakeArcOfCircle(mCircle2, startAngle, endAngle);
 
             var face = FeatureTool.Loft(arc, arc2, false);
             var solid = FeatureTool.Extrude(face, mHeight, GP.DZ());

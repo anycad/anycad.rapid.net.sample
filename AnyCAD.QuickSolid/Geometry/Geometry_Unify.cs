@@ -7,6 +7,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Unify : TestCase
     {
+        public Geometry_Unify()
+        {
+            Title = "布尔并集";
+            Description = "对两组胶囊体做并集与交运算";
+            Tags.Add("几何");
+            Tags.Add("布尔运算");
+            Level = 2;
+        }
 
         public override void Run(IRenderView render)
         {

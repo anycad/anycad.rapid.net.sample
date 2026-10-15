@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Slice : TestCase
     {
+        public Geometry_Slice()
+        {
+            Title = "圆锥切片";
+            Description = "沿等高方向多层切片圆锥体。";
+            Tags.Add("几何");
+            Tags.Add("切片");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             var dir = new GDir(0, 0, 1);

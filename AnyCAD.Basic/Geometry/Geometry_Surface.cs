@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Geometry_Surface : TestCase
     {
+        public Geometry_Surface()
+        {
+            Title = "自由曲面";
+            Description = "由随机点云拟合B样条自由曲面。";
+            Tags.Add("几何");
+            Tags.Add("曲面");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             Random rand = new Random();

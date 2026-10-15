@@ -5,6 +5,14 @@ namespace AnyCAD.Demo.Geometry
 {
     class Analysis_Wire : TestCase
     {
+        public Analysis_Wire()
+        {
+            Title = "Wire分析";
+            Description = "Wire离散";
+            Tags.Add("几何");
+            Tags.Add("分析");
+            Level = 1;
+        }
         public override void Run(IRenderView renderer)
         {
             var wire = ShapeIO.Open(GetResourcePath("models/wire.brep"));

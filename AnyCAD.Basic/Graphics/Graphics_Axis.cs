@@ -4,6 +4,14 @@ namespace AnyCAD.Demo.Graphics
 {
     class Graphics_Axis : TestCase
     {
+        public Graphics_Axis()
+        {
+            Title = "坐标轴标注";
+            Description = "射线与球面求交并在交点放置坐标轴小部件";
+            Tags.Add("显示");
+            Tags.Add("射线");
+            Level = 1;
+        }
         public override void Run(IRenderView render)
         {
             Sphere sp = new Sphere(Vector3d.Zero, 10);

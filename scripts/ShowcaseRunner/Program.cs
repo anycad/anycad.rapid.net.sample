@@ -289,11 +289,29 @@ namespace AnyCADShowcaseRunner
             catch (Exception ex) { Log("  bbox/camera error: " + ex.Message); }
         }
 
-        /// <summary>智能视角：3D 体积模型切等轴测视角；扁平（近似 2D）模型保持默认俯视。</summary>
+        /// <summary>按用例强制指定视角：细长管材激光切割整体是扁平包围盒，俯视只剩一条线，强制等轴测展示 3D 管件与切割轨迹。</summary>
+        static readonly Dictionary<string, EnumStandardView> ViewOverrides = new(StringComparer.OrdinalIgnoreCase)
+        {
+            { "simulation.tubelasercut", EnumStandardView.VertexNxPyPz },
+            { "simulation.tubelasercutround", EnumStandardView.VertexNxPyPz },
+        };
+
+        /// <summary>智能视角：3D 体积模型切等轴测视角；扁平（近似 2D）模型保持默认俯视；ViewOverrides 优先。</summary>
         static void ApplySmartView((string group, string name, Type type) c)
         {
             try
             {
+                var viewKey = NormalizeCaseKey(c.group + "." + c.name);
+                if (ViewOverrides.TryGetValue(viewKey, out var viewOverride))
+                {
+                    Log($"  smart view: override {viewKey} -> {viewOverride} [{c.group}/{c.name}]");
+                    _view.SetStandardView(viewOverride, false);
+                    Pump(200);
+                    _view.ZoomAll();
+                    Pump(250);
+                    return;
+                }
+
                 var box = _view.SceneManager.GetSceneBBox();
                 double flatThreshold = -1;
                 if (box != null)

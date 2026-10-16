@@ -263,3 +263,4 @@ __pycache__/
 *.7z
 /AnyCAD.WinForms/Analysis/Analysis_Tube.cs
 /.workbuddy
+release-notes

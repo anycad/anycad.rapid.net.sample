@@ -72,8 +72,10 @@ namespace AnyCAD.Demo.Interaction
 
         //! 相机球坐标参数（three.js OrbitControls 风格，绕人物旋转）：
         //! 方位角从 -Y 轴起算（0 = 相机在人物正后方 -Y 侧），俯仰角 0 = 平视。
-        const double OrbitDistInit = 7.0;
-        const double OrbitPitchInit = 0.45;
+        //! 透视相机 + 近距离，第三人称观感。
+        const double OrbitDistInit = 3.2;
+        const double OrbitPitchInit = 0.35;
+        const double FovyRadians = 50.0 * Math.PI / 180.0;
         double mOrbitYaw = 0.0;
         double mOrbitPitch = OrbitPitchInit;
         double mOrbitDist = OrbitDistInit;
@@ -106,7 +108,7 @@ namespace AnyCAD.Demo.Interaction
 
             public override EnumEditorCode OnMouseDown(ViewContext ctx, InputEvent evt)
             {
-                if (evt.GetButtons() == EnumMouseButton.LeftButton)
+                if (evt.GetButtons() == EnumMouseButton.Left)
                 {
                     mOwner.mDragging = true;
                     mOwner.mLastMouseX = evt.GetX();
@@ -140,8 +142,8 @@ namespace AnyCAD.Demo.Interaction
             {
                 // 滚轮推拉：乘性缩放，靠近/远离人物。
                 mOwner.mOrbitDist *= (delta > 0) ? 0.9 : 1.0 / 0.9;
-                mOwner.mOrbitDist = Math.Max(2.0,
-                    Math.Min(30.0, mOwner.mOrbitDist));
+                mOwner.mOrbitDist = Math.Max(1.2,
+                    Math.Min(20.0, mOwner.mOrbitDist));
                 return EnumEditorCode.Processed;
             }
         }
@@ -201,6 +203,13 @@ namespace AnyCAD.Demo.Interaction
 
             render.ShowSceneNode(mPlayer.GetSceneRoot());
             render.ShowCoordinateGrid(true);
+
+            // 透视相机：正交投影下转身没有近大远小，观感像绕着场景公转。
+            var cam = render.Camera;
+            cam.SetProjectionType(EnumProjectionType.Perspective);
+            cam.SetFovy(FovyRadians);
+            cam.SetNear(0.1);
+            cam.UpdateProjectionMatrix();
 
             // 地面参考：一块淡色地板，让人有"走在地上"的感觉。
             var groundMaterial = MeshPhongMaterial.Create("character.ground");

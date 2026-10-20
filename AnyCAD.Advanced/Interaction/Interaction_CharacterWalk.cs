@@ -54,6 +54,11 @@ namespace AnyCAD.Demo.Interaction
         bool mRunHeld;
 
         SkeletalAnimationPlayer mPlayer;
+
+        //! 位姿容器：外层节点只挂平移，内层人物节点只挂旋转。
+        //! 旋转轴心天然落在人物脚下，不依赖矩阵乘法顺序约定。
+        GroupSceneNode mCharacterRoot;
+
         AnimationClip mClipIdle;
         AnimationClip mClipWalk;
         AnimationClip mClipRun;
@@ -72,9 +77,8 @@ namespace AnyCAD.Demo.Interaction
 
         //! 相机球坐标参数（three.js OrbitControls 风格，绕人物旋转）：
         //! 方位角从 -Y 轴起算（0 = 相机在人物正后方 -Y 侧），俯仰角 0 = 平视。
-        //! 透视相机 + 近距离，第三人称观感。
-        const double OrbitDistInit = 3.2;
-        const double OrbitPitchInit = 0.35;
+        const double OrbitDistInit = 5.5;
+        const double OrbitPitchInit = 0.4;
         const double FovyRadians = 50.0 * Math.PI / 180.0;
         double mOrbitYaw = 0.0;
         double mOrbitPitch = OrbitPitchInit;
@@ -142,8 +146,8 @@ namespace AnyCAD.Demo.Interaction
             {
                 // 滚轮推拉：乘性缩放，靠近/远离人物。
                 mOwner.mOrbitDist *= (delta > 0) ? 0.9 : 1.0 / 0.9;
-                mOwner.mOrbitDist = Math.Max(1.2,
-                    Math.Min(20.0, mOwner.mOrbitDist));
+                mOwner.mOrbitDist = Math.Max(2.0,
+                    Math.Min(30.0, mOwner.mOrbitDist));
                 return EnumEditorCode.Processed;
             }
         }
@@ -201,15 +205,12 @@ namespace AnyCAD.Demo.Interaction
             }
             PlayClip(mClipIdle); // 开场待机
 
-            render.ShowSceneNode(mPlayer.GetSceneRoot());
+            // 外层平移节点包住人物：Animation 里外层 SetTransform(平移)、
+            // 人物节点 SetTransform(旋转)，转身轴心永远在人物脚下。
+            mCharacterRoot = new GroupSceneNode();
+            mCharacterRoot.AddNode(mPlayer.GetSceneRoot());
+            render.ShowSceneNode(mCharacterRoot);
             render.ShowCoordinateGrid(true);
-
-            // 透视相机：正交投影下转身没有近大远小，观感像绕着场景公转。
-            var cam = render.Camera;
-            cam.SetProjectionType(EnumProjectionType.Perspective);
-            cam.SetFovy(FovyRadians);
-            cam.SetNear(0.1);
-            cam.UpdateProjectionMatrix();
 
             // 地面参考：一块淡色地板，让人有"走在地上"的感觉。
             var groundMaterial = MeshPhongMaterial.Create("character.ground");
@@ -222,6 +223,14 @@ namespace AnyCAD.Demo.Interaction
 
             render.EnableAnimation(true);
             render.RequestDraw(EnumUpdateFlags.ZoomToFit);
+
+            // 透视相机（放在 ZoomToFit 之后，避免取景覆盖投影设置）：
+            // 正交投影下没有近大远小，第三人称观感不对。
+            var cam = render.Camera;
+            cam.SetProjectionType(EnumProjectionType.Perspective);
+            cam.SetFovy(FovyRadians);
+            cam.SetNear(0.1);
+            cam.UpdateProjectionMatrix();
         }
 
         //! 切剪辑：换内部时钟的时长并重新开播。同一剪辑重复调用无副作用。
@@ -307,12 +316,10 @@ namespace AnyCAD.Demo.Interaction
                 }
             }
 
-            // 位姿写回人物根节点：先转再平移（平移分量不被旋转污染）。
+            // 位姿写回：外层节点平移、人物节点原地旋转（轴心=脚下）。
             var playerRoot = mPlayer.GetSceneRoot();
-            var rot = Matrix4d.makeRotationAxis(new Vector3d(0, 0, 1), mFacingAngle);
-            var trf = Matrix4d.makeTranslation(mPosition.x, mPosition.y, mPosition.z);
-            trf.multiply(rot);   // trf = T * R
-            playerRoot.SetTransform(trf);
+            playerRoot.SetTransform(Matrix4d.makeRotationAxis(new Vector3d(0, 0, 1), mFacingAngle));
+            mCharacterRoot.SetTransform(Matrix4d.makeTranslation(mPosition.x, mPosition.y, mPosition.z));
 
             UpdateFollowCamera(render);
 
@@ -343,6 +350,7 @@ namespace AnyCAD.Demo.Interaction
             render.SetEditor(null); // 恢复默认编辑器
             render.EnableAnimation(false);
             mPressedKeys.Clear();
+            mCharacterRoot = null;
             mPlayer = null;
             mCurrentClip = null;
             mLastTime = -1f;

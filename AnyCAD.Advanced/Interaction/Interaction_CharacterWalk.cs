@@ -41,10 +41,6 @@ namespace AnyCAD.Demo.Interaction
         //! 转身角速度（弧度/秒）：A 逆时针、D 顺时针。
         const double TurnSpeed = 2.5;
 
-        //! 相机跟随偏移（世界系固定方向）：从 -Y 侧略高处看向人物。
-        const double CameraDist = 6.0;
-        const double CameraHeight = 3.5;
-
         //! 人物朝向：模型面朝 +Y（glTF 惯例），行走方向由这个角度绕 Z 旋转得到。
         double mFacingAngle = 0.0;
 
@@ -74,8 +70,21 @@ namespace AnyCAD.Demo.Interaction
         //! 行进符号：+1 前进、-1 后退（后退时保持面朝方向，只倒着走）。
         double mMoveSign = 1.0;
 
-        //! 编辑器只做一件事：把按键按下/抬起记进 TestCase 的按键表。
-        //! 状态推进仍归 TestCase（要访问 mPlayer/mPosition 这些字段）。
+        //! 相机球坐标参数（three.js OrbitControls 风格，绕人物旋转）：
+        //! 方位角从 -Y 轴起算（0 = 相机在人物正后方 -Y 侧），俯仰角 0 = 平视。
+        const double OrbitDistInit = 7.0;
+        const double OrbitPitchInit = 0.45;
+        double mOrbitYaw = 0.0;
+        double mOrbitPitch = OrbitPitchInit;
+        double mOrbitDist = OrbitDistInit;
+
+        //! 鼠标拖拽状态（由 WalkCharacterEditor 维护）。
+        bool mDragging;
+        int mLastMouseX;
+        int mLastMouseY;
+
+        //! 编辑器只做两件事：记键盘状态、按 OrbitControls 语义处理鼠标
+        //! （左键拖拽绕人物旋转，滚轮推拉远近）。右键/中键交给引擎默认行为。
         class WalkCharacterEditor : Editor
         {
             readonly Interaction_CharacterWalk mOwner;
@@ -94,6 +103,47 @@ namespace AnyCAD.Demo.Interaction
                 mOwner.mPressedKeys.Remove(evt.GetKey());
                 return EnumEditorCode.Processed;
             }
+
+            public override EnumEditorCode OnMouseDown(ViewContext ctx, InputEvent evt)
+            {
+                if (evt.GetButtons() == EnumMouseButton.LeftButton)
+                {
+                    mOwner.mDragging = true;
+                    mOwner.mLastMouseX = evt.GetX();
+                    mOwner.mLastMouseY = evt.GetY();
+                }
+                return EnumEditorCode.Processed;
+            }
+
+            public override EnumEditorCode OnMouseMove(ViewContext ctx, InputEvent evt)
+            {
+                if (!mOwner.mDragging)
+                    return EnumEditorCode.Ignored;
+                int dx = evt.GetX() - mOwner.mLastMouseX;
+                int dy = evt.GetY() - mOwner.mLastMouseY;
+                mOwner.mLastMouseX = evt.GetX();
+                mOwner.mLastMouseY = evt.GetY();
+                mOwner.mOrbitYaw += dx * 0.008;                 // 左右拖：绕人物公转
+                mOwner.mOrbitPitch += dy * 0.005;               // 上下拖：俯仰
+                mOwner.mOrbitPitch = Math.Max(-0.2,
+                    Math.Min(1.35, mOwner.mOrbitPitch));        // 不许钻到地下
+                return EnumEditorCode.Processed;
+            }
+
+            public override EnumEditorCode OnMouseUp(ViewContext ctx, InputEvent evt)
+            {
+                mOwner.mDragging = false;
+                return EnumEditorCode.Processed;
+            }
+
+            public override EnumEditorCode OnMouseWheel(ViewContext ctx, InputEvent evt, int delta)
+            {
+                // 滚轮推拉：乘性缩放，靠近/远离人物。
+                mOwner.mOrbitDist *= (delta > 0) ? 0.9 : 1.0 / 0.9;
+                mOwner.mOrbitDist = Math.Max(2.0,
+                    Math.Min(30.0, mOwner.mOrbitDist));
+                return EnumEditorCode.Processed;
+            }
         }
 
         public override void Run(IRenderView render)
@@ -103,6 +153,10 @@ namespace AnyCAD.Demo.Interaction
             mLastTime = -1f;
             mFacingAngle = 0.0;
             mPosition = new Vector3d(0, 0, 0);
+            mOrbitYaw = 0.0;
+            mOrbitPitch = OrbitPitchInit;
+            mOrbitDist = OrbitDistInit;
+            mDragging = false;
             mLastElapsedMs = 0;
             mMoveSign = 1.0;
             mPressedKeys.Clear();
@@ -251,17 +305,28 @@ namespace AnyCAD.Demo.Interaction
             trf.multiply(rot);   // trf = T * R
             playerRoot.SetTransform(trf);
 
-            // 相机跟随：目标点锁定人物，机位在世界系固定偏移处（不做轨道旋转，
-            // 与 OrbitControls 互不干扰；用户滚轮/拖拽改完视角下一帧会被拉回）。
-            var cam = render.Camera;
-            cam.SetTarget(new Vector3d(mPosition.x, mPosition.y, 1.0));
-            cam.SetPosition(new Vector3d(
-                mPosition.x,
-                mPosition.y - CameraDist,
-                CameraHeight));
+            UpdateFollowCamera(render);
 
             mPlayer.Advance(elapsedMs);
             render.RequestDraw(EnumUpdateFlags.Scene);
+        }
+
+        //! 相机跟随（OrbitControls 风格）：目标点锁定人物胸口，机位按球坐标
+        //! （方位角/俯仰/距离）绕人物布置，鼠标可自由环绕。
+        void UpdateFollowCamera(IRenderView render)
+        {
+            double cosPitch = Math.Cos(mOrbitPitch);
+            double sinPitch = Math.Sin(mOrbitPitch);
+            // 方位角 0 = 相机在 -Y 侧：水平方向 (sinYaw, -cosYaw)。
+            double hx = Math.Sin(mOrbitYaw) * cosPitch;
+            double hy = -Math.Cos(mOrbitYaw) * cosPitch;
+            var target = new Vector3d(mPosition.x, mPosition.y, 1.0);
+            var cam = render.Camera;
+            cam.SetTarget(target);
+            cam.SetPosition(new Vector3d(
+                target.x + hx * mOrbitDist,
+                target.y + hy * mOrbitDist,
+                target.z + sinPitch * mOrbitDist));
         }
 
         public override void Exit(IRenderView render)

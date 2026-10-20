@@ -171,8 +171,8 @@ namespace AnyCAD.Demo.Interaction
         }
 
         //! 汇总按键 → 运动状态（three.js 式第三人称）：
-        //! A/D 转身，W/S 沿人物朝向前进/后退，Shift 跑步。返回 true 表示在移动。
-        //! 行进方向始终是人物面朝的方向，不存在横移/背身走。
+        //! A/D 原地转身，W/S 沿人物朝向前进/后退，Shift 跑步。
+        //! 转向与位移互斥：按着 A/D 时只转身不走，松开再按 W 才沿新朝向直线前进。
         bool ResolveMoveState(out double speed, out AnimationClip clip)
         {
             speed = 0;
@@ -184,10 +184,16 @@ namespace AnyCAD.Demo.Interaction
             bool turnLeft = mPressedKeys.Contains(EnumKeyCode.KEY_a);
             bool turnRight = mPressedKeys.Contains(EnumKeyCode.KEY_d);
 
-            if (turnLeft)
-                mFacingAngle += TurnSpeed * (float)mLastElapsedMs * 0.001;
-            if (turnRight)
-                mFacingAngle -= TurnSpeed * (float)mLastElapsedMs * 0.001;
+            // 原地转身：按 dt 积分角度，本帧不产生任何位移。
+            if (turnLeft || turnRight)
+            {
+                double turn = TurnSpeed * (float)mLastElapsedMs * 0.001;
+                if (turnLeft)
+                    mFacingAngle += turn;
+                if (turnRight)
+                    mFacingAngle -= turn;
+                return false;
+            }
 
             if (!forward && !back)
                 return false;
@@ -197,9 +203,6 @@ namespace AnyCAD.Demo.Interaction
             mMoveSign = back ? -1.0 : 1.0;
             return true;
         }
-
-        //! 相机视线的水平投影（归一化），Animation 每帧刷新。
-        Vector3d mCameraDir = new Vector3d(0, -1, 0);
 
         public override void Animation(IRenderView render, float time)
         {

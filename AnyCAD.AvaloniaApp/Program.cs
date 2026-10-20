@@ -12,6 +12,7 @@ namespace AnyCAD.AvaloniaApp
         public static void Main(string[] args)
         {
             AnyCAD.Foundation.GlobalInstance.Initialize();
+            AnyCAD.Foundation.ExchangeInstance.Initialize();
             BuildAvaloniaApp()
         .StartWithClassicDesktopLifetime(args);
 

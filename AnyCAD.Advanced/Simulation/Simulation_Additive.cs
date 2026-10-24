@@ -1,5 +1,5 @@
 using AnyCAD.Foundation;
-using AnyCAD.Simulate;
+using AnyCAD.Manufacturing;
 using System;
 
 namespace AnyCAD.Demo.Graphics
@@ -75,7 +75,7 @@ namespace AnyCAD.Demo.Graphics
 
             var program = new AdditiveProgram { Heads = heads };
             var fileName = GetResourcePath("gcode/cura_3D_printer.gcode");
-            if (!program.ReadGCodeFile(fileName))
+            if (!program.ReadGCodeFile(new AnyCAD.Foundation.Path(fileName)))
             {
                 DialogUtil.ShowMessageBox("警告", "无法读取GCode文件: " + fileName);
                 return;

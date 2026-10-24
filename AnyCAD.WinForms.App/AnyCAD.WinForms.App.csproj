@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AnyCAD.Rapid.NET" Version="2026.10.20.2314" />
+    <PackageReference Include="AnyCAD.Rapid.NET" Version="2026.10.24.1110" />
   </ItemGroup>
 
   <ItemGroup>

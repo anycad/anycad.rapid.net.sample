@@ -1,0 +1,17 @@
+{
+  "Version": "1.0",
+  "Plugins": [
+    {
+      "Name": "FEM.Mesher.Smesh",
+      "Url": "AnyCAD.FiniteElement.Mesher",
+      "Enabled": true,
+      "Group": "FEM"
+    },
+    {
+      "Name": "FEM.Mesher.Netgen",
+      "Url": "AnyCAD.FiniteElement.Netgen",
+      "Enabled": true,
+      "Group": "FEM"
+    }
+  ]
+}

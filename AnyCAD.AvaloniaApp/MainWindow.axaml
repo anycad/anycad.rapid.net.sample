@@ -54,6 +54,17 @@
 					</TreeView>
 				</ScrollViewer>
 			</TabItem>
+			<TabItem Header="有限元分析">
+				<ScrollViewer Grid.Column="0" >
+					<TreeView ItemsSource="{Binding FemItems}" SelectionChanged ="TreeView_SelectedItemChanged">
+						<TreeView.ItemTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
+						</TreeView.ItemTemplate>
+					</TreeView>
+				</ScrollViewer>
+			</TabItem>
 			<TabItem Header="高级建模">
 				<ScrollViewer Grid.Column="0" >
 					<TreeView ItemsSource="{Binding QuickSolidItems}" SelectionChanged ="TreeView_SelectedItemChanged">

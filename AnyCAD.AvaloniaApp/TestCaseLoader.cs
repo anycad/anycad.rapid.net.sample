@@ -62,5 +62,11 @@ namespace AnyCAD.AvaloniaApp
             TestCaseLoaderPtc.ForEachCase(loader.OnLoaded);
             return loader.rootNodes;
         }
+        static public ObservableCollection<TreeViewItem> LoadFem()
+        {
+            var loader = new TestCaseLoader();
+            TestCaseLoaderFem.ForEachCase(loader.OnLoaded);
+            return loader.rootNodes;
+        }
     }
 }

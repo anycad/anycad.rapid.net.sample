@@ -1,8 +1,8 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 using System;
 
-namespace AnyCAD.Demo.Graphics
+namespace AnyCAD.Demo.PostProcess
 {
     /// <summary>
     /// CAE 线云图 —— 框架结构弯矩图

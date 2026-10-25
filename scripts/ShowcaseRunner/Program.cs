@@ -294,6 +294,8 @@ namespace AnyCADShowcaseRunner
         {
             { "simulation.tubelasercut", EnumStandardView.VertexNxPyPz },
             { "simulation.tubelasercutround", EnumStandardView.VertexNxPyPz },
+            // 体网格示例带有较长的统计文字，包围盒被文字拉宽后会被误判为扁平模型，强制等轴测
+            { "meshing.volumehexa", EnumStandardView.VertexNxPyPz },
         };
 
         /// <summary>智能视角：3D 体积模型切等轴测视角；扁平（近似 2D）模型保持默认俯视；ViewOverrides 优先。</summary>
@@ -408,6 +410,7 @@ namespace AnyCADShowcaseRunner
             TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderSimulate, AnyCAD.Advanced"), "Adv", handler);
             TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderMfg, AnyCAD.MFG"), "Mfg", handler);
             TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderPtc, AnyCAD.PTC"), "Ptc", handler);
+            TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderFem, AnyCAD.FEM"), "Fem", handler);
             TryLoader(typeof(AnyCAD.Demo.TestCaseLoaderQuickSolid), "QuickSolid", handler);
 
             // 去重（同 group 内 name 唯一；跨 group 的 name 因文件名带 group 前缀不会冲突）

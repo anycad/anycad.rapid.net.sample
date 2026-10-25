@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.12" />
+    <PackageReference Include="AnyCAD.Engineering.NET" Version="2026.10.25.1856" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,6 +31,9 @@
     </Reference>
     <Reference Include="AnyCAD.Advanced">
       <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.Advanced.dll</HintPath>
+    </Reference>
+    <Reference Include="AnyCAD.FEM">
+      <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.FEM.dll</HintPath>
     </Reference>
     <Reference Include="AnyCAD.MFG">
       <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.MFG.dll</HintPath>

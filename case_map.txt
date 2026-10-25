@@ -86,8 +86,13 @@ Basic|Geometry|Wire|AnyCAD.Demo.Geometry.Geometry_Wire|AnyCAD.Basic\Geometry\Geo
 Basic|Graphics|Ray|AnyCAD.Demo.Geometry.Graphics_Ray|AnyCAD.Basic\Graphics\Graphics_Ray.cs
 Adv|Interaction|PointOnSurface|AnyCAD.Test.Interaction_PointOnSurface|AnyCAD.Advanced\Interaction\Interaction_PointOnSurface.cs
 Adv|Interop|ImportDXF|AnyCAD.Demo.Geometry.Interop_ImportDXF|AnyCAD.Advanced\Interop\Interop_ImportDXF.cs
-Adv|Graphics|CAE|AnyCAD.Demo.Graphics.Graphics_CAE|AnyCAD.Advanced\Graphics\Graphics_CAE.cs
-Adv|Graphics|CAELine|AnyCAD.Demo.Graphics.Graphics_CAELine|AnyCAD.Advanced\Graphics\Graphics_CAELine.cs
+Fem|Graphics|CAE|AnyCAD.Demo.PostProcess.Graphics_CAE|AnyCAD.FEM\PostProcess\Graphics_CAE.cs
+Fem|Graphics|CAELine|AnyCAD.Demo.PostProcess.Graphics_CAELine|AnyCAD.FEM\PostProcess\Graphics_CAELine.cs
+Fem|Meshing|SurfaceQuad|AnyCAD.Demo.Meshing.Meshing_SurfaceQuad|AnyCAD.FEM\Meshing\Meshing_SurfaceQuad.cs
+Fem|Meshing|VolumeHexa|AnyCAD.Demo.Meshing.Meshing_VolumeHexa|AnyCAD.FEM\Meshing\Meshing_VolumeHexa.cs
+Fem|Meshing|SizeCompare|AnyCAD.Demo.Meshing.Meshing_SizeCompare|AnyCAD.FEM\Meshing\Meshing_SizeCompare.cs
+Fem|Meshing|Cylinder|AnyCAD.Demo.Meshing.Meshing_Cylinder|AnyCAD.FEM\Meshing\Meshing_Cylinder.cs
+Fem|Meshing|PlateWithHole|AnyCAD.Demo.Meshing.Meshing_PlateWithHole|AnyCAD.FEM\Meshing\Meshing_PlateWithHole.cs
 Adv|Graphics|CutStl|AnyCAD.Demo.Graphics.Graphics_CutStl|AnyCAD.Advanced\Graphics\Graphics_CutStl.cs
 Adv|Graphics|ForceDiagram|AnyCAD.Demo.Graphics.Graphics_ForceDiagram|AnyCAD.Advanced\Graphics\Graphics_ForceDiagram.cs
 Adv|Graphics|Gravity|AnyCAD.Demo.Graphics.Graphics_Gravity|AnyCAD.Advanced\Graphics\Graphics_Gravity.cs

@@ -33,6 +33,7 @@ namespace AnyCAD.Demo
             Collect("运动仿真", h => TestCaseLoaderSimulate.ForEachCase(h));
             Collect("加工制造", h => TestCaseLoaderMfg.ForEachCase(h));
             Collect("点云处理", h => TestCaseLoaderPtc.ForEachCase(h));
+            Collect("有限元分析", h => TestCaseLoaderFem.ForEachCase(h));
             Collect("高级建模", h => TestCaseLoaderQuickSolid.ForEachCase(h));
 
             AllTags.Clear();

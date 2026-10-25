@@ -18,6 +18,7 @@ namespace AnyCAD.WPF
             { "Mfg",   "制造" },
             { "Ptc",   "点云" },
             { "QuickSolid", "QS" },
+            { "Fem",   "有限元" },
         };
 
         /// <summary>group 英文 -> 中文（覆盖 TestCaseLoaderBase.GetUIName 未包含的项）</summary>
@@ -37,6 +38,7 @@ namespace AnyCAD.WPF
             CollectInto("Mfg",        TestCaseLoaderMfg.ForEachCase,         list);
             CollectInto("Ptc",        TestCaseLoaderPtc.ForEachCase,         list);
             CollectInto("QuickSolid", TestCaseLoaderQuickSolid.ForEachCase,  list);
+            CollectInto("Fem",        TestCaseLoaderFem.ForEachCase,         list);
 
             // 排序：bundle -> group 中文 -> 名称
             list.Sort((a, b) =>

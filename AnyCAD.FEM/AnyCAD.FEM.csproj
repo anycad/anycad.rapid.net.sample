@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFrameworks>net8.0;</TargetFrameworks>
+    <BaseOutputPath>..\bin\</BaseOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AnyCAD.Foundation.NET" Version="2026.10.25.1856" />
+    <PackageReference Include="AnyCAD.Simulate.NET" Version="2026.10.25.1856" />
+    <PackageReference Include="AnyCAD.Engineering.NET" Version="2026.10.25.1856" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SDK 未随包提供 FEM 网格剖分插件（Smesh）的清单，需放到程序路径下的 runtimes\win-x64\native，
+         FemMeshFactory 才能发现并加载剖分引擎 -->
+    <Content Include="anycad.mesher.fem.plugins.json" Link="runtimes\win-x64\native\anycad.mesher.fem.plugins.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

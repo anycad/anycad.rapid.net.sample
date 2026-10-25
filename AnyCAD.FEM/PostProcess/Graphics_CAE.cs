@@ -1,10 +1,10 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 using Newtonsoft.Json.Linq;
 using System.IO;
 using System.Linq;
 
-namespace AnyCAD.Demo.Graphics
+namespace AnyCAD.Demo.PostProcess
 {
     class Graphics_CAE : TestCase
     {

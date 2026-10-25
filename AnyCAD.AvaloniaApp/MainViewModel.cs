@@ -10,6 +10,7 @@ namespace AnyCAD.AvaloniaApp
         public ObservableCollection<TreeViewItem> SimulateItems { get; set; }
         public ObservableCollection<TreeViewItem> MfgItems { get; set; }
         public ObservableCollection<TreeViewItem> PtcItems { get; set; }
+        public ObservableCollection<TreeViewItem> FemItems { get; set; }
         public ObservableCollection<TreeViewItem> QuickSolidItems { get; set; }
 
         public MainViewModel() 
@@ -18,6 +19,7 @@ namespace AnyCAD.AvaloniaApp
             SimulateItems = TestCaseLoader.LoadSimulate();
             MfgItems = TestCaseLoader.LoadMfg();
             PtcItems = TestCaseLoader.LoadPtc();
+            FemItems = TestCaseLoader.LoadFem();
             QuickSolidItems = TestCaseLoader.LoadQuickSolid();
         }  
     }

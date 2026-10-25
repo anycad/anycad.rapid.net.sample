@@ -1,4 +1,4 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -19,6 +19,8 @@ namespace AnyCAD.Demo
             {"Analysis", "分析"},
             {"Interaction", "交互"},
             {"Simulation", "仿真"},
+            {"PostProcess", "后处理"},
+            {"Meshing", "网格剖分"},
         };
 
         static public string GetUIName(string name)

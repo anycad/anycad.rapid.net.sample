@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -30,6 +30,12 @@
     </Reference>
     <Reference Include="AnyCAD.Advanced">
       <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.Advanced.dll</HintPath>
+    </Reference>
+    <Reference Include="AnyCAD.MFG">
+      <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.MFG.dll</HintPath>
+    </Reference>
+    <Reference Include="AnyCAD.PTC">
+      <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.PTC.dll</HintPath>
     </Reference>
     <Reference Include="AnyCAD.QuickSolid">
       <HintPath>..\..\bin\Release\net8.0-windows\AnyCAD.QuickSolid.dll</HintPath>

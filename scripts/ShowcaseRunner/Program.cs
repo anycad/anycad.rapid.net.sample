@@ -406,6 +406,8 @@ namespace AnyCADShowcaseRunner
 
             TryLoader(typeof(AnyCAD.Demo.TestCaseLoaderBase), "Basic", handler);
             TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderSimulate, AnyCAD.Advanced"), "Adv", handler);
+            TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderMfg, AnyCAD.MFG"), "Mfg", handler);
+            TryLoader(Type.GetType("AnyCAD.Demo.TestCaseLoaderPtc, AnyCAD.PTC"), "Ptc", handler);
             TryLoader(typeof(AnyCAD.Demo.TestCaseLoaderQuickSolid), "QuickSolid", handler);
 
             // 去重（同 group 内 name 唯一；跨 group 的 name 因文件名带 group 前缀不会冲突）

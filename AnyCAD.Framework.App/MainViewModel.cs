@@ -1,4 +1,4 @@
-﻿using AnyCAD.Drawing;
+using AnyCAD.Drawing;
 using AnyCAD.Foundation;
 using AnyCAD.NX.Command;
 using AnyCAD.NX.Settings;
@@ -20,6 +20,12 @@ namespace AnyCAD.WPF
         ObservableCollection<TreeViewItem> _AdvSamples;
 
         [ObservableProperty]
+        ObservableCollection<TreeViewItem> _MfgSamples;
+
+        [ObservableProperty]
+        ObservableCollection<TreeViewItem> _PtcSamples;
+
+        [ObservableProperty]
         ObservableCollection<TreeViewItem> _QuickSolidSamples;
 
         [ObservableProperty]
@@ -31,6 +37,8 @@ namespace AnyCAD.WPF
         { 
             _BasicSamples = TestCaseLoader.LoadBasic();
             _AdvSamples = TestCaseLoader.LoadSimulate();
+            _MfgSamples = TestCaseLoader.LoadMfg();
+            _PtcSamples = TestCaseLoader.LoadPtc();
             _QuickSolidSamples = TestCaseLoader.LoadQuickSolid();
             PropertyChanged += ViewModel_PropertyChanged;
         }

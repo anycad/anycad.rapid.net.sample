@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -31,6 +31,8 @@ namespace AnyCAD.Demo
             Collect("窗体示例", h => TestCase.ForEachCase(h, Assembly.GetExecutingAssembly()));
             Collect("基础功能", h => ForEachCase(h));
             Collect("运动仿真", h => TestCaseLoaderSimulate.ForEachCase(h));
+            Collect("加工制造", h => TestCaseLoaderMfg.ForEachCase(h));
+            Collect("点云处理", h => TestCaseLoaderPtc.ForEachCase(h));
             Collect("高级建模", h => TestCaseLoaderQuickSolid.ForEachCase(h));
 
             AllTags.Clear();

@@ -1,4 +1,4 @@
-﻿using AnyCAD.Demo;
+using AnyCAD.Demo;
 using System;
 using System.Collections.Generic;
 
@@ -15,6 +15,8 @@ namespace AnyCAD.WPF
         {
             { "Basic", "基础" },
             { "Adv",   "高级" },
+            { "Mfg",   "制造" },
+            { "Ptc",   "点云" },
             { "QuickSolid", "QS" },
         };
 
@@ -32,6 +34,8 @@ namespace AnyCAD.WPF
             var list = new List<SampleInfo>();
             CollectInto("Basic",       TestCaseLoaderBase.ForEachCase,        list);
             CollectInto("Adv",        TestCaseLoaderSimulate.ForEachCase,    list);
+            CollectInto("Mfg",        TestCaseLoaderMfg.ForEachCase,         list);
+            CollectInto("Ptc",        TestCaseLoaderPtc.ForEachCase,         list);
             CollectInto("QuickSolid", TestCaseLoaderQuickSolid.ForEachCase,  list);
 
             // 排序：bundle -> group 中文 -> 名称

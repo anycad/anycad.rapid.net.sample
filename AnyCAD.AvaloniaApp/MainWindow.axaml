@@ -32,6 +32,28 @@
 					</TreeView>
 				</ScrollViewer>
 			</TabItem>
+			<TabItem Header="加工制造">
+				<ScrollViewer Grid.Column="0" >
+					<TreeView ItemsSource="{Binding MfgItems}" SelectionChanged ="TreeView_SelectedItemChanged">
+						<TreeView.ItemTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
+						</TreeView.ItemTemplate>
+					</TreeView>
+				</ScrollViewer>
+			</TabItem>
+			<TabItem Header="点云处理">
+				<ScrollViewer Grid.Column="0" >
+					<TreeView ItemsSource="{Binding PtcItems}" SelectionChanged ="TreeView_SelectedItemChanged">
+						<TreeView.ItemTemplate>
+<TreeDataTemplate ItemsSource="{Binding Items}" x:DataType="TreeViewItem">
+						<TextBlock Text="{Binding Header}"/>
+					</TreeDataTemplate>
+						</TreeView.ItemTemplate>
+					</TreeView>
+				</ScrollViewer>
+			</TabItem>
 			<TabItem Header="高级建模">
 				<ScrollViewer Grid.Column="0" >
 					<TreeView ItemsSource="{Binding QuickSolidItems}" SelectionChanged ="TreeView_SelectedItemChanged">

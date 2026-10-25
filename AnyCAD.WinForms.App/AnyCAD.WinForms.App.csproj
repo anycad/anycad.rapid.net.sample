@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -21,6 +21,8 @@
     <ProjectReference Include="..\AnyCAD.Advanced\AnyCAD.Advanced.csproj" />
     <ProjectReference Include="..\AnyCAD.AvaloniaApp\AnyCAD.AvaloniaApp.csproj" />
     <ProjectReference Include="..\AnyCAD.Basic\AnyCAD.Basic.csproj" />
+    <ProjectReference Include="..\AnyCAD.MFG\AnyCAD.MFG.csproj" />
+    <ProjectReference Include="..\AnyCAD.PTC\AnyCAD.PTC.csproj" />
     <ProjectReference Include="..\AnyCAD.QuickSolid\AnyCAD.QuickSolid.csproj" />
     <ProjectReference Include="..\ThirdParty\FileDlgExtenders\FileDlgExtenders.csproj" />
   </ItemGroup>

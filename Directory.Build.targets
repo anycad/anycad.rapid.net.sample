@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <_AnyCADLocalConsumer Condition="'$(AnyCADLocalSdkDir)' != '' And ('$(MSBuildProjectName)' == 'AnyCAD.Basic' Or '$(MSBuildProjectName)' == 'AnyCAD.Advanced' Or '$(MSBuildProjectName)' == 'AnyCAD.QuickSolid' Or '$(MSBuildProjectName)' == 'AnyCAD.WinForms.App' Or '$(MSBuildProjectName)' == 'AnyCAD.MFG' Or '$(MSBuildProjectName)' == 'AnyCAD.PTC' Or '$(MSBuildProjectName)' == 'AnyCAD.FEM')">true</_AnyCADLocalConsumer>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_AnyCADLocalConsumer)' == 'true'">
+    <PackageReference Remove="AnyCAD.Foundation.NET;AnyCAD.Simulate.NET;AnyCAD.PointCloud.NET;AnyCAD.QuickSolid.NET;AnyCAD.Rapid.NET;AnyCAD.Manufacturing.NET;AnyCAD.Engineering.NET" />
+    <_AnyCADLocalModule Include="Foundation;Exchange;Platform;Simulate" />
+    <_AnyCADLocalModule Include="Manufacturing" Condition="'$(MSBuildProjectName)' == 'AnyCAD.MFG'" />
+    <_AnyCADLocalModule Include="PointCloud" Condition="'$(MSBuildProjectName)' == 'AnyCAD.PTC'" />
+    <_AnyCADLocalModule Include="Engineering" Condition="'$(MSBuildProjectName)' == 'AnyCAD.FEM'" />
+    <_AnyCADLocalModule Include="QuickSolid" Condition="'$(MSBuildProjectName)' == 'AnyCAD.QuickSolid'" />
+    <_AnyCADLocalModule Include="WinForms" Condition="'$(MSBuildProjectName)' == 'AnyCAD.WinForms.App'" />
+    <Reference Include="@(_AnyCADLocalModule->'AnyCAD.%(Identity).NET')">
+      <HintPath>$(AnyCADLocalSdkDir)/%(Identity).dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="ValidateAnyCADLocalSdk" BeforeTargets="ResolveReferences" Condition="'$(_AnyCADLocalConsumer)' == 'true'">
+    <Error Condition="!Exists('$(AnyCADLocalSdkDir)/AnyCAD.%(_AnyCADLocalModule.Identity).NET.dll')" Text="本地 SDK 缺少 AnyCAD.%(_AnyCADLocalModule.Identity).NET.dll：$(AnyCADLocalSdkDir)" />
+  </Target>
+  <Target Name="CopyAnyCADNativeSdk" AfterTargets="Build" Condition="'$(MSBuildProjectName)' == 'AnyCAD.WinForms.App' And '$(AnyCADNativeSdkDir)' != '' And '$(TargetFramework)' != ''">
+    <Error Condition="'$(AnyCADLocalSdkDir)' == ''" Text="指定 AnyCADNativeSdkDir 时必须同时指定同批次的 AnyCADLocalSdkDir。" />
+    <Error Condition="!Exists('$(AnyCADNativeSdkDir)/AnyCAD_Simulate_NETHost.dll')" Text="原生 SDK 目录缺少 AnyCAD_Simulate_NETHost.dll：$(AnyCADNativeSdkDir)" />
+    <ItemGroup>
+      <_AnyCADRuntime Include="$(AnyCADNativeSdkDir)/*.dll;$(AnyCADNativeSdkDir)/*.json" />
+      <_AnyCADAsset Include="$(AnyCADNativeSdkDir)/assets/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AnyCADRuntime)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_AnyCADAsset)" DestinationFiles="@(_AnyCADAsset->'$(TargetDir)assets/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

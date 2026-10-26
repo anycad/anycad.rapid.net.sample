@@ -1,4 +1,4 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
@@ -17,7 +17,7 @@ namespace AnyCAD.Demo.Graphics
         MaterialInstance mMaterial;
         MaterialInstance mMaterialWarning;
         MaterialInstance mMaterialWarning2;
-        CollisionSceneWorld _CollisionWorld;
+        CollisionNodeWorld _CollisionWorld;
         public override void Run(IRenderView render)
         {
             mMaterial = MeshPhongMaterial.Create("face");
@@ -44,10 +44,10 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
 
-            _CollisionWorld = CollisionSceneWorld.Create("Default");
-            _CollisionWorld.AddObject(mObject1);
-            _CollisionWorld.AddObject(mObject2);
-            _CollisionWorld.Build();
+            _CollisionWorld = new CollisionNodeWorld();
+            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject1, CollisionSampleSettings.Options()));
+            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject2, CollisionSampleSettings.Options()));
+            CollisionSampleSettings.Build(_CollisionWorld);
 
             render.EnableAnimation(true);
         }
@@ -55,14 +55,16 @@ namespace AnyCAD.Demo.Graphics
         public override void Exit(IRenderView render)
         {
             render.EnableAnimation(false);
+            _CollisionWorld?.Dispose();
         }
 
         float mDistance = 100;
         float mStep = -1;
         public override void Animation(IRenderView render, float time)
         {
-            _CollisionWorld.Begin();
-            if (_CollisionWorld.Collide(mObject2, mObject1))
+            using var collision = _CollisionWorld.CheckPair(mObject2, mObject1);
+            CollisionSampleSettings.Require(collision);
+            if (collision.InCollision)
             {
                 mObject1.SetFaceMaterial(mMaterialWarning);
                 mObject2.SetFaceMaterial(mMaterialWarning2);
@@ -72,7 +74,6 @@ namespace AnyCAD.Demo.Graphics
                 mObject1.SetFaceMaterial(mMaterial);
                 mObject2.SetFaceMaterial(null);
             }
-            _CollisionWorld.End();
 
             if (mDistance < -100)
                 mStep = 1;

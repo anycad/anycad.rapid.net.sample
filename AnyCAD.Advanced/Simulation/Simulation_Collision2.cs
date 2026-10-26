@@ -1,4 +1,4 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
@@ -7,7 +7,7 @@ namespace AnyCAD.Demo.Graphics
         public Simulation_Collision2()
         {
             Title = "装配干涉检查";
-            Description = "导入装配体与圆柱运动并高亮干涉部件";
+            Description = "多个独立碰撞体与圆柱运动，通过对象对映射高亮干涉部件";
             Tags.Add("仿真");
             Tags.Add("干涉检查");
             Level = 2;
@@ -16,7 +16,7 @@ namespace AnyCAD.Demo.Graphics
         BrepSceneNode mObject2;
         MaterialInstance mMaterial;
         MaterialInstance mMaterialWarning;
-        CollisionSceneWorld _CollisionWorld;
+        CollisionNodeWorld _CollisionWorld;
         public override void Run(IRenderView render)
         {
             mMaterial = MeshPhongMaterial.Create("face");
@@ -27,22 +27,18 @@ namespace AnyCAD.Demo.Graphics
             mMaterialWarning.SetColor(ColorTable.浅粉红);
             mMaterialWarning.SetFaceSide(EnumFaceSide.DoubleSide);
 
-            _CollisionWorld = CollisionSceneWorld.Create("Default");
+            _CollisionWorld = new CollisionNodeWorld();
 
 
-            var fileName = GetResourcePath("JMS.step");
-            var shape1 = ShapeIO.Open(fileName);
-
-            var rot = Matrix4d.makeRotationAxis(Vector3d.UNIT_X, System.Math.PI / 2);
-
-            var solids = shape1.GetChildren(EnumTopoShapeType.Topo_SOLID);
+            // 独立创建多个碰撞体，无需外部模型文件。
             mObject1 = new GroupSceneNode();
-            foreach (var solid in solids)
+            for (int i = 0; i < 4; ++i)
             {
-                var node = BrepSceneNode.Create(solid, mMaterial, null, 0.1, true);
-                node.SetTransform(rot);
+                var solid = ShapeBuilder.MakeBox(GP.XOY(), 60, 60, 80);
+                var node = BrepSceneNode.Create(solid, mMaterial, null);
+                node.SetTransform(Matrix4d.makeTranslation(-500 + i * 100, -600 + i * 100, 50));
                 mObject1.AddNode(node);
-                _CollisionWorld.AddObject(node);
+                CollisionSampleSettings.Require(_CollisionWorld.AddNode(node, CollisionSampleSettings.Options()));
             }
 
             var shape2 = ShapeBuilder.MakeCylinder(GP.XOY(), 20, 200, 0);
@@ -52,8 +48,8 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
 
-            _CollisionWorld.AddObject(mObject2);
-            _CollisionWorld.Build();
+            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject2, CollisionSampleSettings.Options()));
+            CollisionSampleSettings.Build(_CollisionWorld);
 
             render.EnableAnimation(true);
         }
@@ -61,26 +57,30 @@ namespace AnyCAD.Demo.Graphics
         public override void Exit(IRenderView render)
         {
             render.EnableAnimation(false);
+            _CollisionWorld?.Dispose();
         }
 
         float mDistance = -200;
         float mStep = -5;
         public override void Animation(IRenderView render, float time)
         {
-            _CollisionWorld.Begin();
             for (var itr = mObject1.CreateIterator(); itr.More(); itr.Next())
             {
-                var current = BrepSceneNode.Cast(itr.Current());
-                if (_CollisionWorld.Collide(current, mObject2))
+                BrepSceneNode.Cast(itr.Current()).SetFaceMaterial(mMaterial);
+            }
+            mObject2.SetFaceMaterial(mMaterial);
+
+            using var collision = _CollisionWorld.CheckAll();
+            CollisionSampleSettings.Require(collision);
+            using var pairs = collision.Pairs;
+            foreach (var pair in pairs)
+            {
+                using (pair)
                 {
-                    current.SetFaceMaterial(mMaterialWarning);
-                }
-                else
-                {
-                    current.SetFaceMaterial(mMaterial);
+                    BrepSceneNode.Cast(_CollisionWorld.FindNode(pair.FirstId)).SetFaceMaterial(mMaterialWarning);
+                    BrepSceneNode.Cast(_CollisionWorld.FindNode(pair.SecondId)).SetFaceMaterial(mMaterialWarning);
                 }
             }
-            _CollisionWorld.End();
 
             if (mDistance < -200)
             {

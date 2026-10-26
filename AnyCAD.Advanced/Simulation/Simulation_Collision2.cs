@@ -1,4 +1,4 @@
-using AnyCAD.Foundation;
+﻿using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
@@ -7,7 +7,7 @@ namespace AnyCAD.Demo.Graphics
         public Simulation_Collision2()
         {
             Title = "装配干涉检查";
-            Description = "多个独立碰撞体与圆柱运动，通过对象对映射高亮干涉部件";
+            Description = "导入装配体与圆柱运动并高亮干涉部件";
             Tags.Add("仿真");
             Tags.Add("干涉检查");
             Level = 2;
@@ -28,17 +28,23 @@ namespace AnyCAD.Demo.Graphics
             mMaterialWarning.SetFaceSide(EnumFaceSide.DoubleSide);
 
             _CollisionWorld = new CollisionNodeWorld();
+            using var options = CollisionSampleSettings.Options();
 
 
-            // 独立创建多个碰撞体，无需外部模型文件。
+            var fileName = GetResourcePath("JMS.step");
+            var shape1 = ShapeIO.Open(fileName);
+
+            var rot = Matrix4d.makeRotationAxis(Vector3d.UNIT_X, System.Math.PI / 2);
+
+            var solids = shape1.GetChildren(EnumTopoShapeType.Topo_SOLID);
             mObject1 = new GroupSceneNode();
-            for (int i = 0; i < 4; ++i)
+            foreach (var solid in solids)
             {
-                var solid = ShapeBuilder.MakeBox(GP.XOY(), 60, 60, 80);
-                var node = BrepSceneNode.Create(solid, mMaterial, null);
-                node.SetTransform(Matrix4d.makeTranslation(-500 + i * 100, -600 + i * 100, 50));
+                var node = BrepSceneNode.Create(solid, mMaterial, null, 0.1, true);
+                node.SetTransform(rot);
                 mObject1.AddNode(node);
-                CollisionSampleSettings.Require(_CollisionWorld.AddNode(node, CollisionSampleSettings.Options()));
+                using var added = _CollisionWorld.AddNode(node, options);
+                CollisionSampleSettings.Require(added);
             }
 
             var shape2 = ShapeBuilder.MakeCylinder(GP.XOY(), 20, 200, 0);
@@ -48,7 +54,8 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
 
-            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject2, CollisionSampleSettings.Options()));
+            using var addedObject = _CollisionWorld.AddNode(mObject2, options);
+            CollisionSampleSettings.Require(addedObject);
             CollisionSampleSettings.Build(_CollisionWorld);
 
             render.EnableAnimation(true);
@@ -66,19 +73,16 @@ namespace AnyCAD.Demo.Graphics
         {
             for (var itr = mObject1.CreateIterator(); itr.More(); itr.Next())
             {
-                BrepSceneNode.Cast(itr.Current()).SetFaceMaterial(mMaterial);
-            }
-            mObject2.SetFaceMaterial(mMaterial);
-
-            using var collision = _CollisionWorld.CheckAll();
-            CollisionSampleSettings.Require(collision);
-            using var pairs = collision.Pairs;
-            foreach (var pair in pairs)
-            {
-                using (pair)
+                var current = BrepSceneNode.Cast(itr.Current());
+                using var collision = _CollisionWorld.CheckPair(current, mObject2);
+                CollisionSampleSettings.Require(collision);
+                if (collision.InCollision)
                 {
-                    BrepSceneNode.Cast(_CollisionWorld.FindNode(pair.FirstId)).SetFaceMaterial(mMaterialWarning);
-                    BrepSceneNode.Cast(_CollisionWorld.FindNode(pair.SecondId)).SetFaceMaterial(mMaterialWarning);
+                    current.SetFaceMaterial(mMaterialWarning);
+                }
+                else
+                {
+                    current.SetFaceMaterial(mMaterial);
                 }
             }
 

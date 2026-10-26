@@ -24,7 +24,6 @@ namespace AnyCAD.Demo.Graphics
 
         private readonly string backend;
         private readonly CollisionDemoMode mode;
-        private readonly Action<string, string> showError;
         private readonly List<Panel> panels = new List<Panel>();
         private readonly List<IDisposable> resources = new List<IDisposable>();
         private MaterialInstance normal, moving, warning;
@@ -32,19 +31,15 @@ namespace AnyCAD.Demo.Graphics
         private int displayedPairCount = -1;
         private float? animationStartSeconds;
 
-        internal bool IsPrepared { get; private set; }
-        internal string LastError { get; private set; }
-        internal bool[] Collisions { get; private set; } = Array.Empty<bool>();
-        internal int PairCount { get; private set; }
-        internal string PairCountText => "Collision pairs: " + PairCount;
-        internal int HighlightedCount { get; private set; }
-        internal int HullCount { get; private set; }
+        private bool isPrepared;
+        private int pairCount;
+        private string PairCountText => "Collision pairs: " + pairCount;
+        private int hullCount;
 
-        internal CollisionBackendDemo(string backend, CollisionDemoMode mode, Action<string, string> showError = null)
+        internal CollisionBackendDemo(string backend, CollisionDemoMode mode)
         {
             this.backend = backend;
             this.mode = mode;
-            this.showError = showError ?? ((title, message) => DialogUtil.ShowMessageBox(title, message));
         }
 
         internal static void EnsureBackend(string backend, uint required = (uint)EnumCollisionCapability.ConvexHull)
@@ -99,11 +94,10 @@ namespace AnyCAD.Demo.Graphics
             return node;
         }
 
-        /// <summary>捕获并构建代理；无渲染视图也可执行，供实际后端验收复用。</summary>
-        internal void Prepare()
+        /// <summary>初始化场景并构建碰撞代理。</summary>
+        private void Prepare()
         {
             Dispose();
-            LastError = null;
             try
             {
                 EnsureBackend(backend);
@@ -131,11 +125,10 @@ namespace AnyCAD.Demo.Graphics
                     using var bodies = descriptor.Bodies;
                     using var body = bodies[0];
                     using var shapes = body.Shapes;
-                    HullCount = shapes.Count;
-                    panels[1].Caption += $" ({HullCount} hulls)";
+                    hullCount = shapes.Count;
+                    panels[1].Caption += $" ({hullCount} hulls)";
                 }
-                Collisions = new bool[panels.Count];
-                IsPrepared = true;
+                isPrepared = true;
                 Evaluate(0);
             }
             catch
@@ -185,11 +178,11 @@ namespace AnyCAD.Demo.Graphics
             }
         }
 
-        internal void Evaluate(float elapsedMilliseconds)
+        private void Evaluate(float elapsedMilliseconds)
         {
-            if (!IsPrepared) throw new InvalidOperationException("碰撞示例尚未构建。");
+            if (!isPrepared) throw new InvalidOperationException("碰撞示例尚未构建。");
             double phase = elapsedMilliseconds * Math.PI / 3000;
-            PairCount = HighlightedCount = 0;
+            pairCount = 0;
             for (int i = 0; i < panels.Count; ++i)
             {
                 var panel = panels[i];
@@ -202,10 +195,8 @@ namespace AnyCAD.Demo.Graphics
                 using var result = mode == CollisionDemoMode.All ? panel.World.CheckAll() :
                     panel.World.CheckPair(panel.Nodes[0], panel.Probe);
                 CollisionSampleSettings.Require(result);
-                Collisions[i] = result.InCollision;
-                var highlighted = new HashSet<uint>();
                 using var pairs = result.Pairs;
-                PairCount += pairs.Count;
+                pairCount += pairs.Count;
                 foreach (var pair in pairs)
                 {
                     using (pair)
@@ -218,22 +209,20 @@ namespace AnyCAD.Demo.Graphics
                             {
                                 if (brep == null) throw new InvalidOperationException("碰撞对象对无法映射到节点。");
                                 brep.SetFaceMaterial(warning);
-                                highlighted.Add(brep.GetUuid());
                             }
                         }
                     }
                 }
-                HighlightedCount += highlighted.Count;
             }
             UpdateStatus();
         }
 
         private void UpdateStatus()
         {
-            if (pairStatus == null || displayedPairCount == PairCount) return;
+            if (pairStatus == null || displayedPairCount == pairCount) return;
             pairStatus.SetText(PairCountText);
             pairStatus.Update();
-            displayedPairCount = PairCount;
+            displayedPairCount = pairCount;
         }
 
         private TextSceneNode ShowOverlay(IRenderView render, string text, float y)
@@ -267,7 +256,7 @@ namespace AnyCAD.Demo.Graphics
                     render.ShowSceneNode(guide);
                 }
                 string caption = mode == CollisionDemoMode.Decomposition
-                    ? backend + $" | Left: single hull | Right: VHACD ({HullCount} hulls)"
+                    ? backend + $" | Left: single hull | Right: VHACD ({hullCount} hulls)"
                     : panels[0].Caption;
                 ShowOverlay(render, caption, 28);
                 string colors = mode == CollisionDemoMode.All
@@ -284,7 +273,7 @@ namespace AnyCAD.Demo.Graphics
 
         internal void Animation(IRenderView render, float timeSeconds)
         {
-            if (!IsPrepared) return;
+            if (!isPrepared) return;
             try
             {
                 // Viewer.GetTimeTicks 和宿主回调传入秒；Evaluate 的内部协议为毫秒。
@@ -299,8 +288,7 @@ namespace AnyCAD.Demo.Graphics
         {
             Exit(render);
             render.ClearAll();
-            LastError = error.Message;
-            showError("碰撞示例：" + backend, LastError);
+            DialogUtil.ShowMessageBox("碰撞示例：" + backend, error.Message);
         }
 
         internal void Exit(IRenderView render)
@@ -311,7 +299,7 @@ namespace AnyCAD.Demo.Graphics
 
         public void Dispose()
         {
-            IsPrepared = false;
+            isPrepared = false;
             animationStartSeconds = null;
             pairStatus = null;
             displayedPairCount = -1;
@@ -319,8 +307,7 @@ namespace AnyCAD.Demo.Graphics
             panels.Clear();
             for (int i = resources.Count - 1; i >= 0; --i) resources[i].Dispose();
             resources.Clear();
-            HullCount = PairCount = HighlightedCount = 0;
-            Collisions = Array.Empty<bool>();
+            hullCount = pairCount = 0;
         }
     }
 }

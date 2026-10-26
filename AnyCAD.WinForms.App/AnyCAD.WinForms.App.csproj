@@ -5,7 +5,7 @@
 	<TargetFrameworks>net8.0-windows;</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-	<BaseOutputPath Condition="'$(AnyCADLocalSdkDir)' == ''">..\bin\</BaseOutputPath>
+	<BaseOutputPath>..\bin\</BaseOutputPath>
 	<ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AnyCAD.Advanced\AnyCAD.Advanced.csproj" />
+    <ProjectReference Include="..\AnyCAD.AvaloniaApp\AnyCAD.AvaloniaApp.csproj" />
     <ProjectReference Include="..\AnyCAD.Basic\AnyCAD.Basic.csproj" />
     <ProjectReference Include="..\AnyCAD.FEM\AnyCAD.FEM.csproj" />
     <ProjectReference Include="..\AnyCAD.MFG\AnyCAD.MFG.csproj" />
@@ -36,10 +37,4 @@
     </Compile>
   </ItemGroup>
 
-  <PropertyGroup Condition="'$(AnyCADCollisionSmoke)' == 'true'">
-    <DefineConstants>$(DefineConstants);COLLISION_SMOKE</DefineConstants>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(AnyCADCollisionSmoke)' == 'true'">
-    <Compile Include="../tests/CollisionSamples/WinFormsSmoke.cs" Link="Testing/CollisionWinFormsSmoke.cs" />
-  </ItemGroup>
 </Project>

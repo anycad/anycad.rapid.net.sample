@@ -8,10 +8,9 @@ namespace AnyCAD.Demo.Graphics
     /// <summary>三个入口共用的百万点场景；只在准备时生成点数据和构建索引。</summary>
     internal sealed class PointCloudCollisionDemo : IDisposable
     {
-        internal const int PointCount = 1000000;
-        internal const double PointRadius = 0.8;
+        private const int PointCount = 1000000;
+        private const double PointRadius = 0.8;
         private readonly string backend;
-        private readonly Action<string, string> showError;
         private readonly List<IDisposable> resources = new List<IDisposable>();
         private CollisionNodeWorld world;
         private PrimitiveSceneNode cloud;
@@ -21,17 +20,14 @@ namespace AnyCAD.Demo.Graphics
         private int displayedPairCount = -1;
         private float? animationStartSeconds;
 
-        internal bool IsPrepared { get; private set; }
-        internal string LastError { get; private set; }
-        internal bool InCollision { get; private set; }
-        internal int PairCount { get; private set; }
-        internal double ProbeX { get; private set; }
-        internal string PairCountText => $"Status: {(InCollision ? "COLLISION" : "separate")}   Collision pairs: {PairCount}";
+        private bool isPrepared;
+        private bool inCollision;
+        private int pairCount;
+        private string PairCountText => $"Status: {(inCollision ? "COLLISION" : "separate")}   Collision pairs: {pairCount}";
 
-        internal PointCloudCollisionDemo(string backend, Action<string, string> showError = null)
+        internal PointCloudCollisionDemo(string backend)
         {
             this.backend = backend;
-            this.showError = showError ?? ((title, message) => DialogUtil.ShowMessageBox(title, message));
         }
 
         private T Keep<T>(T value) where T : class, IDisposable
@@ -40,10 +36,9 @@ namespace AnyCAD.Demo.Graphics
             resources.Add(value); return value;
         }
 
-        internal void Prepare()
+        private void Prepare()
         {
             Dispose();
-            LastError = null;
             try
             {
                 CollisionBackendDemo.EnsureBackend(backend, (uint)EnumCollisionCapability.PointCloud |
@@ -94,29 +89,29 @@ namespace AnyCAD.Demo.Graphics
                 CollisionSampleSettings.Require(addedBox);
                 using var built = world.Build(backend);
                 CollisionSampleSettings.Require(built);
-                IsPrepared = true;
+                isPrepared = true;
                 Evaluate(0);
             }
             catch { Dispose(); throw; }
         }
 
-        internal void Evaluate(double elapsedSeconds)
+        private void Evaluate(double elapsedSeconds)
         {
-            if (!IsPrepared) throw new InvalidOperationException("点云碰撞示例尚未构建。");
-            ProbeX = 90 * Math.Cos(2 * Math.PI * elapsedSeconds / 6);
-            probe.SetTransform(Matrix4d.makeTranslation(ProbeX, 0, 0));
+            if (!isPrepared) throw new InvalidOperationException("点云碰撞示例尚未构建。");
+            double probeX = 90 * Math.Cos(2 * Math.PI * elapsedSeconds / 6);
+            probe.SetTransform(Matrix4d.makeTranslation(probeX, 0, 0));
             probe.RequestUpdate();
             using var result = world.CheckPair(cloud, probe);
             CollisionSampleSettings.Require(result);
-            InCollision = result.InCollision;
+            inCollision = result.InCollision;
             using var pairs = result.Pairs;
-            PairCount = pairs.Count;
-            probe.SetFaceMaterial(InCollision ? warning : moving);
-            if (pairStatus != null && displayedPairCount != PairCount)
+            pairCount = pairs.Count;
+            probe.SetFaceMaterial(inCollision ? warning : moving);
+            if (pairStatus != null && displayedPairCount != pairCount)
             {
                 pairStatus.SetText(PairCountText);
                 pairStatus.Update();
-                displayedPairCount = PairCount;
+                displayedPairCount = pairCount;
             }
         }
 
@@ -147,7 +142,7 @@ namespace AnyCAD.Demo.Graphics
                 Overlay(render, "1,000,000 points | Sampling radius: 0.8 model units | Period: 6 s", 52);
                 Overlay(render, "Blue: cloud   Yellow: separate probe   Red: colliding probe", 76);
                 pairStatus = Overlay(render, PairCountText, 100);
-                displayedPairCount = PairCount;
+                displayedPairCount = pairCount;
                 render.ShowCoordinateGrid(false);
                 render.EnableAnimation(true);
             }
@@ -156,7 +151,7 @@ namespace AnyCAD.Demo.Graphics
 
         internal void Animation(IRenderView render, float timeSeconds)
         {
-            if (!IsPrepared) return;
+            if (!isPrepared) return;
             try
             {
                 // 真实宿主传入秒；首帧确立起点，按时间计算绝对位姿。
@@ -171,15 +166,14 @@ namespace AnyCAD.Demo.Graphics
         {
             Exit(render);
             render.ClearAll();
-            LastError = error.Message;
-            showError("点云碰撞示例：" + backend, LastError);
+            DialogUtil.ShowMessageBox("点云碰撞示例：" + backend, error.Message);
         }
 
         internal void Exit(IRenderView render) { render.EnableAnimation(false); Dispose(); }
 
         public void Dispose()
         {
-            IsPrepared = false;
+            isPrepared = false;
             animationStartSeconds = null;
             pairStatus = null;
             displayedPairCount = -1;
@@ -187,7 +181,7 @@ namespace AnyCAD.Demo.Graphics
             for (int i = resources.Count - 1; i >= 0; --i) resources[i].Dispose();
             resources.Clear();
             cloud = null; probe = null; moving = warning = null;
-            InCollision = false; PairCount = 0; ProbeX = 0;
+            inCollision = false; pairCount = 0;
         }
     }
 }

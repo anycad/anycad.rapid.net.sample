@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
 	<TargetFrameworks>net8.0;</TargetFrameworks>
-    <BaseOutputPath Condition="'$(AnyCADLocalSdkDir)' == ''">..\bin\</BaseOutputPath>
+    <BaseOutputPath>..\bin\</BaseOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

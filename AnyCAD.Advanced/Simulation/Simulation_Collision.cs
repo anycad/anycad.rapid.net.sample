@@ -1,4 +1,4 @@
-using AnyCAD.Foundation;
+﻿using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
@@ -45,8 +45,11 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject2);
 
             _CollisionWorld = new CollisionNodeWorld();
-            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject1, CollisionSampleSettings.Options()));
-            CollisionSampleSettings.Require(_CollisionWorld.AddNode(mObject2, CollisionSampleSettings.Options()));
+            using var options = CollisionSampleSettings.Options();
+            using var added1 = _CollisionWorld.AddNode(mObject1, options);
+            using var added2 = _CollisionWorld.AddNode(mObject2, options);
+            CollisionSampleSettings.Require(added1);
+            CollisionSampleSettings.Require(added2);
             CollisionSampleSettings.Build(_CollisionWorld);
 
             render.EnableAnimation(true);

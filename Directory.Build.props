@@ -1,8 +1,0 @@
-<Project>
-  <!-- 本地 SDK 构建使用隔离输出，避免与原 NuGet 构建混用。 -->
-  <PropertyGroup Condition="'$(AnyCADLocalSdkDir)' != ''">
-    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts/local-sdk/$(MSBuildProjectName)/bin/</BaseOutputPath>
-    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts/local-sdk/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
-    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**;artifacts/**</DefaultItemExcludes>
-  </PropertyGroup>
-</Project>

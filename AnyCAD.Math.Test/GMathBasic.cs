@@ -24,7 +24,8 @@
             // 通过GXYZ值构造向量
             var vec2 = new GVec(pt1.XYZ());
 
-            Assert.IsTrue(vec2.XYZ().IsEqual(pt1.XYZ(), 0));
+            // 坐标比较使用严格小于，容差必须为正。
+            Assert.IsTrue(vec2.XYZ().IsEqual(pt1.XYZ(), 1e-12));
 
             // 叉乘
             GVec cross = vec1.Crossed(vec2);

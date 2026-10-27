@@ -1,15 +1,17 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
-    class Simulation_Collision : TestCase
+    class Collision_NativeCollisionPair : TestCase
     {
-        public Simulation_Collision()
+        public Collision_NativeCollisionPair()
         {
-            Title = "碰撞检测";
+            Title = "Native 双体碰撞动画";
             Description = "两几何体相对运动实时检测碰撞并变色提示";
             Tags.Add("仿真");
             Tags.Add("碰撞");
+            Tags.Add("Native");
+            Tags.Add("NativeMesh");
             Level = 2;
         }
         BrepSceneNode mObject1;
@@ -17,7 +19,7 @@ namespace AnyCAD.Demo.Graphics
         MaterialInstance mMaterial;
         MaterialInstance mMaterialWarning;
         MaterialInstance mMaterialWarning2;
-        CollisionSceneWorld _CollisionWorld;
+        CollisionNodeWorld _CollisionWorld;
         public override void Run(IRenderView render)
         {
             mMaterial = MeshPhongMaterial.Create("face");
@@ -44,10 +46,13 @@ namespace AnyCAD.Demo.Graphics
             render.ShowSceneNode(mObject1);
             render.ShowSceneNode(mObject2);
 
-            _CollisionWorld = CollisionSceneWorld.Create("Default");
-            _CollisionWorld.AddObject(mObject1);
-            _CollisionWorld.AddObject(mObject2);
-            _CollisionWorld.Build();
+            _CollisionWorld = new CollisionNodeWorld();
+            using var options = CollisionSampleSettings.Options();
+            using var added1 = _CollisionWorld.AddNode(mObject1, options);
+            using var added2 = _CollisionWorld.AddNode(mObject2, options);
+            CollisionSampleSettings.Require(added1);
+            CollisionSampleSettings.Require(added2);
+            CollisionSampleSettings.Build(_CollisionWorld);
 
             render.EnableAnimation(true);
         }
@@ -55,14 +60,16 @@ namespace AnyCAD.Demo.Graphics
         public override void Exit(IRenderView render)
         {
             render.EnableAnimation(false);
+            _CollisionWorld?.Dispose();
         }
 
         float mDistance = 100;
         float mStep = -1;
         public override void Animation(IRenderView render, float time)
         {
-            _CollisionWorld.Begin();
-            if (_CollisionWorld.Collide(mObject2, mObject1))
+            using var collision = _CollisionWorld.CheckPair(mObject2, mObject1);
+            CollisionSampleSettings.Require(collision);
+            if (collision.InCollision)
             {
                 mObject1.SetFaceMaterial(mMaterialWarning);
                 mObject2.SetFaceMaterial(mMaterialWarning2);
@@ -72,7 +79,6 @@ namespace AnyCAD.Demo.Graphics
                 mObject1.SetFaceMaterial(mMaterial);
                 mObject2.SetFaceMaterial(null);
             }
-            _CollisionWorld.End();
 
             if (mDistance < -100)
                 mStep = 1;

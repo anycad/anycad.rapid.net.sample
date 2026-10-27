@@ -11,9 +11,12 @@ namespace AnyCAD.Demo
             Application.SetHighDpiMode(HighDpiMode.SystemAware);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            AnyCAD.Foundation.GlobalInstance.LogFileName = "anycad.log";
-            AnyCAD.Foundation.GlobalInstance.Initialize();
-            AnyCAD.Foundation.ExchangeInstance.Initialize();
+            if (!SampleSdkStartup.TryInitialize(out var error))
+            {
+                MessageBox.Show(error, "AnyCAD", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Environment.ExitCode = 1;
+                return;
+            }
             Application.Run(new MainForm());
             AnyCAD.Foundation.GlobalInstance.Destroy();
         }

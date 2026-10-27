@@ -19,6 +19,7 @@ namespace AnyCAD.Demo
             {"Analysis", "分析"},
             {"Interaction", "交互"},
             {"Simulation", "仿真"},
+            {"Collision", "碰撞"},
             {"PostProcess", "后处理"},
             {"Meshing", "网格剖分"},
         };

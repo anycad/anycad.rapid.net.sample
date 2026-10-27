@@ -3,7 +3,7 @@
 import os
 import re
 
-repo = r"D:\OpenSource\anycad.rapid.net.sample示例"
+repo = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 readme_path = os.path.join(repo, "README.md")
 readme = open(readme_path, encoding="utf-8").read()
 sec2 = readme.split("## 2 程序示例")[1].split("## 3 ")[0]

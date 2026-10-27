@@ -86,15 +86,15 @@ API4AI/
 
 ## 2 程序示例
 
-本仓库共包含 **120** 个可运行示例，全部通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。
-下表列出了全部可正常运行并截图成功的示例：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。
-另有 **10** 个示例因原生崩溃或托管异常无法截图，未列入下表（清单见 [scripts/capture_skip.txt](scripts/capture_skip.txt)）。效果图存放于 [showcase](showcase) 目录，
+本节索引收录 **130** 个示例，可通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。
+下表按分组列出源码链接，并展示已有的效果图；尚无截图的条目以文字标记。
+另有 **9** 个示例因原生崩溃或托管异常无法截图，未列入下表（清单见 [scripts/capture_skip.txt](scripts/capture_skip.txt)）。效果图存放于 [showcase](showcase) 目录，
 由 [scripts](scripts/README.md) 中的工具自动运行每个示例并截图生成（三维模型自动采用等轴测视角）。
 
 | 模块 | 工程 | 数量 | 说明 |
 | --- | --- | --- | --- |
 | 基础功能 | AnyCAD.Basic | 83 | 几何造型、分析、显示、交互等基础功能示例 |
-| 运动仿真与高级功能 | AnyCAD.Advanced | 22 | 运动仿真（碰撞、动力学、机器人）、CAE、点云、交互测量等高级功能示例 |
+| 运动仿真与高级功能 | AnyCAD.Advanced | 32 | 运动仿真（碰撞、动力学、机器人）、CAE、点云、交互测量等高级功能示例 |
 | 高级造型 | AnyCAD.QuickSolid | 15 | 快速建模与高级造型（放样、展开、船体、管件等）示例 |
 
 ### 2.1 基础功能（AnyCAD.Basic，共 83 个）
@@ -207,7 +207,7 @@ API4AI/
 | TangentLine | [Analysis_TangentLine.cs](AnyCAD.Basic/Analysis/Analysis_TangentLine.cs) | <img src="showcase/analysis.tangentline.png" width="240" alt="TangentLine"/> |
 | Wire | [Analysis_Wire.cs](AnyCAD.Basic/Analysis/Analysis_Wire.cs) | <img src="showcase/analysis.wire.png" width="240" alt="Wire"/> |
 
-### 2.2 运动仿真与高级功能（AnyCAD.Advanced，共 22 个）
+### 2.2 运动仿真与高级功能（AnyCAD.Advanced，共 32 个）
 
 **交互（5）**
 
@@ -238,12 +238,27 @@ API4AI/
 | PointCloud | [Graphics_PointCloud.cs](AnyCAD.Advanced/Graphics/Graphics_PointCloud.cs) | <img src="showcase/graphics.pointcloud.png" width="240" alt="PointCloud"/> |
 | PointCloudWithNormal | [Graphics_PointCloud_Normals.cs](AnyCAD.Advanced/Graphics/Graphics_PointCloud_Normals.cs) | <img src="showcase/graphics.pointcloudwithnormal.png" width="240" alt="PointCloudWithNormal"/> |
 
-**仿真（7）**
+**碰撞（11）**
+
+| 示例 | 源码 | 效果图 |
+| --- | --- | --- |
+| BulletCollisionAll | [Collision_BulletCollisionAll.cs](AnyCAD.Advanced/Simulation/Collision_BulletCollisionAll.cs) | ⚠️ 尚无截图 |
+| BulletCollisionDecomposition | [Collision_BulletCollisionDecomposition.cs](AnyCAD.Advanced/Simulation/Collision_BulletCollisionDecomposition.cs) | ⚠️ 尚无截图 |
+| BulletCollisionPair | [Collision_BulletCollisionPair.cs](AnyCAD.Advanced/Simulation/Collision_BulletCollisionPair.cs) | ⚠️ 尚无截图 |
+| BulletPointCloudCollision | [Collision_BulletPointCloudCollision.cs](AnyCAD.Advanced/Simulation/Collision_BulletPointCloudCollision.cs) | ⚠️ 尚无截图 |
+| FclCollisionAll | [Collision_FclCollisionAll.cs](AnyCAD.Advanced/Simulation/Collision_FclCollisionAll.cs) | ⚠️ 尚无截图 |
+| FclCollisionDecomposition | [Collision_FclCollisionDecomposition.cs](AnyCAD.Advanced/Simulation/Collision_FclCollisionDecomposition.cs) | ⚠️ 尚无截图 |
+| FclCollisionPair | [Collision_FclCollisionPair.cs](AnyCAD.Advanced/Simulation/Collision_FclCollisionPair.cs) | ⚠️ 尚无截图 |
+| FclPointCloudCollision | [Collision_FclPointCloudCollision.cs](AnyCAD.Advanced/Simulation/Collision_FclPointCloudCollision.cs) | ⚠️ 尚无截图 |
+| NativeAssemblyCollision | [Collision_NativeAssemblyCollision.cs](AnyCAD.Advanced/Simulation/Collision_NativeAssemblyCollision.cs) | ⚠️ 尚无截图 |
+| NativeCollisionPair | [Collision_NativeCollisionPair.cs](AnyCAD.Advanced/Simulation/Collision_NativeCollisionPair.cs) | <img src="showcase/collision.nativecollisionpair.png" width="240" alt="NativeCollisionPair"/> |
+| NativePointCloudCollision | [Collision_NativePointCloudCollision.cs](AnyCAD.Advanced/Simulation/Collision_NativePointCloudCollision.cs) | ⚠️ 尚无截图 |
+
+**仿真（6）**
 
 | 示例 | 源码 | 效果图 |
 | --- | --- | --- |
 | Additive | [Simulation_Additive.cs](AnyCAD.Advanced/Simulation/Simulation_Additive.cs) | <img src="showcase/simulation.additive.png" width="240" alt="Additive"/> |
-| Collision | [Simulation_Collision.cs](AnyCAD.Advanced/Simulation/Simulation_Collision.cs) | <img src="showcase/simulation.collision.png" width="240" alt="Collision"/> |
 | DynamicRay | [Simulation_DynamicRay.cs](AnyCAD.Advanced/Simulation/Simulation_DynamicRay.cs) | <img src="showcase/simulation.dynamicray.png" width="240" alt="DynamicRay"/> |
 | Flying | [Simulation_Flying.cs](AnyCAD.Advanced/Simulation/Simulation_Flying.cs) | <img src="showcase/simulation.flying.png" width="240" alt="Flying"/> |
 | Mill | [Simulation_Mill.cs](AnyCAD.Advanced/Simulation/Simulation_Mill.cs) | <img src="showcase/simulation.mill.png" width="240" alt="Mill"/> |

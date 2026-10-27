@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-REPO = r"D:\OpenSource\anycad.rapid.net.sample示例"
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CASE_MAP = os.path.join(REPO, "case_map.txt")
 SHOWCASE = os.path.join(REPO, "showcase")
 README = os.path.join(REPO, "README.md")
@@ -30,6 +30,7 @@ GROUP_UI = {
     "Analysis": "分析",
     "Interaction": "交互",
     "Simulation": "仿真",
+    "Collision": "碰撞",
     "Interop": "Interop",
     "Welcome": "Welcome",
 }
@@ -84,12 +85,12 @@ def main():
     # 分模块统计
     modules = ["Basic", "Adv", "QS"]
     counts = {m: sum(1 for r in rows if r["module"] == m) for m in modules}
-    total = len(rows)
+    total = sum(counts.values())
 
     lines = []
     lines.append("## 2 程序示例\n")
-    lines.append(f"本仓库共包含 **{total}** 个可运行示例，全部通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。")
-    lines.append("下表列出了全部可正常运行并截图成功的示例：每个示例均给出对应的源码文件（相对链接）与自动截图生成的效果图。")
+    lines.append(f"本节索引收录 **{total}** 个示例，可通过以下 App 的目录树切换查看：AnyCAD.WinForms.App / AnyCAD.WPF.App / AnyCAD.AvaloniaApp。")
+    lines.append("下表按分组列出源码链接，并展示已有的效果图；尚无截图的条目以文字标记。")
     lines.append(f"另有 **{excluded}** 个示例因原生崩溃或托管异常无法截图，未列入下表（清单见 [scripts/capture_skip.txt](scripts/capture_skip.txt)）。效果图存放于 [showcase](showcase) 目录，")
     lines.append("由 [scripts](scripts/README.md) 中的工具自动运行每个示例并截图生成（三维模型自动采用等轴测视角）。\n")
     lines.append("| 模块 | 工程 | 数量 | 说明 |")
@@ -118,14 +119,14 @@ def main():
                 cs = rel_cs(r["cs"])
                 imgcell = (f"<img src=\"{r['img']}\" width=\"240\" alt=\"{r['name']}\"/>"
                            if os.path.exists(os.path.join(REPO, r["img"]))
-                           else "⚠️ 截图失败")
+                           else "⚠️ 尚无截图")
                 lines.append(
                     f"| {r['name']} | [{os.path.basename(cs)}]({cs}) | {imgcell} |"
                 )
             lines.append("")
 
     if missing:
-        lines.append(f"> ⚠️ 以下截图生成失败（共 {len(missing)} 个），待补拍：\n")
+        lines.append(f"> ⚠️ 以下示例尚无截图（共 {len(missing)} 个），待补拍：\n")
         for img in missing:
             lines.append(f"> - {img}")
         lines.append("")

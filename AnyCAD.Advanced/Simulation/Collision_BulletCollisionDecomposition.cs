@@ -3,9 +3,9 @@ using AnyCAD.Foundation;
 namespace AnyCAD.Demo.Graphics
 {
     /// <summary>Bullet：单凸包与 VHACD 多凸包的凹形间隙对照。</summary>
-    class Simulation_BulletCollisionDecomposition : TestCase
+    class Collision_BulletCollisionDecomposition : TestCase
     {
-        public Simulation_BulletCollisionDecomposition()
+        public Collision_BulletCollisionDecomposition()
         {
             Title = "Bullet 单凸包与多凸包对照";
             Description = "显式选择碰撞后端与几何策略，实时查询并显示碰撞状态";

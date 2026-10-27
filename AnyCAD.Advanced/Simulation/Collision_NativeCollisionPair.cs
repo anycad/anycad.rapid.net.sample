@@ -1,15 +1,17 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
-    class Simulation_Collision : TestCase
+    class Collision_NativeCollisionPair : TestCase
     {
-        public Simulation_Collision()
+        public Collision_NativeCollisionPair()
         {
-            Title = "碰撞检测";
+            Title = "Native 双体碰撞动画";
             Description = "两几何体相对运动实时检测碰撞并变色提示";
             Tags.Add("仿真");
             Tags.Add("碰撞");
+            Tags.Add("Native");
+            Tags.Add("NativeMesh");
             Level = 2;
         }
         BrepSceneNode mObject1;

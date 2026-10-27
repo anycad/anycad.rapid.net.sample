@@ -2,14 +2,17 @@ using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
-    class Simulation_Collision2 : TestCase
+    class Collision_NativeAssemblyCollision : TestCase
     {
-        public Simulation_Collision2()
+        public Collision_NativeAssemblyCollision()
         {
-            Title = "装配干涉检查";
+            Title = "Native 装配干涉检查";
             Description = "导入装配体与圆柱运动并高亮干涉部件";
             Tags.Add("仿真");
             Tags.Add("干涉检查");
+            Tags.Add("碰撞");
+            Tags.Add("Native");
+            Tags.Add("NativeMesh");
             Level = 2;
         }
         GroupSceneNode mObject1;

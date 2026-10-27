@@ -1,4 +1,4 @@
-﻿using AnyCAD.Foundation;
+using AnyCAD.Foundation;
 using AnyCAD.Simulate;
 namespace AnyCAD.Demo.Graphics
 {
@@ -19,6 +19,27 @@ namespace AnyCAD.Demo.Graphics
         CollisionNodeWorld _CollisionWorld;
         public override void Run(IRenderView render)
         {
+            render.EnableAnimation(false);
+            var fileName = System.IO.Path.GetFullPath(GetResourcePath("JMS.step"));
+            if (!System.IO.File.Exists(fileName))
+            {
+                DialogUtil.ShowMessageBox(Title, "找不到装配模型：" + fileName);
+                return;
+            }
+            using var shape1 = ShapeIO.Open(fileName);
+            if (shape1 == null || shape1.IsNullShape())
+            {
+                DialogUtil.ShowMessageBox(Title, "无法读取 STEP 装配模型：" + fileName +
+                    "\n请检查离线 SDK 的 AnyCAD.Exchange.Xde.dll 及其依赖；详情见 anycad.log。");
+                return;
+            }
+            using var solids = shape1.GetChildren(EnumTopoShapeType.Topo_SOLID);
+            if (solids.Count == 0)
+            {
+                DialogUtil.ShowMessageBox(Title, "装配模型中没有可用于干涉检查的实体：" + fileName);
+                return;
+            }
+
             mMaterial = MeshPhongMaterial.Create("face");
             mMaterial.SetColor(ColorTable.PaleGodenrod);
             mMaterial.SetFaceSide(EnumFaceSide.DoubleSide);
@@ -30,13 +51,7 @@ namespace AnyCAD.Demo.Graphics
             _CollisionWorld = new CollisionNodeWorld();
             using var options = CollisionSampleSettings.Options();
 
-
-            var fileName = GetResourcePath("JMS.step");
-            var shape1 = ShapeIO.Open(fileName);
-
             var rot = Matrix4d.makeRotationAxis(Vector3d.UNIT_X, System.Math.PI / 2);
-
-            var solids = shape1.GetChildren(EnumTopoShapeType.Topo_SOLID);
             mObject1 = new GroupSceneNode();
             foreach (var solid in solids)
             {
@@ -65,12 +80,14 @@ namespace AnyCAD.Demo.Graphics
         {
             render.EnableAnimation(false);
             _CollisionWorld?.Dispose();
+            _CollisionWorld = null;
         }
 
         float mDistance = -200;
         float mStep = -5;
         public override void Animation(IRenderView render, float time)
         {
+            if (_CollisionWorld == null) return;
             for (var itr = mObject1.CreateIterator(); itr.More(); itr.Next())
             {
                 var current = BrepSceneNode.Cast(itr.Current());

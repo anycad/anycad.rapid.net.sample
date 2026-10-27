@@ -35,10 +35,12 @@ namespace AnyCADShowcaseRunner
         {
             int maxCases = -1;
             string onlyName = null;
+            string outputDirectory = null;
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--max" && i + 1 < args.Length) maxCases = int.Parse(args[i + 1]);
                 if (args[i] == "--only" && i + 1 < args.Length) onlyName = args[i + 1];
+                if (args[i] == "--output-dir" && i + 1 < args.Length) outputDirectory = Path.GetFullPath(args[++i]);
                 if (args[i] == "--resume") _resume = true;
                 if (args[i] == "--skip" && i + 1 < args.Length)
                     _skip.Add(NormalizeCaseKey(args[i + 1]));
@@ -48,9 +50,9 @@ namespace AnyCADShowcaseRunner
             _onlyName = onlyName;
             string appBase = AppContext.BaseDirectory;
             string repo = Path.GetFullPath(Path.Combine(appBase, "..", "..", ".."));
-            _showcaseDir = Path.Combine(repo, "showcase");
+            _showcaseDir = outputDirectory ?? Path.Combine(repo, "showcase");
             Directory.CreateDirectory(_showcaseDir);
-            _logPath = Path.Combine(repo, "showcase-capture.log");
+            _logPath = outputDirectory == null ? Path.Combine(repo, "showcase-capture.log") : Path.Combine(outputDirectory, "capture.log");
             _log = new StreamWriter(_logPath, true, System.Text.Encoding.UTF8) { AutoFlush = true };
             Log($"=== run start (resume={_resume}, only={_onlyName ?? "-"}, skip={string.Join(",", _skip)}) ===");
             Log($"appBase={appBase}");
@@ -62,8 +64,9 @@ namespace AnyCADShowcaseRunner
             Log("step: app created");
 
             GlobalInstance.LogFileName = Path.Combine(appBase, "anycad.log");
-            GlobalInstance.Initialize();
-            Log("step: GlobalInstance.Initialize ok");
+            if (!GlobalInstance.Initialize()) throw new InvalidOperationException("SDK initialization failed; see anycad.log.");
+            ExchangeInstance.Initialize();
+            Log("step: GlobalInstance.Initialize and ExchangeInstance.Initialize ok");
             ModelingEngine.EnableSnapShape();
             Log("step: EnableSnapShape ok");
 

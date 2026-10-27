@@ -1,4 +1,4 @@
-﻿
+
 using System.Windows;
 
 namespace AnyCAD.WPF
@@ -10,10 +10,14 @@ namespace AnyCAD.WPF
     {
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            AnyCAD.Foundation.GlobalInstance.LogFileName = "anycad.log";
             AnyCAD.Foundation.GlobalInstance.EnableD3DWPF = true;
-            AnyCAD.Foundation.GlobalInstance.Initialize();
-            AnyCAD.Foundation.ExchangeInstance.Initialize();
+            if (!AnyCAD.Demo.SampleSdkStartup.TryInitialize(out var error))
+            {
+                MessageBox.Show(error, "AnyCAD", MessageBoxButton.OK, MessageBoxImage.Error);
+                StartupUri = null;
+                Shutdown(1);
+                return;
+            }
             // 启用Shape捕捉功能。
             AnyCAD.Foundation.ModelingEngine.EnableSnapShape();
         }
